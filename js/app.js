@@ -205,12 +205,29 @@
     }
   }
 
+  // 歌いやすさスコア: 自分の地声範囲（緑）に入っている幅が大きく、
+  // はみ出している幅が小さいほど高い
+  function singabilityScore(song) {
+    if (song.chestLow == null || song.chestHigh == null) return -999;
+    var p = state.profile;
+    var overlap = Math.max(0, Math.min(song.chestHigh, p.chestLimit) - Math.max(song.chestLow, p.chestLow));
+    var protrude = Math.max(0, p.chestLow - song.chestLow) + Math.max(0, song.chestHigh - p.chestLimit);
+    return overlap - protrude * 2;
+  }
+
   function renderRecommend() {
     var songs = allSongs().slice().sort(function (a, b) {
       var fa = isFavoriteArtist(a.artist) ? 0 : 1;
       var fb = isFavoriteArtist(b.artist) ? 0 : 1;
       if (fa !== fb) return fa - fb;
-      return (a.damRank || 999) - (b.damRank || 999);
+      // DAMランキング曲を先に（順位順）、その後は歌いやすさ順
+      var ra = a.damRank ? 0 : 1;
+      var rb = b.damRank ? 0 : 1;
+      if (ra !== rb) return ra - rb;
+      if (a.damRank && b.damRank) return a.damRank - b.damRank;
+      var diff = singabilityScore(b) - singabilityScore(a);
+      if (diff !== 0) return diff;
+      return (a.chestHigh || 999) - (b.chestHigh || 999);
     });
     var counts = { easy: 0, challenge: 0, key: 0 };
     var judged = songs.map(function (s) {
@@ -234,7 +251,7 @@
       return x.judged.original.level === recommendFilter;
     });
     document.getElementById("recommend-note").textContent =
-      songs.length + "曲を判定中。" +
+      songs.length + "曲を判定中（DAMランキング順→歌いやすさ順）。" +
       "①歌いやすい " + counts.easy + "曲 / ②挑戦 " + counts.challenge + "曲 / キー変更で歌える " + counts.key + "曲" +
       ((q || highMax != null) ? "（絞り込み結果 " + filtered.length + "曲）" : "");
     document.getElementById("recommend-list").innerHTML =
