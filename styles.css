@@ -362,3 +362,10 @@ main {
 }
 .ob-choice small { display: block; margin-top: 4px; font-size: 0.82rem; font-weight: 400; color: var(--muted); }
 .ob-choice:active { border-color: var(--accent); }
+
+.ob-back {
+  background: none; border: none; color: var(--muted);
+  font-size: 0.95rem; cursor: pointer; padding: 6px 4px; margin-bottom: 10px;
+}
+.ob-choice.selected { border-color: var(--accent); background: var(--accent-soft); }
+.ob-choice.selected::before { content: "✓ "; color: var(--accent); font-weight: 700; }

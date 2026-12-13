@@ -528,17 +528,17 @@
       body = '<h2 class="ob-title">あなたの性別は？</h2>' +
         '<p class="ob-text">音域の目安を決めるために使います。あとから変更できます。</p>' +
         '<div class="ob-choices">' +
-        '<button class="ob-choice" data-ob-gender="male">男性</button>' +
-        '<button class="ob-choice" data-ob-gender="female">女性</button>' +
-        '<button class="ob-choice" data-ob-gender="other">答えない</button>' +
+        '<button class="ob-choice' + (ob.gender === "male" ? " selected" : "") + '" data-ob-gender="male">男性</button>' +
+        '<button class="ob-choice' + (ob.gender === "female" ? " selected" : "") + '" data-ob-gender="female">女性</button>' +
+        '<button class="ob-choice' + (ob.gender === "other" && ob.genderChosen ? " selected" : "") + '" data-ob-gender="other">答えない</button>' +
         '</div>';
     } else if (ob.step === 3) {
       body = '<h2 class="ob-title">高い音は得意ですか？</h2>' +
         '<p class="ob-text">カラオケでサビの高音を歌うときの感覚で選んでください。</p>' +
         '<div class="ob-choices">' +
-        '<button class="ob-choice" data-ob-apt="good">得意<small>高音も気持ちよく出る</small></button>' +
-        '<button class="ob-choice" data-ob-apt="normal">普通<small>曲によってはきつい</small></button>' +
-        '<button class="ob-choice" data-ob-apt="weak">苦手<small>高音はすぐ裏返る・出ない</small></button>' +
+        '<button class="ob-choice' + (ob.aptitude === "good" ? " selected" : "") + '" data-ob-apt="good">得意<small>高音も気持ちよく出る</small></button>' +
+        '<button class="ob-choice' + (ob.aptitude === "normal" && ob.aptChosen ? " selected" : "") + '" data-ob-apt="normal">普通<small>曲によってはきつい</small></button>' +
+        '<button class="ob-choice' + (ob.aptitude === "weak" ? " selected" : "") + '" data-ob-apt="weak">苦手<small>高音はすぐ裏返る・出ない</small></button>' +
         '</div>';
     } else if (ob.step === 4) {
       var songs = obSongs();
@@ -574,7 +574,9 @@
         '<p class="ob-text">音域は「音域設定」タブでいつでも微調整できます。</p>' +
         '<button class="primary-btn ob-main-btn" data-ob="done">では、見てみましょう</button>';
     }
-    box.innerHTML = '<div class="ob-card"><div class="ob-dots">' + dots + "</div>" + body + "</div>";
+    var back = (ob.step >= 2 && ob.step <= 4)
+      ? '<button class="ob-back" data-ob="back">← 戻る</button>' : "";
+    box.innerHTML = '<div class="ob-card">' + back + '<div class="ob-dots">' + dots + "</div>" + body + "</div>";
     box.scrollTop = 0;
   }
 
@@ -618,8 +620,8 @@
     var gender = ev.target.closest("[data-ob-gender]");
     var apt = ev.target.closest("[data-ob-apt]");
     var rate = ev.target.closest("[data-ob-song]");
-    if (gender) { ob.gender = gender.dataset.obGender; ob.step = 3; renderOnboarding(); return; }
-    if (apt) { ob.aptitude = apt.dataset.obApt; ob.step = 4; renderOnboarding(); return; }
+    if (gender) { ob.gender = gender.dataset.obGender; ob.genderChosen = true; ob.step = 3; renderOnboarding(); return; }
+    if (apt) { ob.aptitude = apt.dataset.obApt; ob.aptChosen = true; ob.step = 4; renderOnboarding(); return; }
     if (rate) {
       var id = rate.dataset.obSong;
       if (ob.ratings[id] === rate.dataset.obRating) delete ob.ratings[id];
@@ -630,6 +632,7 @@
     if (!action) return;
     var kind = action.dataset.ob;
     if (kind === "start") { ob.step = 2; renderOnboarding(); }
+    else if (kind === "back") { ob.step = Math.max(1, ob.step - 1); renderOnboarding(); }
     else if (kind === "skip") {
       state.onboarded = true; saveState(); ob = null; renderOnboarding();
     } else if (kind === "finish") finishOnboarding(true);
