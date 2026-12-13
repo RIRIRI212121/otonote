@@ -31,6 +31,16 @@
       <button class="chip" data-filter="easy">① 歌いやすい</button>
       <button class="chip" data-filter="challenge">② 挑戦すれば歌える</button>
       <button class="chip" data-filter="key">キー変更で歌える</button>
+      <button class="chip" data-filter="fav">♥ 好きなアーティスト</button>
+    </div>
+    <div class="fav-artists">
+      <div class="fav-artists-head">♥ 好きなアーティスト</div>
+      <div class="fav-artists-row">
+        <input type="search" id="fav-artist-input" list="artist-list" placeholder="アーティスト名を入力して追加">
+        <datalist id="artist-list"></datalist>
+        <button id="fav-artist-add" class="primary-btn">追加</button>
+      </div>
+      <div id="fav-artist-chips" class="fav-artist-chips"></div>
     </div>
     <p class="section-note" id="recommend-note"></p>
     <p class="range-legend">
