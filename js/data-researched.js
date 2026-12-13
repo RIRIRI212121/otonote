@@ -5456,11 +5456,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1141"
  },
  {
-  "title": "#2601",
-  "artist": "Mr.Children",
-  "id": "artist-1221"
- },
- {
   "album": "B-SIDE",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -5477,11 +5472,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "title": "1999年、夏、沖縄",
   "id": "artist-1148"
- },
- {
-  "title": "1999年、夏、沖縄",
-  "artist": "Mr.Children",
-  "id": "artist-1228"
  },
  {
   "title": "365日",
@@ -5518,11 +5508,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "ALIVE",
   "id": "artist-1126"
- },
- {
-  "title": "ALIVE",
-  "artist": "Mr.Children",
-  "id": "artist-1206"
  },
  {
   "title": "Again",
@@ -5577,11 +5562,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/mc_onniki/pages/15.html",
   "title": "CENTER OF UNIVERSE",
   "id": "artist-1136"
- },
- {
-  "title": "CENTER OF UNIVERSE",
-  "artist": "Mr.Children",
-  "id": "artist-1216"
  },
  {
   "album": "Atomic Heart",
@@ -5674,11 +5654,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1142"
  },
  {
-  "title": "I'll be",
-  "artist": "Mr.Children",
-  "id": "artist-1222"
- },
- {
   "album": "[(an imitation) blood orange]",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -5695,11 +5670,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/mc_onniki/pages/15.html",
   "title": "Marshmallow day",
   "id": "artist-1123"
- },
- {
-  "title": "Marshmallow day",
-  "artist": "Mr.Children",
-  "id": "artist-1203"
  },
  {
   "album": "REFLECTION",
@@ -5720,11 +5690,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1143"
  },
  {
-  "title": "Melody",
-  "artist": "Mr.Children",
-  "id": "artist-1223"
- },
- {
   "album": "Q",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -5741,11 +5706,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-7930.html",
   "title": "NOT FOUND",
   "id": "artist-1133"
- },
- {
-  "title": "NOT FOUND",
-  "artist": "Mr.Children",
-  "id": "artist-1213"
  },
  {
   "title": "Over",
@@ -5784,11 +5744,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1124"
  },
  {
-  "title": "REM",
-  "artist": "Mr.Children",
-  "id": "artist-1204"
- },
- {
   "album": "産声",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -5805,11 +5760,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-18239.html",
   "title": "Saturday",
   "id": "artist-1130"
- },
- {
-  "title": "Saturday",
-  "artist": "Mr.Children",
-  "id": "artist-1210"
  },
  {
   "title": "Sign",
@@ -5848,11 +5798,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1137"
  },
  {
-  "title": "Simple",
-  "artist": "Mr.Children",
-  "id": "artist-1217"
- },
- {
   "album": "深海",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -5871,11 +5816,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1149"
  },
  {
-  "title": "So Let's Get Truth",
-  "artist": "Mr.Children",
-  "id": "artist-1229"
- },
- {
   "album": "REFLECTION",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -5892,11 +5832,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-6761.html",
   "title": "Starting Over",
   "id": "artist-1144"
- },
- {
-  "title": "Starting Over",
-  "artist": "Mr.Children",
-  "id": "artist-1224"
  },
  {
   "album": "BOLERO",
@@ -5935,11 +5870,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1150"
  },
  {
-  "title": "Worlds end",
-  "artist": "Mr.Children",
-  "id": "artist-1230"
- },
- {
   "album": "重力と呼吸",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -5956,11 +5886,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/mid2f-song/2/",
   "title": "Your Song",
   "id": "artist-1151"
- },
- {
-  "title": "Your Song",
-  "artist": "Mr.Children",
-  "id": "artist-1231"
  },
  {
   "album": "I ♥ U",
@@ -5981,11 +5906,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1134"
  },
  {
-  "title": "and I love you",
-  "artist": "Mr.Children",
-  "id": "artist-1214"
- },
- {
   "album": "BOLERO",
   "artist": "Mr.Children",
   "centerHigh": 64,
@@ -6002,11 +5922,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-17720.html",
   "title": "everybody goes",
   "id": "artist-1138"
- },
- {
-  "title": "everybody goes",
-  "artist": "Mr.Children",
-  "id": "artist-1218"
  },
  {
   "album": "SENSE",
@@ -6027,11 +5942,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1125"
  },
  {
-  "title": "fanfare",
-  "artist": "Mr.Children",
-  "id": "artist-1205"
- },
- {
   "album": "重力と呼吸",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6048,11 +5958,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "here comes my love",
   "id": "artist-1152"
- },
- {
-  "title": "here comes my love",
-  "artist": "Mr.Children",
-  "id": "artist-1232"
  },
  {
   "title": "himawari",
@@ -6163,11 +6068,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1153"
  },
  {
-  "title": "インマイタウン",
-  "artist": "Mr.Children",
-  "id": "artist-1233"
- },
- {
   "album": "産声",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6184,11 +6084,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "ウスバカゲロウ",
   "id": "artist-1154"
- },
- {
-  "title": "ウスバカゲロウ",
-  "artist": "Mr.Children",
-  "id": "artist-1234"
  },
  {
   "title": "エソラ",
@@ -6227,11 +6122,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1132"
  },
  {
-  "title": "ケモノミチ",
-  "artist": "Mr.Children",
-  "id": "artist-1212"
- },
- {
   "title": "シーソーゲーム～勇敢な恋の歌～",
   "artist": "Mr.Children",
   "album": "BOLERO",
@@ -6268,11 +6158,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1135"
  },
  {
-  "title": "タガタメ",
-  "artist": "Mr.Children",
-  "id": "artist-1215"
- },
- {
   "album": "DISCOVERY",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6291,11 +6176,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1155"
  },
  {
-  "title": "ニシエヒガシエ",
-  "artist": "Mr.Children",
-  "id": "artist-1235"
- },
- {
   "album": null,
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6312,11 +6192,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/mc_onniki/pages/15.html",
   "title": "ヒカリノアトリエ",
   "id": "artist-1139"
- },
- {
-  "title": "ヒカリノアトリエ",
-  "artist": "Mr.Children",
-  "id": "artist-1219"
  },
  {
   "title": "フェイク",
@@ -6353,11 +6228,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/mc_onniki/pages/15.html",
   "title": "光の射す方へ",
   "id": "artist-1128"
- },
- {
-  "title": "光の射す方へ",
-  "artist": "Mr.Children",
-  "id": "artist-1208"
  },
  {
   "album": "Q",
@@ -6412,11 +6282,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-10229.html",
   "title": "君がいた夏",
   "id": "artist-1127"
- },
- {
-  "title": "君がいた夏",
-  "artist": "Mr.Children",
-  "id": "artist-1207"
  },
  {
   "title": "君が好き",
@@ -6509,11 +6374,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1145"
  },
  {
-  "title": "掌",
-  "artist": "Mr.Children",
-  "id": "artist-1225"
- },
- {
   "album": "SUPERMARKET FANTASY",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6530,11 +6390,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "title": "旅立ちの唄",
   "id": "artist-1122"
- },
- {
-  "title": "旅立ちの唄",
-  "artist": "Mr.Children",
-  "id": "artist-1202"
  },
  {
   "title": "星になれたら",
@@ -6573,11 +6428,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1131"
  },
  {
-  "title": "未来",
-  "artist": "Mr.Children",
-  "id": "artist-1211"
- },
- {
   "album": null,
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6594,11 +6444,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "横断歩道を渡る人たち",
   "id": "artist-1156"
- },
- {
-  "title": "横断歩道を渡る人たち",
-  "artist": "Mr.Children",
-  "id": "artist-1236"
  },
  {
   "album": "重力と呼吸",
@@ -6619,11 +6464,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1146"
  },
  {
-  "title": "海にて、心は裸になりたがる",
-  "artist": "Mr.Children",
-  "id": "artist-1226"
- },
- {
   "album": null,
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6640,11 +6480,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://nashikoe.com/10151/",
   "title": "生きろ",
   "id": "artist-1129"
- },
- {
-  "title": "生きろ",
-  "artist": "Mr.Children",
-  "id": "artist-1209"
  },
  {
   "album": null,
@@ -6665,11 +6500,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1157"
  },
  {
-  "title": "産声",
-  "artist": "Mr.Children",
-  "id": "artist-1237"
- },
- {
   "album": "[(an imitation) blood orange]",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6688,11 +6518,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1140"
  },
  {
-  "title": "祈り ～涙の軌道",
-  "artist": "Mr.Children",
-  "id": "artist-1220"
- },
- {
   "album": "重力と呼吸",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6709,11 +6534,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "秋がくれた切符",
   "id": "artist-1158"
- },
- {
-  "title": "秋がくれた切符",
-  "artist": "Mr.Children",
-  "id": "artist-1238"
  },
  {
   "title": "箒星",
@@ -6770,11 +6590,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1159"
  },
  {
-  "title": "花の匂い",
-  "artist": "Mr.Children",
-  "id": "artist-1239"
- },
- {
   "album": "シフクノオト",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6791,11 +6606,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "花言葉",
   "id": "artist-1160"
- },
- {
-  "title": "花言葉",
-  "artist": "Mr.Children",
-  "id": "artist-1240"
  },
  {
   "album": "REFLECTION",
@@ -6852,11 +6662,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1161"
  },
  {
-  "title": "進化論",
-  "artist": "Mr.Children",
-  "id": "artist-1241"
- },
- {
   "album": "miss you",
   "artist": "Mr.Children",
   "centerHigh": null,
@@ -6873,11 +6678,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "雨の日のパレード",
   "id": "artist-1147"
- },
- {
-  "title": "雨の日のパレード",
-  "artist": "Mr.Children",
-  "id": "artist-1227"
  },
  {
   "album": "ANTENNA",
@@ -12748,11 +12548,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1121"
  },
  {
-  "title": "1 2 3 〜恋がはじまる〜",
-  "artist": "いきものがかり",
-  "id": "artist-1201"
- },
- {
   "title": "BAKU",
   "artist": "いきものがかり",
   "album": "WHO?",
@@ -12769,11 +12564,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "地声mid1G#(G#3)〜hiC#(C#5)、裏声なし。ラスサビでキー+2との備考あり。音域wiki単独出典で自信度中。アルバム『WHO?』収録はソニーミュージック公式で確認。",
   "id": "artist-1099"
- },
- {
-  "title": "BAKU",
-  "artist": "いきものがかり",
-  "id": "artist-1179"
  },
  {
   "album": "桜咲く街物語",
@@ -12794,11 +12584,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1111"
  },
  {
-  "title": "HANABI",
-  "artist": "いきものがかり",
-  "id": "artist-1191"
- },
- {
   "title": "SAKURA",
   "artist": "いきものがかり",
   "album": "桜咲く街物語",
@@ -12815,11 +12600,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "地声mid1F(F3)〜hiC(C5)、裏声hiD#(D#5)。音域wikiとカラ音で一致。サビで地声hiCが頻発との備考あり。全体をF3〜D#5とする出典は裏声最高音まで含めた表記。",
   "id": "artist-1092"
- },
- {
-  "title": "SAKURA",
-  "artist": "いきものがかり",
-  "id": "artist-1172"
  },
  {
   "album": "WE DO",
@@ -12840,11 +12620,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1104"
  },
  {
-  "title": "WE DO",
-  "artist": "いきものがかり",
-  "id": "artist-1184"
- },
- {
   "album": null,
   "artist": "いきものがかり",
   "centerHigh": 68,
@@ -12861,11 +12636,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onrange-insights.com/yell17/",
   "title": "YELL",
   "id": "artist-1084"
- },
- {
-  "title": "YELL",
-  "artist": "いきものがかり",
-  "id": "artist-1164"
  },
  {
   "album": null,
@@ -12886,11 +12656,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1082"
  },
  {
-  "title": "ありがとう",
-  "artist": "いきものがかり",
-  "id": "artist-1162"
- },
- {
   "album": "NEWTRAL",
   "artist": "いきものがかり",
   "centerHigh": null,
@@ -12907,11 +12672,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "title": "いつだって僕らは",
   "id": "artist-1105"
- },
- {
-  "title": "いつだって僕らは",
-  "artist": "いきものがかり",
-  "id": "artist-1185"
  },
  {
   "title": "うるわしきひと",
@@ -12932,11 +12692,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1096"
  },
  {
-  "title": "うるわしきひと",
-  "artist": "いきものがかり",
-  "id": "artist-1176"
- },
- {
   "title": "うれしくて",
   "artist": "いきものがかり",
   "album": "○",
@@ -12953,11 +12708,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "音域データ@ウィキ: 地低mid1G#(G#3=56)・地高hiC#(C#5=73)・裏高hiD(D5=74)。転調前は地声hiC・裏声hiBが最高。単一の音域出典のため中。中心音域の出典なし。アルバム『○』収録を検索スニペットで確認。",
   "id": "artist-1112"
- },
- {
-  "title": "うれしくて",
-  "artist": "いきものがかり",
-  "id": "artist-1192"
  },
  {
   "title": "きらきらにひかる",
@@ -12978,11 +12728,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1101"
  },
  {
-  "title": "きらきらにひかる",
-  "artist": "いきものがかり",
-  "id": "artist-1181"
- },
- {
   "album": null,
   "artist": "いきものがかり",
   "centerHigh": null,
@@ -12999,11 +12744,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "title": "さよならララ",
   "id": "artist-1102"
- },
- {
-  "title": "さよならララ",
-  "artist": "いきものがかり",
-  "id": "artist-1182"
  },
  {
   "album": null,
@@ -13024,11 +12764,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1085"
  },
  {
-  "title": "じょいふる",
-  "artist": "いきものがかり",
-  "id": "artist-1165"
- },
- {
   "title": "ときめき",
   "artist": "いきものがかり",
   "album": "○",
@@ -13045,11 +12780,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "音域データ@ウィキ: 地低mid1G(G3=55)・地高hiC(C5=72)・裏高hiD#(D#5=75)。裏声hiA#はコーラス部分で、歌詞部分の裏声最低音はhiCと記載。単一の音域出典のため中。中心音域・高音頻度・位置の出典なし。アルバム『○』収録を検索スニペットで確認。",
   "id": "artist-1113"
- },
- {
-  "title": "ときめき",
-  "artist": "いきものがかり",
-  "id": "artist-1193"
  },
  {
   "title": "なくもんか",
@@ -13070,11 +12800,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1114"
  },
  {
-  "title": "なくもんか",
-  "artist": "いきものがかり",
-  "id": "artist-1194"
- },
- {
   "title": "キミがいる",
   "artist": "いきものがかり",
   "album": null,
@@ -13091,11 +12816,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "音域データ@ウィキ: 地低mid2A(A3=57、A区切り表記で本基準mid1A相当)・地高hiC(C5=72)・裏高hiD(D5=74)。hiC以外ではhiBが地声最高。単一の音域出典のため中。中心音域の出典なし。アルバム初収録はベスト盤『いきものばかり〜メンバーズBESTセレクション〜』のためalbumはnull。",
   "id": "artist-1115"
- },
- {
-  "title": "キミがいる",
-  "artist": "いきものがかり",
-  "id": "artist-1195"
  },
  {
   "title": "コイスルオトメ",
@@ -13116,11 +12836,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1093"
  },
  {
-  "title": "コイスルオトメ",
-  "artist": "いきものがかり",
-  "id": "artist-1173"
- },
- {
   "title": "ハルウタ",
   "artist": "いきものがかり",
   "album": null,
@@ -13137,11 +12852,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "地声mid2A(A3)〜hiD(D5)、裏声hiD#(D#5)。音域wikiとカラ音で一致。全体をA3〜D#5とする出典は裏声最高音まで含めた表記。",
   "id": "artist-1100"
- },
- {
-  "title": "ハルウタ",
-  "artist": "いきものがかり",
-  "id": "artist-1180"
  },
  {
   "album": null,
@@ -13162,11 +12872,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1086"
  },
  {
-  "title": "ブルーバード",
-  "artist": "いきものがかり",
-  "id": "artist-1166"
- },
- {
   "title": "プラネタリウム",
   "artist": "いきものがかり",
   "album": "My song Your song",
@@ -13183,11 +12888,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "音域データ@ウィキ: 地低mid2A#(A#3=58、A区切り表記)・地高hiC#(C#5=73)・裏声記載なし。カラ音(https://www.karaoto.net/artist/88)も地声mid2A#〜hiC#・裏声なしで一致。中心音域・高音頻度の出典なし。アルバム『My song Your song』収録を確認。",
   "id": "artist-1116"
- },
- {
-  "title": "プラネタリウム",
-  "artist": "いきものがかり",
-  "id": "artist-1196"
  },
  {
   "album": null,
@@ -13208,11 +12908,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1088"
  },
  {
-  "title": "ラストシーン",
-  "artist": "いきものがかり",
-  "id": "artist-1168"
- },
- {
   "title": "ラブソングはとまらないよ",
   "artist": "いきものがかり",
   "album": null,
@@ -13229,11 +12924,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "地声mid1F#(F#3)〜hiC(C5)、裏声なし。音域wikiとカラ音で一致。ラスサビでキー+1との備考あり。",
   "id": "artist-1097"
- },
- {
-  "title": "ラブソングはとまらないよ",
-  "artist": "いきものがかり",
-  "id": "artist-1177"
  },
  {
   "title": "会いたい",
@@ -13254,11 +12944,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1117"
  },
  {
-  "title": "会いたい",
-  "artist": "いきものがかり",
-  "id": "artist-1197"
- },
- {
   "album": "WE DO",
   "artist": "いきものがかり",
   "centerHigh": null,
@@ -13275,11 +12960,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "title": "季節",
   "id": "artist-1103"
- },
- {
-  "title": "季節",
-  "artist": "いきものがかり",
-  "id": "artist-1183"
  },
  {
   "title": "帰りたくなったよ",
@@ -13300,11 +12980,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1094"
  },
  {
-  "title": "帰りたくなったよ",
-  "artist": "いきものがかり",
-  "id": "artist-1174"
- },
- {
   "album": "あそび",
   "artist": "いきものがかり",
   "centerHigh": null,
@@ -13321,11 +12996,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "title": "彩り",
   "id": "artist-1090"
- },
- {
-  "title": "彩り",
-  "artist": "いきものがかり",
-  "id": "artist-1170"
  },
  {
   "title": "晴々！",
@@ -13346,11 +13016,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1118"
  },
  {
-  "title": "晴々！",
-  "artist": "いきものがかり",
-  "id": "artist-1198"
- },
- {
   "title": "歩いていこう",
   "artist": "いきものがかり",
   "album": "NEWTRAL",
@@ -13367,11 +13032,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "音域データ@ウィキ: 地低mid1G(G3=55)・地高hiC#(C#5=73)・裏声記載なし。カラ音(https://www.karaoto.net/artist/88)も地声mid1G〜hiC#・裏声なしで一致。中心音域・高音頻度・位置の出典なし。アルバム『NEWTRAL』収録を確認。",
   "id": "artist-1119"
- },
- {
-  "title": "歩いていこう",
-  "artist": "いきものがかり",
-  "id": "artist-1199"
  },
  {
   "album": "FUN! FUN! FANFARE!",
@@ -13392,11 +13052,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1106"
  },
  {
-  "title": "熱情のスペクトラム",
-  "artist": "いきものがかり",
-  "id": "artist-1186"
- },
- {
   "title": "生きて、燦々",
   "artist": "いきものがかり",
   "album": null,
@@ -13413,11 +13068,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "地声mid1G#(G#3)〜hiC(C5)、裏声hiD#(D#5)。ラスサビでキー+1、フェイクでも裏声hiD#との備考あり。新曲のため音域wiki単独出典で自信度中。",
   "id": "artist-1098"
- },
- {
-  "title": "生きて、燦々",
-  "artist": "いきものがかり",
-  "id": "artist-1178"
  },
  {
   "album": "ハジマリノウタ",
@@ -13438,11 +13088,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1109"
  },
  {
-  "title": "秋桜",
-  "artist": "いきものがかり",
-  "id": "artist-1189"
- },
- {
   "title": "笑ってたいんだ",
   "artist": "いきものがかり",
   "album": null,
@@ -13459,11 +13104,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-13783.html",
   "note": "地声mid2C(C4)〜hiD(D5)、裏声なし。音域wiki・カラ音・KKTIで一致。hiDは全体で1回のみで、それ以外はhiCが最高音。centerはKKTIの安定音域mid2D#〜hiA#による。",
   "id": "artist-1095"
- },
- {
-  "title": "笑ってたいんだ",
-  "artist": "いきものがかり",
-  "id": "artist-1175"
  },
  {
   "album": null,
@@ -13484,11 +13124,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1091"
  },
  {
-  "title": "笑顔",
-  "artist": "いきものがかり",
-  "id": "artist-1171"
- },
- {
   "album": null,
   "artist": "いきものがかり",
   "centerHigh": null,
@@ -13505,11 +13140,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/88",
   "title": "花は桜 君は美し",
   "id": "artist-1089"
- },
- {
-  "title": "花は桜 君は美し",
-  "artist": "いきものがかり",
-  "id": "artist-1169"
  },
  {
   "album": "ライフアルバム",
@@ -13530,11 +13160,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1087"
  },
  {
-  "title": "茜色の約束",
-  "artist": "いきものがかり",
-  "id": "artist-1167"
- },
- {
   "title": "超ありがとう",
   "artist": "いきものがかり",
   "album": null,
@@ -13551,11 +13176,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "音域データ@ウィキ: 地低mid1G(G3=55)・地高hiC(C5=72)・裏声記載なし。原曲『ありがとう』のレゲエアレンジで音域は原曲と全く同じと出典に記載。カラ音の『ありがとう』も地声mid1G〜hiC・裏声なしで範囲が一致するが本曲自体の直接出典は単一のため中。中心音域・高音頻度・位置の出典なし。収録はコラボ盤『いきものがかり meets 2』のボーナストラックのためalbumはnull。",
   "id": "artist-1120"
- },
- {
-  "title": "超ありがとう",
-  "artist": "いきものがかり",
-  "id": "artist-1200"
  },
  {
   "album": "いきものばかり〜メンバーズBESTセレクション〜",
@@ -13576,11 +13196,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1107"
  },
  {
-  "title": "雪やまぬ夜二人",
-  "artist": "いきものがかり",
-  "id": "artist-1187"
- },
- {
   "album": "あそび",
   "artist": "いきものがかり",
   "centerHigh": null,
@@ -13597,11 +13212,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "title": "青のなかで",
   "id": "artist-1108"
- },
- {
-  "title": "青のなかで",
-  "artist": "いきものがかり",
-  "id": "artist-1188"
  },
  {
   "album": "ライフアルバム",
@@ -13622,11 +13232,6 @@ window.OTO_SONGS_RESEARCHED = [
   "id": "artist-1110"
  },
  {
-  "title": "青春ライン",
-  "artist": "いきものがかり",
-  "id": "artist-1190"
- },
- {
   "album": null,
   "artist": "いきものがかり",
   "centerHigh": 69,
@@ -13643,11 +13248,6 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/88",
   "title": "風が吹いている",
   "id": "artist-1083"
- },
- {
-  "title": "風が吹いている",
-  "artist": "いきものがかり",
-  "id": "artist-1163"
  },
  {
   "album": null,
