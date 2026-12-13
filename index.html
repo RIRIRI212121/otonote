@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オトノート — 自分の音域で歌える曲を見つける</title>
+<meta name="description" content="自分の音域を登録すると、歌いやすい曲と挑戦すれば歌える曲を提案してくれるカラオケノート。推奨キー付き。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>🎵 オトノート</h1>
+  <p class="tagline">自分の音域で歌える曲を見つける</p>
+  <div id="profile-summary" class="profile-summary"></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="recommend" role="tab">おすすめ</button>
+  <button class="tab" data-tab="search" role="tab">曲検索</button>
+  <button class="tab" data-tab="profile" role="tab">音域設定</button>
+  <button class="tab" data-tab="mynote" role="tab">マイノート</button>
+</nav>
+
+<main>
+  <!-- おすすめ -->
+  <section id="tab-recommend" class="tab-panel active">
+    <div class="filter-row">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="easy">① 歌いやすい</button>
+      <button class="chip" data-filter="challenge">② 挑戦すれば歌える</button>
+      <button class="chip" data-filter="key">キー変更で歌える</button>
+    </div>
+    <p class="section-note" id="recommend-note"></p>
+    <div id="recommend-list" class="song-list"></div>
+  </section>
+
+  <!-- 曲検索 -->
+  <section id="tab-search" class="tab-panel">
+    <input type="search" id="search-input" class="search-input" placeholder="曲名・アーティスト名で検索">
+    <div id="search-results" class="song-list"></div>
+    <div id="search-empty" class="empty-box" hidden>
+      <p>データベースに見つかりませんでした。</p>
+      <p class="small">音域が分かる場合は手動で追加できます。追加した曲はこの端末に保存され、判定の対象になります（自信度：低・自己申告）。</p>
+      <form id="manual-add-form">
+        <label>曲名 <input name="title" required></label>
+        <label>アーティスト名 <input name="artist" required></label>
+        <label>地声最低音
+          <select name="chestLow"></select>
+        </label>
+        <label>地声最高音
+          <select name="chestHigh"></select>
+        </label>
+        <label>裏声最高音（なければ空欄）
+          <select name="falsettoHigh"></select>
+        </label>
+        <button type="submit" class="primary-btn">この曲を追加する</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 音域設定 -->
+  <section id="tab-profile" class="tab-panel">
+    <h2>ピアノ鍵盤で登録</h2>
+    <p class="small">設定したい項目を選んで、鍵盤をタップしてください。音も鳴ります。</p>
+    <div class="profile-fields" id="profile-fields"></div>
+    <div id="piano" class="piano" aria-label="ピアノ鍵盤"></div>
+
+    <h2>歌える曲から推定</h2>
+    <p class="small">原曲キーで歌ったときの感覚で選んでください。「無理」な曲があると推定が正確になります。</p>
+    <div id="calibration-list"></div>
+    <button id="estimate-btn" class="primary-btn">この評価から音域を推定する</button>
+    <div id="estimate-result" class="estimate-result" hidden></div>
+  </section>
+
+  <!-- マイノート -->
+  <section id="tab-mynote" class="tab-panel">
+    <div class="filter-row">
+      <button class="chip active" data-note-filter="all">全部</button>
+      <button class="chip" data-note-filter="want">歌ってみたい</button>
+      <button class="chip" data-note-filter="sang">歌った</button>
+      <button class="chip" data-note-filter="fav">お気に入り</button>
+    </div>
+    <div id="mynote-list" class="song-list"></div>
+    <p id="mynote-empty" class="empty-box">まだ登録がありません。おすすめや検索から「登録」してみてください。</p>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p>音域データは出典・自信度付きで1曲ずつ確認して登録しています。間違いを見つけたら教えてください。</p>
+  <p><a href="https://www.clubdam.com/ranking/" target="_blank" rel="noopener">CLUB DAM ランキング</a> を参考にしています。</p>
+</footer>
+
+<script src="js/logic.js"></script>
+<script src="js/data.js"></script>
+<script src="js/data-researched.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
