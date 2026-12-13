@@ -79,7 +79,9 @@
     var p = state.profile;
     var html = '<div class="range-bar">';
     html += '<div class="user-band" style="left:' + barPos(p.chestLow) + "%;width:" +
-      (barPos(p.chestLimit) - barPos(p.chestLow)) + '%" title="自分の地声範囲"></div>';
+      (barPos(p.chestLimit) - barPos(p.chestLow)) + '%" title="自分の地声範囲（限界まで）"></div>';
+    html += '<div class="user-comfort-band" style="left:' + barPos(p.chestLow) + "%;width:" +
+      (barPos(p.chestHigh) - barPos(p.chestLow)) + '%" title="余裕で出る範囲"></div>';
     html += '<div class="song-band" style="left:' + barPos(song.chestLow) + "%;width:" +
       Math.max(1.5, barPos(song.chestHigh) - barPos(song.chestLow)) + '%"></div>';
     if (song.falsettoHigh != null && song.falsettoHigh > song.chestHigh) {
@@ -362,7 +364,8 @@
     var html = "";
     whites.forEach(function (m) {
       var cls = "white-key";
-      if (m >= state.profile.chestLow && m <= state.profile.chestLimit) cls += " in-range";
+      if (m >= state.profile.chestLow && m <= state.profile.chestHigh) cls += " in-range";
+      else if (m > state.profile.chestHigh && m <= state.profile.chestLimit) cls += " limit-range";
       if (state.profile[selectedField] === m) cls += " selected-key";
       var label = m % 12 === 0 ? L.karaokeName(m) : "";
       html += '<button class="' + cls + '" data-midi="' + m + '" aria-label="' + L.noteLabel(m) + '">' +
@@ -376,7 +379,8 @@
       var leftWhite = whiteIndex[b - 1];
       if (leftWhite == null) continue;
       var cls2 = "black-key";
-      if (b >= state.profile.chestLow && b <= state.profile.chestLimit) cls2 += " in-range";
+      if (b >= state.profile.chestLow && b <= state.profile.chestHigh) cls2 += " in-range";
+      else if (b > state.profile.chestHigh && b <= state.profile.chestLimit) cls2 += " limit-range";
       if (state.profile[selectedField] === b) cls2 += " selected-key";
       html += '<button class="' + cls2 + '" data-midi="' + b + '" aria-label="' + L.noteLabel(b) +
         '" style="left:calc(' + ((leftWhite + 1) * whiteW) + "% - " + (whiteW * 0.32) + "%);width:" +

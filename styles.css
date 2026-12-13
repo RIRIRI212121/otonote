@@ -434,3 +434,11 @@ main {
 .card-rating { display: flex; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .card-rating-label { font-size: 0.82rem; color: var(--muted); margin-right: 2px; }
 .more-btn { display: block; width: 100%; margin: 14px 0 4px; padding: 12px; }
+/* 緑=余裕で出る範囲、薄緑=限界まで */
+.white-key.limit-range { background: #eef6f1; }
+.black-key.limit-range { background: #7fae94; }
+.range-bar .user-comfort-band {
+  position: absolute; top: 0; bottom: 0;
+  background: rgba(46, 158, 107, 0.32);
+  border-right: 2px solid var(--easy);
+}
