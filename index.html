@@ -17,8 +17,9 @@
 
 <nav class="tabs" role="tablist">
   <button class="tab active" data-tab="recommend" role="tab">おすすめ</button>
-  <button class="tab" data-tab="search" role="tab">曲検索</button>
-  <button class="tab" data-tab="profile" role="tab">音域設定</button>
+  <button class="tab" data-tab="search" role="tab">検索</button>
+  <button class="tab" data-tab="singable" role="tab">歌える曲</button>
+  <button class="tab" data-tab="profile" role="tab">音域</button>
   <button class="tab" data-tab="mynote" role="tab">マイノート</button>
 </nav>
 
@@ -57,6 +58,41 @@
         <button type="submit" class="primary-btn">この曲を追加する</button>
       </form>
     </div>
+  </section>
+
+
+  <!-- 歌える曲 -->
+  <section id="tab-singable" class="tab-panel">
+    <h2>歌える曲を追加</h2>
+    <p class="small">「これも歌える！」という曲を検索して、原曲キーでの感覚を選んでください。追加するほど音域の推定が正確になります。</p>
+    <input type="search" id="singable-search" class="search-input" placeholder="曲名・アーティスト名で検索">
+    <div id="singable-results"></div>
+    <div id="singable-empty" class="empty-box" hidden>
+      <p>データベースに見つかりませんでした。手動で追加できます。</p>
+      <form id="singable-add-form">
+        <label>曲名 <input name="title" required></label>
+        <label>アーティスト名 <input name="artist" required></label>
+        <label>原曲キーでの感覚
+          <select name="rating">
+            <option value="easy">余裕で歌える</option>
+            <option value="giri">ギリギリ歌える</option>
+            <option value="muri">無理</option>
+          </select>
+        </label>
+        <label>地声最低音（分かれば）
+          <select name="chestLow"></select>
+        </label>
+        <label>地声最高音（分かれば）
+          <select name="chestHigh"></select>
+        </label>
+        <button type="submit" class="primary-btn">この曲を追加する</button>
+      </form>
+    </div>
+    <h2>追加した曲</h2>
+    <div id="singable-list"></div>
+    <p id="singable-none" class="empty-box">まだ追加がありません。上の検索から追加してみてください。</p>
+    <button id="singable-estimate-btn" class="primary-btn">追加した曲から音域を再推定する</button>
+    <div id="singable-estimate-result" class="estimate-result" hidden></div>
   </section>
 
   <!-- 音域設定 -->

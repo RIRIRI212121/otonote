@@ -334,12 +334,46 @@
     document.getElementById("mynote-empty").style.display = songs.length ? "none" : "";
   }
 
+
+  // ---------- 歌える曲タブ ----------
+  function ratingItemHtml(s) {
+    var rating = state.calibration[s.id] || "";
+    function btn(v, label) {
+      return '<button class="rating-btn' + (rating === v ? " active" : "") +
+        '" data-cal-song="' + esc(s.id) + '" data-rating="' + v + '">' + label + "</button>";
+    }
+    var range = s.chestLow != null
+      ? " / 地声 " + L.karaokeName(s.chestLow) + "〜" + L.karaokeName(s.chestHigh) : " / 音域未登録";
+    return '<div class="calibration-item"><div><span class="cal-title">' + esc(s.title) + "</span> " +
+      '<span class="cal-artist">' + esc(s.artist) + range + "</span></div>" +
+      '<div class="rating-btns">' + btn("easy", "余裕") + btn("giri", "ギリギリ") + btn("muri", "無理") + "</div></div>";
+  }
+
+  function renderSingable() {
+    var input = document.getElementById("singable-search");
+    if (!input) return;
+    var q = input.value.trim().toLowerCase();
+    var results = q ? allSongs().filter(function (s) {
+      return (s.title + " " + s.artist).toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 20) : [];
+    document.getElementById("singable-results").innerHTML = results.map(ratingItemHtml).join("");
+    var empty = document.getElementById("singable-empty");
+    empty.hidden = !(q && results.length === 0);
+    if (q && results.length === 0) {
+      document.getElementById("singable-add-form").elements.title.value = input.value.trim();
+    }
+    var rated = Object.keys(state.calibration).map(songById).filter(Boolean);
+    document.getElementById("singable-list").innerHTML = rated.map(ratingItemHtml).join("");
+    document.getElementById("singable-none").style.display = rated.length ? "none" : "";
+  }
+
   function renderAll() {
     renderProfileFields();
     renderPiano();
     renderRecommend();
     renderSearch();
     renderCalibration();
+    renderSingable();
     renderMyNote();
   }
 
@@ -400,6 +434,59 @@
     renderAll();
   });
 
+
+  var singableSearch = document.getElementById("singable-search");
+  if (singableSearch) singableSearch.addEventListener("input", renderSingable);
+  var singableForm = document.getElementById("singable-add-form");
+  if (singableForm) {
+    fillNoteSelect(singableForm.elements.chestLow, true);
+    fillNoteSelect(singableForm.elements.chestHigh, true);
+    singableForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var f = singableForm.elements;
+      var song = {
+        id: "manual-" + Date.now(),
+        title: f.title.value.trim(),
+        artist: f.artist.value.trim(),
+        album: null,
+        chestLow: f.chestLow.value ? parseInt(f.chestLow.value, 10) : null,
+        chestHigh: f.chestHigh.value ? parseInt(f.chestHigh.value, 10) : null,
+        falsettoHigh: null,
+        highFreq: "some", centerLow: null, centerHigh: null,
+        highPosition: null, lowPosition: null,
+        confidence: "低", sourceUrl: null,
+        note: "歌える曲として手動追加（自己申告）", damRank: null
+      };
+      if (!song.title || !song.artist) return;
+      state.manualSongs.push(song);
+      state.calibration[song.id] = f.rating.value;
+      saveState();
+      singableSearch.value = "";
+      renderAll();
+    });
+  }
+  var singableEstimateBtn = document.getElementById("singable-estimate-btn");
+  if (singableEstimateBtn) singableEstimateBtn.addEventListener("click", function () {
+    var entries = Object.keys(state.calibration).map(function (id) {
+      var song = songById(id);
+      return song && song.chestLow != null ? { song: song, rating: state.calibration[id] } : null;
+    }).filter(Boolean);
+    var box = document.getElementById("singable-estimate-result");
+    var result = L.estimateProfile(entries);
+    box.hidden = false;
+    if (!result) {
+      box.innerHTML = "音域データのある曲を「余裕」または「ギリギリ」で1曲以上追加してください。";
+      return;
+    }
+    if (result.profile.falsettoHigh == null) result.profile.falsettoHigh = state.profile.falsettoHigh;
+    state.profile = result.profile;
+    saveState();
+    box.innerHTML = "<b>音域を更新しました</b><ul>" +
+      result.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
+      '<p class="small">おすすめタブの判定も更新されています。</p>';
+    renderAll();
+  });
+
   document.getElementById("estimate-btn").addEventListener("click", runEstimate);
 
   document.addEventListener("click", function (ev) {
@@ -445,6 +532,7 @@
       else state.calibration[cid] = cal.dataset.rating;
       saveState();
       renderCalibration();
+      renderSingable();
       return;
     }
     var del = ev.target.closest("[data-note-delete]");
