@@ -61,6 +61,19 @@
     });
   }
 
+  // 検索の表記ゆれ吸収: カタカナ→ひらがな、全角英数→半角、空白・記号除去、小文字化
+  function normalizeText(s) {
+    return String(s == null ? "" : s)
+      .replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); })
+      .replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .toLowerCase()
+      .replace(/[\s　・･\-ー~〜!！?？.,、。'"’“”()（）\[\]【】/／&＆+＋=＝]/g, "");
+  }
+  function songMatches(song, normalizedQuery) {
+    if (!normalizedQuery) return true;
+    return normalizeText(song.title + song.artist).indexOf(normalizedQuery) !== -1;
+  }
+
   function rangeBarHtml(song) {
     if (song.chestLow == null || song.chestHigh == null) return "";
     var p = state.profile;
@@ -125,6 +138,12 @@
     }
 
     html += rangeBarHtml(song);
+    // カードから直接評価（原曲キーでの感覚）。無理を付けるとおすすめから消える
+    html += '<div class="card-rating"><span class="card-rating-label">原曲キーで</span>' +
+      [["easy", "余裕"], ["giri", "ギリギリ"], ["muri", "無理"]].map(function (pair) {
+        return '<button class="rating-btn' + (myRating === pair[0] ? " active" : "") +
+          '" data-cal-song="' + esc(song.id) + '" data-rating="' + pair[0] + '">' + pair[1] + "</button>";
+      }).join("") + "</div>";
     html += '<button class="detail-toggle" data-detail="' + esc(song.id) + '">詳細を見る</button>';
     html += '<div class="song-detail" hidden>' + detailHtml(song) + "</div>";
 
@@ -174,6 +193,8 @@
 
   // ---------- おすすめ ----------
   var recommendFilter = "easy";
+  var recommendLimit = 30;
+  var searchLimit = 30;
 
   function isFavoriteArtist(artist) {
     return (state.favoriteArtists || []).indexOf(artist) !== -1;
@@ -252,12 +273,13 @@
       return { song: s, judged: j };
     });
     var searchEl = document.getElementById("recommend-search");
-    var q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+    var q = searchEl ? normalizeText(searchEl.value) : "";
     var highEl = document.getElementById("recommend-high-max");
     var highMax = highEl && highEl.value ? parseInt(highEl.value, 10) : null;
     var filtered = judged.filter(function (x) {
       if (x.judged.original.level === "unknown") return false; // 音域未登録は検索のみ
-      if (q && (x.song.title + " " + x.song.artist).toLowerCase().indexOf(q) === -1) return false;
+      if (state.calibration[x.song.id] === "muri") return false; // 無理と評価した曲はおすすめから隠す
+      if (!songMatches(x.song, q)) return false;
       if (highMax != null && (x.song.chestHigh == null || x.song.chestHigh > highMax)) return false;
       if (recommendFilter === "all") return true;
       if (recommendFilter === "key") return !!x.judged.recommended;
@@ -268,21 +290,28 @@
       songs.length + "曲を判定中（DAMランキング順→歌いやすさ順）。" +
       "①歌いやすい " + counts.easy + "曲 / ②挑戦 " + counts.challenge + "曲 / キー変更で歌える " + counts.key + "曲" +
       ((q || highMax != null) ? "（絞り込み結果 " + filtered.length + "曲）" : "");
+    var shown = filtered.slice(0, recommendLimit);
     document.getElementById("recommend-list").innerHTML =
-      filtered.length ? filtered.map(function (x) { return songCardHtml(x.song); }).join("")
+      filtered.length ? shown.map(function (x) { return songCardHtml(x.song); }).join("") +
+        (filtered.length > shown.length
+          ? '<button class="primary-btn more-btn" data-more="recommend">もっと見る（残り' +
+            (filtered.length - shown.length) + "曲）</button>" : "")
         : '<p class="empty-box">' + (recommendFilter === "fav"
-          ? "好きなアーティストがまだ登録されていません。上の入力欄から追加してみてください。"
+          ? "好きなアーティストがまだ登録されていません。曲カードの歌手名の横の♡から登録してみてください。"
           : "この条件の曲はまだありません。音域設定を見直すか、曲検索から追加してみてください。") + "</p>";
   }
 
   // ---------- 曲検索 ----------
   function renderSearch() {
-    var q = document.getElementById("search-input").value.trim().toLowerCase();
-    var results = q ? allSongs().filter(function (s) {
-      return (s.title + " " + s.artist).toLowerCase().indexOf(q) !== -1;
-    }) : [];
+    var raw = document.getElementById("search-input").value.trim();
+    var q = normalizeText(raw);
+    var results = q ? allSongs().filter(function (s) { return songMatches(s, q); }) : [];
+    var shown = results.slice(0, searchLimit);
     document.getElementById("search-results").innerHTML =
-      results.map(function (s) { return songCardHtml(s); }).join("");
+      shown.map(function (s) { return songCardHtml(s); }).join("") +
+      (results.length > shown.length
+        ? '<button class="primary-btn more-btn" data-more="search">もっと見る（残り' +
+          (results.length - shown.length) + "曲）</button>" : "");
     document.getElementById("search-empty").hidden = !(q && results.length === 0);
     if (q && results.length === 0) {
       var form = document.getElementById("manual-add-form");
@@ -460,10 +489,8 @@
   function renderSingable() {
     var input = document.getElementById("singable-search");
     if (!input) return;
-    var q = input.value.trim().toLowerCase();
-    var results = q ? allSongs().filter(function (s) {
-      return (s.title + " " + s.artist).toLowerCase().indexOf(q) !== -1;
-    }).slice(0, 20) : [];
+    var q = normalizeText(input.value);
+    var results = q ? allSongs().filter(function (s) { return songMatches(s, q); }).slice(0, 20) : [];
     document.getElementById("singable-results").innerHTML = results.map(ratingItemHtml).join("");
     var empty = document.getElementById("singable-empty");
     empty.hidden = !(q && results.length === 0);
@@ -481,9 +508,10 @@
     renderFavoriteArtists();
     renderRecommend();
     renderSearch();
-    renderCalibration();
     renderSingable();
     renderMyNote();
+    // 音域タブの全曲リストは重いので、タブを開いたときに描画する
+    if (document.getElementById("tab-profile").classList.contains("active")) renderCalibration();
   }
 
   // ---------- イベント ----------
@@ -493,6 +521,9 @@
       document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
       tab.classList.add("active");
       document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+      if (tab.dataset.tab === "profile") renderCalibration();
+      if (tab.dataset.tab === "singable") renderSingable();
+      if (tab.dataset.tab === "mynote") renderMyNote();
     });
   });
 
@@ -501,6 +532,7 @@
       document.querySelectorAll("[data-filter]").forEach(function (c) { c.classList.remove("active"); });
       chip.classList.add("active");
       recommendFilter = chip.dataset.filter;
+      recommendLimit = 30;
       renderRecommend();
     });
   });
@@ -521,9 +553,9 @@
     });
   });
 
-  document.getElementById("search-input").addEventListener("input", renderSearch);
+  document.getElementById("search-input").addEventListener("input", function () { searchLimit = 30; renderSearch(); });
   var recommendSearch = document.getElementById("recommend-search");
-  if (recommendSearch) recommendSearch.addEventListener("input", renderRecommend);
+  if (recommendSearch) recommendSearch.addEventListener("input", function () { recommendLimit = 30; renderRecommend(); });
   var recommendHighMax = document.getElementById("recommend-high-max");
   if (recommendHighMax) {
     for (var hm = 60; hm <= 79; hm++) {
@@ -532,7 +564,7 @@
       opt.textContent = "最高音：" + L.karaokeName(hm) + "以下";
       recommendHighMax.appendChild(opt);
     }
-    recommendHighMax.addEventListener("change", renderRecommend);
+    recommendHighMax.addEventListener("change", function () { recommendLimit = 30; renderRecommend(); });
   }
 
   var manualForm = document.getElementById("manual-add-form");
@@ -625,7 +657,7 @@
     var artists = [];
     allSongs().forEach(function (s) { if (artists.indexOf(s.artist) === -1) artists.push(s.artist); });
     var exact = artists.filter(function (x) { return x === name; });
-    var partial = artists.filter(function (x) { return x.toLowerCase().indexOf(name.toLowerCase()) !== -1; });
+    var partial = artists.filter(function (x) { return normalizeText(x).indexOf(normalizeText(name)) !== -1; });
     if (!exact.length && partial.length === 1) name = partial[0];
     if (!isFavoriteArtist(name)) {
       state.favoriteArtists.push(name);
@@ -691,6 +723,12 @@
   document.getElementById("estimate-btn").addEventListener("click", runEstimate);
 
   document.addEventListener("click", function (ev) {
+    var more = ev.target.closest("[data-more]");
+    if (more) {
+      if (more.dataset.more === "recommend") { recommendLimit += 30; renderRecommend(); }
+      else { searchLimit += 30; renderSearch(); }
+      return;
+    }
     var reg = ev.target.closest("[data-register]");
     if (reg) {
       var id = reg.dataset.register;
@@ -732,7 +770,7 @@
       if (state.calibration[cid] === cal.dataset.rating) delete state.calibration[cid];
       else state.calibration[cid] = cal.dataset.rating;
       saveState();
-      renderCalibration();
+      if (document.getElementById("tab-profile").classList.contains("active")) renderCalibration();
       renderSingable();
       renderMyNote();
       renderRecommend();
