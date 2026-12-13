@@ -16,10 +16,11 @@
         s.saved = s.saved || {};
         s.calibration = s.calibration || {};
         s.manualSongs = s.manualSongs || [];
+        if (s.onboarded === undefined) s.onboarded = true; // 既存ユーザーは設定済み扱い
         return s;
       }
     } catch (e) { /* 破損時は初期化 */ }
-    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [] };
+    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], onboarded: false };
   }
   function saveState() {
     try { localStorage.setItem("otonote-v1", JSON.stringify(state)); } catch (e) {}
@@ -474,5 +475,171 @@
     }
   });
 
+
+  // ---------- 初回オンボーディング ----------
+  var OB_PRESETS = {
+    male: {
+      good:   { chestLow: 45, chestHigh: 69, chestLimit: 71, falsettoHigh: 74 },
+      normal: { chestLow: 47, chestHigh: 67, chestLimit: 69, falsettoHigh: 72 },
+      weak:   { chestLow: 48, chestHigh: 64, chestLimit: 65, falsettoHigh: 69 }
+    },
+    female: {
+      good:   { chestLow: 53, chestHigh: 74, chestLimit: 76, falsettoHigh: 79 },
+      normal: { chestLow: 55, chestHigh: 71, chestLimit: 72, falsettoHigh: 76 },
+      weak:   { chestLow: 55, chestHigh: 69, chestLimit: 69, falsettoHigh: 72 }
+    },
+    other: {
+      good:   { chestLow: 48, chestHigh: 71, chestLimit: 72, falsettoHigh: 76 },
+      normal: { chestLow: 50, chestHigh: 69, chestLimit: 71, falsettoHigh: 74 },
+      weak:   { chestLow: 50, chestHigh: 67, chestLimit: 69, falsettoHigh: 72 }
+    }
+  };
+  var OB_SONGS = {
+    male: ["水平線", "Lemon", "チェリー", "奏(かなで)", "小さな恋のうた", "高嶺の花子さん", "サウダージ", "怪獣の花唄", "栄光の架橋", "I LOVE YOU"],
+    female: ["マリーゴールド", "ハナミズキ", "糸", "カブトムシ", "雪の華", "Story", "First Love", "愛をこめて花束を", "366日", "丸の内サディスティック"],
+    other: ["水平線", "マリーゴールド", "Lemon", "ハナミズキ", "チェリー", "糸", "高嶺の花子さん", "雪の華", "小さな恋のうた", "Story"]
+  };
+  var ob = null;
+
+  function obSongs() {
+    var titles = OB_SONGS[ob.gender] || OB_SONGS.other;
+    return titles.map(function (t) {
+      return allSongs().filter(function (s) { return s.title === t; })[0];
+    }).filter(Boolean);
+  }
+
+  function renderOnboarding() {
+    var box = document.getElementById("onboarding");
+    if (!ob) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    var dots = [1, 2, 3, 4].map(function (i) {
+      return '<span class="ob-dot' + (ob.step >= i ? " active" : "") + '"></span>';
+    }).join("");
+    var body = "";
+    if (ob.step === 1) {
+      body = '<div class="ob-emoji">🎵</div>' +
+        '<h2 class="ob-title">こんにちは！<br>オトノートへようこそ</h2>' +
+        '<p class="ob-text">オトノートは、あなたの音域に合うカラオケ曲を見つけるノートです。</p>' +
+        '<p class="ob-text">声が低くて歌える曲が少ない、高音が苦手で新しい曲を探すのが大変…。そんなときに、<b>①歌いやすい曲</b>と<b>②挑戦すれば歌える曲</b>を、推奨キー付きで提案します。</p>' +
+        '<p class="ob-text">まずは1分ほどで、あなたの音域を教えてください。</p>' +
+        '<button class="primary-btn ob-main-btn" data-ob="start">はじめる</button>' +
+        '<button class="ob-skip" data-ob="skip">あとで設定する</button>';
+    } else if (ob.step === 2) {
+      body = '<h2 class="ob-title">あなたの性別は？</h2>' +
+        '<p class="ob-text">音域の目安を決めるために使います。あとから変更できます。</p>' +
+        '<div class="ob-choices">' +
+        '<button class="ob-choice" data-ob-gender="male">男性</button>' +
+        '<button class="ob-choice" data-ob-gender="female">女性</button>' +
+        '<button class="ob-choice" data-ob-gender="other">答えない</button>' +
+        '</div>';
+    } else if (ob.step === 3) {
+      body = '<h2 class="ob-title">高い音は得意ですか？</h2>' +
+        '<p class="ob-text">カラオケでサビの高音を歌うときの感覚で選んでください。</p>' +
+        '<div class="ob-choices">' +
+        '<button class="ob-choice" data-ob-apt="good">得意<small>高音も気持ちよく出る</small></button>' +
+        '<button class="ob-choice" data-ob-apt="normal">普通<small>曲によってはきつい</small></button>' +
+        '<button class="ob-choice" data-ob-apt="weak">苦手<small>高音はすぐ裏返る・出ない</small></button>' +
+        '</div>';
+    } else if (ob.step === 4) {
+      var songs = obSongs();
+      var rated = Object.keys(ob.ratings).filter(function (id) { return ob.ratings[id] !== "unknown"; }).length;
+      body = '<h2 class="ob-title">この曲、原曲キーで歌えますか？</h2>' +
+        '<p class="ob-text">知っている曲だけでOKです。「無理」な曲があると音域の推定が正確になります。（' + rated + '曲回答中）</p>' +
+        songs.map(function (s) {
+          var r = ob.ratings[s.id] || "";
+          function btn(v, label) {
+            return '<button class="rating-btn' + (r === v ? " active" : "") +
+              '" data-ob-song="' + esc(s.id) + '" data-ob-rating="' + v + '">' + label + "</button>";
+          }
+          return '<div class="calibration-item"><div><span class="cal-title">' + esc(s.title) + "</span> " +
+            '<span class="cal-artist">' + esc(s.artist) + "</span></div>" +
+            '<div class="rating-btns">' + btn("easy", "余裕") + btn("giri", "ギリギリ") +
+            btn("muri", "無理") + btn("unknown", "知らない") + "</div></div>";
+        }).join("") +
+        '<button class="primary-btn ob-main-btn" data-ob="finish"' + (rated >= 3 ? "" : " disabled") +
+        '>音域を決める（あと' + Math.max(0, 3 - rated) + '曲）</button>' +
+        '<button class="ob-skip" data-ob="finish-preset">曲の回答をスキップする</button>';
+    } else if (ob.step === 5) {
+      var p = state.profile;
+      var counts = { easy: 0, challenge: 0 };
+      allSongs().forEach(function (s) {
+        var level = L.judgeSong(p, s).original.level;
+        if (counts[level] !== undefined) counts[level]++;
+      });
+      body = '<div class="ob-emoji">🎤</div>' +
+        '<h2 class="ob-title">あなたの音域が決まりました</h2>' +
+        '<p class="ob-text">地声 <b>' + L.noteLabel(p.chestLow) + " 〜 " + L.noteLabel(p.chestHigh) + "</b>（余裕）<br>" +
+        "単発の限界 " + L.noteLabel(p.chestLimit) + " ／ 裏声 " + L.noteLabel(p.falsettoHigh) + " まで</p>" +
+        '<p class="ob-text">今のランキング曲の中に、<b>①歌いやすい曲が' + counts.easy + '曲</b>、<b>②挑戦すれば歌える曲が' + counts.challenge + '曲</b>あります。</p>' +
+        '<p class="ob-text">音域は「音域設定」タブでいつでも微調整できます。</p>' +
+        '<button class="primary-btn ob-main-btn" data-ob="done">では、見てみましょう</button>';
+    }
+    box.innerHTML = '<div class="ob-card"><div class="ob-dots">' + dots + "</div>" + body + "</div>";
+    box.scrollTop = 0;
+  }
+
+  function startOnboarding() {
+    ob = { step: 1, gender: "other", aptitude: "normal", ratings: {} };
+    renderOnboarding();
+  }
+
+  function finishOnboarding(useRatings) {
+    var preset = OB_PRESETS[ob.gender][ob.aptitude];
+    var profile = Object.assign({}, preset);
+    if (useRatings) {
+      var entries = Object.keys(ob.ratings)
+        .filter(function (id) { return ob.ratings[id] !== "unknown"; })
+        .map(function (id) {
+          var song = songById(id);
+          return song ? { song: song, rating: ob.ratings[id] } : null;
+        }).filter(Boolean);
+      entries.forEach(function (e) { state.calibration[e.song.id] = e.rating; });
+      var result = L.estimateProfile(entries);
+      if (result) {
+        profile.chestLow = Math.min(preset.chestLow, result.profile.chestLow);
+        profile.chestHigh = result.profile.chestHigh;
+        profile.chestLimit = Math.max(result.profile.chestLimit, profile.chestHigh);
+        if (result.profile.falsettoHigh != null) {
+          profile.falsettoHigh = Math.max(preset.falsettoHigh, result.profile.falsettoHigh);
+        }
+      }
+    }
+    state.profile = profile;
+    state.onboarded = true;
+    saveState();
+    ob.step = 5;
+    renderAll();
+    renderOnboarding();
+  }
+
+  document.addEventListener("click", function (ev) {
+    if (!ob) return;
+    var action = ev.target.closest("[data-ob]");
+    var gender = ev.target.closest("[data-ob-gender]");
+    var apt = ev.target.closest("[data-ob-apt]");
+    var rate = ev.target.closest("[data-ob-song]");
+    if (gender) { ob.gender = gender.dataset.obGender; ob.step = 3; renderOnboarding(); return; }
+    if (apt) { ob.aptitude = apt.dataset.obApt; ob.step = 4; renderOnboarding(); return; }
+    if (rate) {
+      var id = rate.dataset.obSong;
+      if (ob.ratings[id] === rate.dataset.obRating) delete ob.ratings[id];
+      else ob.ratings[id] = rate.dataset.obRating;
+      renderOnboarding();
+      return;
+    }
+    if (!action) return;
+    var kind = action.dataset.ob;
+    if (kind === "start") { ob.step = 2; renderOnboarding(); }
+    else if (kind === "skip") {
+      state.onboarded = true; saveState(); ob = null; renderOnboarding();
+    } else if (kind === "finish") finishOnboarding(true);
+    else if (kind === "finish-preset") finishOnboarding(false);
+    else if (kind === "done") { ob = null; renderOnboarding(); var t = document.querySelector('.tab[data-tab="recommend"]'); if (t) t.click(); window.scrollTo(0, 0); }
+  });
+
+  var redoBtn = document.getElementById("redo-onboarding-btn");
+  if (redoBtn) redoBtn.addEventListener("click", startOnboarding);
+
   renderAll();
+  if (!state.onboarded) startOnboarding();
 })();
