@@ -813,7 +813,7 @@
     }).filter(Boolean);
   }
 
-  function renderOnboarding() {
+  function renderOnboarding(keepScroll) {
     var box = document.getElementById("onboarding");
     if (!ob) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false;
@@ -881,8 +881,9 @@
     }
     var back = (ob.step >= 2 && ob.step <= 4)
       ? '<button class="ob-back" data-ob="back">← 戻る</button>' : "";
+    var prevScroll = box.scrollTop;
     box.innerHTML = '<div class="ob-card">' + back + '<div class="ob-dots">' + dots + "</div>" + body + "</div>";
-    box.scrollTop = 0;
+    box.scrollTop = keepScroll ? prevScroll : 0;
   }
 
 
@@ -951,7 +952,7 @@
       var id = rate.dataset.obSong;
       if (ob.ratings[id] === rate.dataset.obRating) delete ob.ratings[id];
       else ob.ratings[id] = rate.dataset.obRating;
-      renderOnboarding();
+      renderOnboarding(true); // 回答のたびに一番上に戻らないようにスクロール位置を保持
       return;
     }
     if (!action) return;
