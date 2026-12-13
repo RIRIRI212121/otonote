@@ -583,14 +583,27 @@
     }
   };
   var OB_SONGS = {
-    male: ["水平線", "Lemon", "チェリー", "奏(かなで)", "小さな恋のうた", "高嶺の花子さん", "サウダージ", "怪獣の花唄", "栄光の架橋", "I LOVE YOU"],
-    female: ["マリーゴールド", "ハナミズキ", "糸", "カブトムシ", "雪の華", "Story", "First Love", "愛をこめて花束を", "366日", "丸の内サディスティック"],
-    other: ["水平線", "マリーゴールド", "Lemon", "ハナミズキ", "チェリー", "糸", "高嶺の花子さん", "雪の華", "小さな恋のうた", "Story"]
+    male: {
+      good: ["ライラック", "ダーリン", "シンデレラボーイ", "怪獣の花唄", "高嶺の花子さん", "Pretender", "ケセラセラ", "Soranji", "恋人ごっこ", "シャルル"],
+      normal: ["水平線", "Lemon", "チェリー", "奏(かなで)", "小さな恋のうた", "高嶺の花子さん", "サウダージ", "怪獣の花唄", "栄光の架橋", "I LOVE YOU"],
+      weak: ["サクラウサギ", "水平線", "恋", "ハッピーエンド", "奏(かなで)", "Lemon", "I LOVE YOU", "メロディー", "島人ぬ宝", "赤い糸"]
+    },
+    female: {
+      good: ["愛をこめて花束を", "First Love", "366日", "丸の内サディスティック", "雪の華", "Story", "ハレンチ", "晩餐歌", "アイノカタチ feat.HIDE(GReeeeN)", "大阪LOVER"],
+      normal: ["マリーゴールド", "ハナミズキ", "糸", "カブトムシ", "雪の華", "Story", "First Love", "愛をこめて花束を", "366日", "丸の内サディスティック"],
+      weak: ["糸", "ハナミズキ", "マリーゴールド", "カブトムシ", "木綿のハンカチーフ", "KissHug", "気まぐれロマンティック", "タッチ", "裸の心", "未来予想図Ⅱ"]
+    },
+    other: {
+      good: ["ライラック", "愛をこめて花束を", "シンデレラボーイ", "First Love", "怪獣の花唄", "366日", "Pretender", "雪の華", "ケセラセラ", "丸の内サディスティック"],
+      normal: ["水平線", "マリーゴールド", "Lemon", "ハナミズキ", "チェリー", "糸", "高嶺の花子さん", "雪の華", "小さな恋のうた", "Story"],
+      weak: ["サクラウサギ", "糸", "水平線", "ハナミズキ", "恋", "マリーゴールド", "奏(かなで)", "カブトムシ", "I LOVE YOU", "木綿のハンカチーフ"]
+    }
   };
   var ob = null;
 
   function obSongs() {
-    var titles = OB_SONGS[ob.gender] || OB_SONGS.other;
+    var byGender = OB_SONGS[ob.gender] || OB_SONGS.other;
+    var titles = byGender[ob.aptitude] || byGender.normal;
     return titles.map(function (t) {
       return allSongs().filter(function (s) { return s.title === t; })[0];
     }).filter(Boolean);
@@ -632,7 +645,7 @@
       var songs = obSongs();
       var rated = Object.keys(ob.ratings).filter(function (id) { return ob.ratings[id] !== "unknown"; }).length;
       body = '<h2 class="ob-title">この曲、原曲キーで歌えますか？</h2>' +
-        '<p class="ob-text">知っている曲だけでOKです。「無理」な曲があると音域の推定が正確になります。（' + rated + '曲回答中）</p>' +
+        '<p class="ob-text">' + (ob.aptitude === "good" ? "高音が得意な人向けに、高めの曲を集めました。" : ob.aptitude === "weak" ? "高音が苦手な人向けに、低めの曲を集めました。" : "") + '知っている曲だけでOKです。「無理」な曲があると音域の推定が正確になります。（' + rated + '曲回答中）</p>' +
         songs.map(function (s) {
           var r = ob.ratings[s.id] || "";
           function btn(v, label) {
@@ -668,6 +681,27 @@
     box.scrollTop = 0;
   }
 
+
+  // 初回設定の完了は、状態データ・専用キー・Cookieの3か所に残す。
+  // どれか1つでも残っていれば、アップデート後も初回画面を出さない。
+  function markOnboarded() {
+    state.onboarded = true;
+    saveState();
+    try { localStorage.setItem("otonote-onboarded", "1"); } catch (e) {}
+    try {
+      document.cookie = "otonote-onboarded=1; max-age=" + (60 * 60 * 24 * 365) + "; path=/; SameSite=Lax";
+    } catch (e) {}
+  }
+  function hasHistory() {
+    if (state.onboarded) return true;
+    try { if (localStorage.getItem("otonote-onboarded")) return true; } catch (e) {}
+    try { if (document.cookie.indexOf("otonote-onboarded=1") !== -1) return true; } catch (e) {}
+    // 保存曲・評価・手動追加のどれかがあれば利用履歴ありとみなす
+    if (Object.keys(state.saved).length || Object.keys(state.calibration).length ||
+        state.manualSongs.length) return true;
+    return false;
+  }
+
   function startOnboarding() {
     ob = { step: 1, gender: "other", aptitude: "normal", ratings: {} };
     renderOnboarding();
@@ -695,8 +729,7 @@
       }
     }
     state.profile = profile;
-    state.onboarded = true;
-    saveState();
+    markOnboarded();
     ob.step = 5;
     renderAll();
     renderOnboarding();
@@ -722,7 +755,7 @@
     if (kind === "start") { ob.step = 2; renderOnboarding(); }
     else if (kind === "back") { ob.step = Math.max(1, ob.step - 1); renderOnboarding(); }
     else if (kind === "skip") {
-      state.onboarded = true; saveState(); ob = null; renderOnboarding();
+      markOnboarded(); ob = null; renderOnboarding();
     } else if (kind === "finish") finishOnboarding(true);
     else if (kind === "finish-preset") finishOnboarding(false);
     else if (kind === "done") { ob = null; renderOnboarding(); var t = document.querySelector('.tab[data-tab="recommend"]'); if (t) t.click(); window.scrollTo(0, 0); }
@@ -732,5 +765,6 @@
   if (redoBtn) redoBtn.addEventListener("click", startOnboarding);
 
   renderAll();
-  if (!state.onboarded) startOnboarding();
+  if (hasHistory()) { if (!state.onboarded) markOnboarded(); }
+  else startOnboarding();
 })();
