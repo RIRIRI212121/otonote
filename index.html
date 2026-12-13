@@ -39,21 +39,15 @@
         <option value="">最高音：指定なし</option>
       </select>
     </div>
-    <div class="fav-artists">
-      <div class="fav-artists-head">♥ 好きなアーティスト</div>
-      <div class="fav-artists-row">
-        <input type="search" id="fav-artist-input" list="artist-list" placeholder="アーティスト名を入力して追加">
-        <datalist id="artist-list"></datalist>
-        <button id="fav-artist-add" class="primary-btn">追加</button>
-      </div>
-      <div id="fav-artist-chips" class="fav-artist-chips"></div>
-    </div>
-    <p class="section-note" id="recommend-note"></p>
-    <p class="range-legend">
-      <span class="legend-swatch legend-song"></span>曲の地声
-      <span class="legend-swatch legend-falsetto"></span>曲の裏声
-      <span class="legend-swatch legend-user"></span>自分の地声範囲
+    <div id="fav-artist-chips" class="fav-artist-chips recommend-fav-chips"></div>
+    <p class="section-note"><span id="recommend-note"></span>
+      <span class="range-legend">
+        <span class="legend-swatch legend-song"></span>曲の地声
+        <span class="legend-swatch legend-falsetto"></span>裏声
+        <span class="legend-swatch legend-user"></span>自分の地声
+      </span>
     </p>
+    <p class="section-note small">歌手名の横の♡を押すとお気に入り登録でき、その歌手の曲が上位に来ます。登録の管理はマイノートでもできます。</p>
 
     <div id="recommend-list" class="song-list"></div>
   </section>
@@ -141,6 +135,7 @@
       <p class="small">登録した歌手の曲は、おすすめの上位に表示されます。</p>
       <div class="fav-artists-row">
         <input type="search" id="fav-artist-input-2" list="artist-list" placeholder="歌手名を入力して追加">
+        <datalist id="artist-list"></datalist>
         <button id="fav-artist-add-2" class="primary-btn">追加</button>
       </div>
       <div id="fav-artist-chips-2" class="fav-artist-chips"></div>

@@ -416,3 +416,16 @@ main {
 .rating-easy { color: var(--easy); background: var(--easy-soft); }
 .rating-giri { color: #a87414; background: var(--challenge-soft); }
 .rating-muri { color: var(--hard); background: var(--hard-soft); }
+
+/* おすすめ整理・歌手お気に入りボタン */
+.filter-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+.filter-row .chip { flex: none; white-space: nowrap; }
+.recommend-fav-chips { margin: 0 0 4px; }
+.artist-fav-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 1.05rem; line-height: 1; padding: 2px 4px; margin-left: 2px;
+  color: var(--muted); vertical-align: -2px;
+}
+.artist-fav-btn.active { color: #c2185b; }
+.artist-fav-btn:active { transform: scale(1.25); }
+.section-note .range-legend { display: inline; margin-left: 8px; }

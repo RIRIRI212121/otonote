@@ -85,8 +85,12 @@
     var html = '<article class="song-card" data-song-id="' + esc(song.id) + '">';
     html += '<div class="song-head">';
     if (song.damRank) html += '<span class="rank-badge">DAM週間 ' + song.damRank + "位</span>";
+    var isFav = isFavoriteArtist(song.artist);
     html += "<div><div class=\"song-title\">" + esc(song.title) + "</div>" +
-      '<div class="song-artist">' + (isFavoriteArtist(song.artist) ? '<span class="fav-heart">♥</span> ' : "") + esc(song.artist) +
+      '<div class="song-artist">' + esc(song.artist) +
+      '<button class="artist-fav-btn' + (isFav ? " active" : "") + '" data-fav-artist="' + esc(song.artist) +
+      '" aria-label="' + esc(song.artist) + 'をお気に入り' + (isFav ? "解除" : "登録") + '" title="お気に入りの歌手に' +
+      (isFav ? "登録済み（押すと解除）" : "登録") + '">' + (isFav ? "♥" : "♡") + "</button>" +
       (song.album ? ' <span class="song-album">/ 『' + esc(song.album) + "』</span>" : "") +
       "</div></div>";
     html += '<button class="register-btn' + (isSaved ? " registered" : "") + '" data-register="' + esc(song.id) + '">' +
@@ -175,14 +179,20 @@
   }
   function renderFavoriteArtists() {
     var favs = state.favoriteArtists || [];
-    var html = favs.length ? favs.map(function (name) {
+    var html = favs.map(function (name) {
       return '<span class="fav-chip">♥ ' + esc(name) +
         '<button class="fav-chip-remove" data-fav-remove="' + esc(name) + '" aria-label="削除">×</button></span>';
-    }).join("") : '<span class="small">登録すると、そのアーティストの曲がおすすめの上位に来ます。</span>';
-    ["fav-artist-chips", "fav-artist-chips-2"].forEach(function (id) {
-      var chips = document.getElementById(id);
-      if (chips) chips.innerHTML = html;
-    });
+    }).join("");
+    var recommendChips = document.getElementById("fav-artist-chips");
+    if (recommendChips) {
+      recommendChips.innerHTML = html;
+      recommendChips.style.display = favs.length ? "" : "none";
+    }
+    var mynoteChips = document.getElementById("fav-artist-chips-2");
+    if (mynoteChips) {
+      mynoteChips.innerHTML = favs.length ? html
+        : '<span class="small">まだ登録がありません。曲カードの歌手名の横の♡からも登録できます。</span>';
+    }
     var list = document.getElementById("artist-list");
     if (list && !list.options.length) {
       var seen = {}, artists = [];
@@ -605,6 +615,21 @@
     });
   });
   document.addEventListener("click", function (ev) {
+    var favBtn = ev.target.closest("[data-fav-artist]");
+    if (favBtn) {
+      var artistName = favBtn.dataset.favArtist;
+      if (isFavoriteArtist(artistName)) {
+        state.favoriteArtists = state.favoriteArtists.filter(function (x) { return x !== artistName; });
+      } else {
+        state.favoriteArtists.push(artistName);
+      }
+      saveState();
+      renderFavoriteArtists();
+      renderRecommend();
+      renderSearch();
+      renderMyNote();
+      return;
+    }
     var rm = ev.target.closest("[data-fav-remove]");
     if (rm) {
       state.favoriteArtists = state.favoriteArtists.filter(function (x) { return x !== rm.dataset.favRemove; });
