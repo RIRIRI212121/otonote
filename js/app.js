@@ -173,7 +173,7 @@
   }
 
   // ---------- おすすめ ----------
-  var recommendFilter = "all";
+  var recommendFilter = "easy";
 
   function isFavoriteArtist(artist) {
     return (state.favoriteArtists || []).indexOf(artist) !== -1;
