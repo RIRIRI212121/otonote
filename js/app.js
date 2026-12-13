@@ -337,6 +337,7 @@
     { key: "falsettoHigh", name: "裏声 最高音" }
   ];
   var selectedField = "chestHigh";
+  var candidateNote = null; // 鍵盤で押した音（ボタンで設定するまで未反映）
   var PIANO_LOW = 41, PIANO_HIGH = 77; // F2〜F5
   var BLACK = { 1: true, 3: true, 6: true, 8: true, 10: true };
 
@@ -367,6 +368,7 @@
       if (m >= state.profile.chestLow && m <= state.profile.chestHigh) cls += " in-range";
       else if (m > state.profile.chestHigh && m <= state.profile.chestLimit) cls += " limit-range";
       if (state.profile[selectedField] === m) cls += " selected-key";
+      if (candidateNote === m) cls += " candidate-key";
       var label = m % 12 === 0 ? L.karaokeName(m) : "";
       html += '<button class="' + cls + '" data-midi="' + m + '" aria-label="' + L.noteLabel(m) + '">' +
         '<span class="key-label">' + label + "</span></button>";
@@ -382,11 +384,28 @@
       if (b >= state.profile.chestLow && b <= state.profile.chestHigh) cls2 += " in-range";
       else if (b > state.profile.chestHigh && b <= state.profile.chestLimit) cls2 += " limit-range";
       if (state.profile[selectedField] === b) cls2 += " selected-key";
+      if (candidateNote === b) cls2 += " candidate-key";
       html += '<button class="' + cls2 + '" data-midi="' + b + '" aria-label="' + L.noteLabel(b) +
         '" style="left:calc(' + ((leftWhite + 1) * whiteW) + "% - " + (whiteW * 0.32) + "%);width:" +
         (whiteW * 0.64) + '%"></button>';
     }
     piano.innerHTML = html;
+    renderPianoApply();
+  }
+
+  function renderPianoApply() {
+    var box = document.getElementById("piano-apply");
+    if (!box) return;
+    if (candidateNote == null) {
+      box.innerHTML = '<p class="small">鍵盤を押すと、ここに設定ボタンが出ます。</p>';
+      return;
+    }
+    box.innerHTML = '<div class="piano-apply-head">選択中：<b>' + L.noteLabel(candidateNote) + "</b></div>" +
+      '<div class="piano-apply-btns">' +
+      PROFILE_FIELDS.map(function (f) {
+        return '<button class="chip' + (selectedField === f.key ? " active" : "") +
+          '" data-apply-note="' + f.key + '">' + f.name + "に設定</button>";
+      }).join("") + "</div>";
   }
 
   var audioCtx = null;
@@ -757,14 +776,20 @@
     }
     var key = ev.target.closest("[data-midi]");
     if (key) {
-      var midi = parseInt(key.dataset.midi, 10);
-      state.profile[selectedField] = midi;
+      candidateNote = parseInt(key.dataset.midi, 10);
+      playTone(candidateNote);
+      renderPiano();
+      return;
+    }
+    var applyBtn = ev.target.closest("[data-apply-note]");
+    if (applyBtn && candidateNote != null) {
+      selectedField = applyBtn.dataset.applyNote;
+      state.profile[selectedField] = candidateNote;
       // 整合性: 最低音 <= 余裕上限 <= 限界 を保つ
       var p = state.profile;
       if (p.chestHigh < p.chestLow) p.chestHigh = p.chestLow;
       if (p.chestLimit < p.chestHigh) p.chestLimit = p.chestHigh;
       saveState();
-      playTone(midi);
       renderProfileFields(); renderPiano(); renderRecommend(); renderSearch(); renderMyNote();
       return;
     }
