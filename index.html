@@ -33,6 +33,12 @@
       <button class="chip" data-filter="key">キー変更で歌える</button>
       <button class="chip" data-filter="fav">♥ 好きなアーティスト</button>
     </div>
+    <div class="recommend-search-row">
+      <input type="search" id="recommend-search" class="search-input" placeholder="曲名・アーティスト名で絞り込み">
+      <select id="recommend-high-max" aria-label="地声最高音の上限">
+        <option value="">最高音：指定なし</option>
+      </select>
+    </div>
     <div class="fav-artists">
       <div class="fav-artists-head">♥ 好きなアーティスト</div>
       <div class="fav-artists-row">
@@ -130,6 +136,17 @@
 
   <!-- マイノート -->
   <section id="tab-mynote" class="tab-panel">
+    <div class="fav-artists">
+      <div class="fav-artists-head">♥ お気に入りの歌手</div>
+      <p class="small">登録した歌手の曲は、おすすめの上位に表示されます。</p>
+      <div class="fav-artists-row">
+        <input type="search" id="fav-artist-input-2" list="artist-list" placeholder="歌手名を入力して追加">
+        <button id="fav-artist-add-2" class="primary-btn">追加</button>
+      </div>
+      <div id="fav-artist-chips-2" class="fav-artist-chips"></div>
+    </div>
+
+    <h2>登録した曲</h2>
     <div class="filter-row">
       <button class="chip active" data-note-filter="all">全部</button>
       <button class="chip" data-note-filter="want">歌ってみたい</button>
@@ -138,6 +155,17 @@
     </div>
     <div id="mynote-list" class="song-list"></div>
     <p id="mynote-empty" class="empty-box">まだ登録がありません。おすすめや検索から「登録」してみてください。</p>
+
+    <h2>評価した曲 <span class="small" id="mynote-rated-count"></span></h2>
+    <p class="small">「余裕」「ギリギリ」「無理」を押した曲がここに残ります。押し直すと評価を変更、同じボタンをもう一度押すと取り消しできます。</p>
+    <div class="filter-row">
+      <button class="chip active" data-rating-filter="all">全部</button>
+      <button class="chip" data-rating-filter="easy">余裕</button>
+      <button class="chip" data-rating-filter="giri">ギリギリ</button>
+      <button class="chip" data-rating-filter="muri">無理</button>
+    </div>
+    <div id="mynote-rated-list"></div>
+    <p id="mynote-rated-empty" class="empty-box">まだ評価した曲がありません。「歌える曲」タブや音域タブで評価してみてください。</p>
   </section>
 </main>
 
