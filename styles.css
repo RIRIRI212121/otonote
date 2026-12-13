@@ -429,3 +429,5 @@ main {
 .artist-fav-btn.active { color: #c2185b; }
 .artist-fav-btn:active { transform: scale(1.25); }
 .section-note .range-legend { display: inline; margin-left: 8px; }
+.fav-chip.boost-off { background: #f0f0f0; color: var(--muted); border-color: var(--border); }
+.fav-chip.boost-off .fav-chip-remove { color: var(--muted); }

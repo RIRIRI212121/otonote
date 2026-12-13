@@ -17,11 +17,12 @@
         s.calibration = s.calibration || {};
         s.manualSongs = s.manualSongs || [];
         s.favoriteArtists = s.favoriteArtists || [];
+        s.favBoostOff = s.favBoostOff || [];
         if (s.onboarded === undefined) s.onboarded = true; // 既存ユーザーは設定済み扱い
         return s;
       }
     } catch (e) { /* 破損時は初期化 */ }
-    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], onboarded: false };
+    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], onboarded: false };
   }
   function saveState() {
     try { localStorage.setItem("otonote-v1", JSON.stringify(state)); } catch (e) {}
@@ -177,20 +178,33 @@
   function isFavoriteArtist(artist) {
     return (state.favoriteArtists || []).indexOf(artist) !== -1;
   }
+  // お気に入り登録はそのままで、おすすめ上位への優先表示だけ止めている歌手
+  function isFavBoostOn(artist) {
+    return isFavoriteArtist(artist) && (state.favBoostOff || []).indexOf(artist) === -1;
+  }
   function renderFavoriteArtists() {
     var favs = state.favoriteArtists || [];
-    var html = favs.map(function (name) {
-      return '<span class="fav-chip">♥ ' + esc(name) +
-        '<button class="fav-chip-remove" data-fav-remove="' + esc(name) + '" aria-label="削除">×</button></span>';
+    // おすすめ側: ×はお気に入り削除ではなく、上位優先表示のON/OFF切り替え
+    var recommendHtml = favs.map(function (name) {
+      var on = isFavBoostOn(name);
+      return '<span class="fav-chip' + (on ? "" : " boost-off") + '">' + (on ? "♥ " : "♡ ") + esc(name) +
+        '<button class="fav-chip-remove" data-fav-boost="' + esc(name) + '" aria-label="' +
+        esc(name) + 'の上位優先表示を' + (on ? "止める" : "戻す") + '" title="上位優先表示を' +
+        (on ? "止める（お気に入りは残ります）" : "戻す") + '">' + (on ? "×" : "＋") + "</button></span>";
     }).join("");
     var recommendChips = document.getElementById("fav-artist-chips");
     if (recommendChips) {
-      recommendChips.innerHTML = html;
+      recommendChips.innerHTML = recommendHtml;
       recommendChips.style.display = favs.length ? "" : "none";
     }
+    // マイノート側: ×でお気に入り自体を削除
+    var mynoteHtml = favs.map(function (name) {
+      return '<span class="fav-chip">♥ ' + esc(name) +
+        '<button class="fav-chip-remove" data-fav-remove="' + esc(name) + '" aria-label="お気に入りから削除">×</button></span>';
+    }).join("");
     var mynoteChips = document.getElementById("fav-artist-chips-2");
     if (mynoteChips) {
-      mynoteChips.innerHTML = favs.length ? html
+      mynoteChips.innerHTML = favs.length ? mynoteHtml
         : '<span class="small">まだ登録がありません。曲カードの歌手名の横の♡からも登録できます。</span>';
     }
     var list = document.getElementById("artist-list");
@@ -217,8 +231,8 @@
 
   function renderRecommend() {
     var songs = allSongs().slice().sort(function (a, b) {
-      var fa = isFavoriteArtist(a.artist) ? 0 : 1;
-      var fb = isFavoriteArtist(b.artist) ? 0 : 1;
+      var fa = isFavBoostOn(a.artist) ? 0 : 1;
+      var fb = isFavBoostOn(b.artist) ? 0 : 1;
       if (fa !== fb) return fa - fb;
       // DAMランキング曲を先に（順位順）、その後は歌いやすさ順
       var ra = a.damRank ? 0 : 1;
@@ -637,6 +651,7 @@
       var artistName = favBtn.dataset.favArtist;
       if (isFavoriteArtist(artistName)) {
         state.favoriteArtists = state.favoriteArtists.filter(function (x) { return x !== artistName; });
+        state.favBoostOff = (state.favBoostOff || []).filter(function (x) { return x !== artistName; });
       } else {
         state.favoriteArtists.push(artistName);
       }
@@ -647,9 +662,24 @@
       renderMyNote();
       return;
     }
+    var boostBtn = ev.target.closest("[data-fav-boost]");
+    if (boostBtn) {
+      var boostName = boostBtn.dataset.favBoost;
+      state.favBoostOff = state.favBoostOff || [];
+      if (state.favBoostOff.indexOf(boostName) !== -1) {
+        state.favBoostOff = state.favBoostOff.filter(function (x) { return x !== boostName; });
+      } else {
+        state.favBoostOff.push(boostName);
+      }
+      saveState();
+      renderFavoriteArtists();
+      renderRecommend();
+      return;
+    }
     var rm = ev.target.closest("[data-fav-remove]");
     if (rm) {
       state.favoriteArtists = state.favoriteArtists.filter(function (x) { return x !== rm.dataset.favRemove; });
+      state.favBoostOff = (state.favBoostOff || []).filter(function (x) { return x !== rm.dataset.favRemove; });
       saveState();
       renderFavoriteArtists();
       renderRecommend();
