@@ -204,6 +204,7 @@
       return { song: s, judged: j };
     });
     var filtered = judged.filter(function (x) {
+      if (x.judged.original.level === "unknown") return false; // 音域未登録は検索のみ
       if (recommendFilter === "all") return true;
       if (recommendFilter === "key") return !!x.judged.recommended;
       if (recommendFilter === "fav") return isFavoriteArtist(x.song.artist);
