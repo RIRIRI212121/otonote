@@ -286,9 +286,18 @@ main {
   cursor: pointer;
   font-size: 0.85rem;
 }
-.rating-btn.active[data-rating="easy"] { background: var(--easy); border-color: var(--easy); color: #fff; font-weight: 700; }
-.rating-btn.active[data-rating="giri"] { background: var(--challenge); border-color: var(--challenge); color: #fff; font-weight: 700; }
-.rating-btn.active[data-rating="muri"] { background: var(--hard); border-color: var(--hard); color: #fff; font-weight: 700; }
+.rating-btn { transition: background 0.15s, color 0.15s, transform 0.1s, box-shadow 0.15s; }
+.rating-btn:active { transform: scale(0.94); }
+.rating-btn.active {
+  color: #fff; font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  transform: scale(1.06);
+}
+.rating-btn.active::before { content: "✓ "; font-weight: 700; }
+.rating-btn.active[data-rating="easy"], .rating-btn.active[data-ob-rating="easy"] { background: var(--easy); border-color: var(--easy); }
+.rating-btn.active[data-rating="giri"], .rating-btn.active[data-ob-rating="giri"] { background: var(--challenge); border-color: var(--challenge); }
+.rating-btn.active[data-rating="muri"], .rating-btn.active[data-ob-rating="muri"] { background: var(--hard); border-color: var(--hard); }
+.rating-btn.active[data-ob-rating="unknown"] { background: var(--muted); border-color: var(--muted); }
 .estimate-result {
   margin-top: 14px;
   background: var(--accent-soft);
