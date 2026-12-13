@@ -516,7 +516,7 @@
     var song = {
       id: "manual-" + Date.now(),
       title: f.title.value.trim(),
-      artist: f.artist.value.trim(),
+      artist: f.artist.value.trim() || "アーティスト不明",
       album: null,
       chestLow: parseInt(f.chestLow.value, 10),
       chestHigh: parseInt(f.chestHigh.value, 10),
@@ -526,7 +526,7 @@
       confidence: "低", sourceUrl: null,
       note: "手動追加（自己申告）", damRank: null
     };
-    if (!song.title || !song.artist) return;
+    if (!song.title) return;
     state.manualSongs.push(song);
     saveState();
     renderAll();
@@ -545,7 +545,7 @@
       var song = {
         id: "manual-" + Date.now(),
         title: f.title.value.trim(),
-        artist: f.artist.value.trim(),
+        artist: f.artist.value.trim() || "アーティスト不明",
         album: null,
         chestLow: f.chestLow.value ? parseInt(f.chestLow.value, 10) : null,
         chestHigh: f.chestHigh.value ? parseInt(f.chestHigh.value, 10) : null,
@@ -555,7 +555,7 @@
         confidence: "低", sourceUrl: null,
         note: "歌える曲として手動追加（自己申告）", damRank: null
       };
-      if (!song.title || !song.artist) return;
+      if (!song.title) return;
       state.manualSongs.push(song);
       state.calibration[song.id] = f.rating.value;
       saveState();

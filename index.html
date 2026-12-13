@@ -61,7 +61,7 @@
       <p class="small">音域が分かる場合は手動で追加できます。追加した曲はこの端末に保存され、判定の対象になります（自信度：低・自己申告）。</p>
       <form id="manual-add-form">
         <label>曲名 <input name="title" required></label>
-        <label>アーティスト名 <input name="artist" required></label>
+        <label>アーティスト名（任意） <input name="artist" placeholder="分からなければ空欄でOK"></label>
         <label>地声最低音
           <select name="chestLow"></select>
         </label>
@@ -87,7 +87,7 @@
       <p>データベースに見つかりませんでした。手動で追加できます。</p>
       <form id="singable-add-form">
         <label>曲名 <input name="title" required></label>
-        <label>アーティスト名 <input name="artist" required></label>
+        <label>アーティスト名（任意） <input name="artist" placeholder="分からなければ空欄でOK"></label>
         <label>原曲キーでの感覚
           <select name="rating">
             <option value="easy">余裕で歌える</option>
