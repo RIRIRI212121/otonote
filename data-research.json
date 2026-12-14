@@ -9450,6 +9450,24 @@
   "id": "artist-1306"
  },
  {
+  "title": "超 Super Star",
+  "artist": "SKRYU",
+  "album": "東京ドギマギ",
+  "damRank": null,
+  "chestLow": null,
+  "chestHigh": null,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": null,
+  "lowPosition": null,
+  "confidence": "低",
+  "sourceUrl": "https://www.joysound.com/web/search/song/994270",
+  "note": "音域出典なし。vocal-range.com・音域データ@ウィキ・うたキー・KKTI・onkey.fm等でSKRYU「超 Super Star」の地声最低音・最高音の掲載を確認できず、推測で埋めずnullとした（検索のみ・判定対象外）。ラップ曲のため再調査時はメロディ部分の主旋律基準で、シャウト等は除外すること。収録は4th EP『東京ドギマギ』（2023年、Track by Shin Sakiura）で複数出典一致。曲のキー・BPMはD major・約113BPM（tunebat）。sourceUrlはJOYSOUND楽曲ページ（曲の存在確認用）。",
+  "id": "artist-1427"
+ },
+ {
   "album": "サニーボトル",
   "artist": "Saucy Dog",
   "centerHigh": 71,
