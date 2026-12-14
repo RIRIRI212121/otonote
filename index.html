@@ -113,7 +113,7 @@
 <!-- 絞り込みシート -->
 <div id="filter-sheet" class="sheet-overlay" hidden>
   <div class="sheet">
-    <div class="sheet-head"><h2>絞り込み</h2><button class="sheet-close" data-close-sheet="filter-sheet" aria-label="閉じる">×</button></div>
+    <div class="sheet-head"><button class="sheet-back" data-close-sheet="filter-sheet">← 戻る</button><h2>絞り込み</h2><button class="sheet-close" data-close-sheet="filter-sheet" aria-label="閉じる">×</button></div>
     <div class="sheet-sec">判定</div>
     <div class="filter-row">
       <button class="chip active" data-filter="easy">① 歌いやすい</button>
@@ -153,7 +153,7 @@
 <!-- 設定シート -->
 <div id="settings-sheet" class="sheet-overlay" hidden>
   <div class="sheet">
-    <div class="sheet-head"><h2>設定</h2><button class="sheet-close" data-close-sheet="settings-sheet" aria-label="閉じる">×</button></div>
+    <div class="sheet-head"><button class="sheet-back" data-close-sheet="settings-sheet">← 戻る</button><h2>設定</h2><button class="sheet-close" data-close-sheet="settings-sheet" aria-label="閉じる">×</button></div>
     <div class="fav-artists">
       <div class="fav-artists-head">♥ お気に入りの歌手</div>
       <p class="small">登録した歌手の曲は、おすすめの上位に表示されます。</p>
@@ -186,6 +186,7 @@
     <div class="sheet-sec">はじめの設定</div>
     <p class="small">性別・高音の得意度・歌える曲から音域を決める最初の設定を、もう一度やり直せます。</p>
     <button id="redo-onboarding-btn" class="primary-btn">はじめの設定をやり直す</button>
+    <button class="primary-btn sheet-apply" data-close-sheet="settings-sheet">元の画面に戻る</button>
   </div>
 </div>
 
