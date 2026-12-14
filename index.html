@@ -17,7 +17,6 @@
 
 <nav class="tabs" role="tablist">
   <button class="tab active" data-tab="recommend" role="tab">おすすめ</button>
-  <button class="tab" data-tab="search" role="tab">検索</button>
   <button class="tab" data-tab="singable" role="tab">歌える曲</button>
   <button class="tab" data-tab="profile" role="tab">音域</button>
   <button class="tab" data-tab="mynote" role="tab">マイノート</button>
@@ -51,37 +50,12 @@
     <div id="recommend-list" class="song-list"></div>
   </section>
 
-  <!-- 曲検索 -->
-  <section id="tab-search" class="tab-panel">
-    <input type="search" id="search-input" class="search-input" placeholder="曲名・アーティスト名で検索">
-    <div id="search-results" class="song-list"></div>
-    <div id="search-empty" class="empty-box" hidden>
-      <p>データベースに見つかりませんでした。</p>
-      <p class="small">音域が分かる場合は手動で追加できます。追加した曲はこの端末に保存され、判定の対象になります（自信度：低・自己申告）。</p>
-      <form id="manual-add-form">
-        <label>曲名 <input name="title" required></label>
-        <label>アーティスト名（任意） <input name="artist" placeholder="分からなければ空欄でOK"></label>
-        <label>地声最低音
-          <select name="chestLow"></select>
-        </label>
-        <label>地声最高音
-          <select name="chestHigh"></select>
-        </label>
-        <label>裏声最高音（なければ空欄）
-          <select name="falsettoHigh"></select>
-        </label>
-        <button type="submit" class="primary-btn">この曲を追加する</button>
-      </form>
-    </div>
-  </section>
-
-
-  <!-- 歌える曲 -->
+  <!-- 歌える曲（検索を統合） -->
   <section id="tab-singable" class="tab-panel">
-    <h2>歌える曲を追加</h2>
-    <p class="small">「これも歌える！」という曲を検索して、原曲キーでの感覚を選んでください。追加するほど音域の推定が正確になります。</p>
+    <h2>曲を検索・追加</h2>
+    <p class="small">曲を検索すると詳細・判定が見られます。カードの「原曲キーで 余裕／ギリギリ／無理」で評価でき、評価するほど音域の推定が正確になります。</p>
     <input type="search" id="singable-search" class="search-input" placeholder="曲名・アーティスト名で検索">
-    <div id="singable-results"></div>
+    <div id="singable-results" class="song-list"></div>
     <div id="singable-empty" class="empty-box" hidden>
       <p>データベースに見つかりませんでした。手動で追加できます。</p>
       <form id="singable-add-form">

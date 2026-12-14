@@ -303,24 +303,6 @@
           : "この条件の曲はまだありません。音域設定を見直すか、曲検索から追加してみてください。") + "</p>";
   }
 
-  // ---------- 曲検索 ----------
-  function renderSearch() {
-    var raw = document.getElementById("search-input").value.trim();
-    var q = normalizeText(raw);
-    var results = q ? allSongs().filter(function (s) { return songMatches(s, q); }) : [];
-    var shown = results.slice(0, searchLimit);
-    document.getElementById("search-results").innerHTML =
-      shown.map(function (s) { return songCardHtml(s); }).join("") +
-      (results.length > shown.length
-        ? '<button class="primary-btn more-btn" data-more="search">もっと見る（残り' +
-          (results.length - shown.length) + "曲）</button>" : "");
-    document.getElementById("search-empty").hidden = !(q && results.length === 0);
-    if (q && results.length === 0) {
-      var form = document.getElementById("manual-add-form");
-      form.elements.title.value = document.getElementById("search-input").value.trim();
-    }
-  }
-
   function fillNoteSelect(select, allowEmpty) {
     var html = allowEmpty ? '<option value="">なし</option>' : "";
     for (var m = 41; m <= 77; m++) {
@@ -513,8 +495,13 @@
     var input = document.getElementById("singable-search");
     if (!input) return;
     var q = normalizeText(input.value);
-    var results = q ? allSongs().filter(function (s) { return songMatches(s, q); }).slice(0, 20) : [];
-    document.getElementById("singable-results").innerHTML = results.map(ratingItemHtml).join("");
+    var results = q ? allSongs().filter(function (s) { return songMatches(s, q); }) : [];
+    var shown = results.slice(0, searchLimit);
+    document.getElementById("singable-results").innerHTML =
+      shown.map(function (s) { return songCardHtml(s); }).join("") +
+      (results.length > shown.length
+        ? '<button class="primary-btn more-btn" data-more="search">もっと見る（残り' +
+          (results.length - shown.length) + "曲）</button>" : "");
     var empty = document.getElementById("singable-empty");
     empty.hidden = !(q && results.length === 0);
     if (q && results.length === 0) {
@@ -530,7 +517,7 @@
     renderPiano();
     renderFavoriteArtists();
     renderRecommend();
-    renderSearch();
+    renderSingable();
     renderSingable();
     renderMyNote();
     // 音域タブの全曲リストは重いので、タブを開いたときに描画する
@@ -576,7 +563,6 @@
     });
   });
 
-  document.getElementById("search-input").addEventListener("input", function () { searchLimit = 30; renderSearch(); });
   var recommendSearch = document.getElementById("recommend-search");
   if (recommendSearch) recommendSearch.addEventListener("input", function () { recommendLimit = 30; renderRecommend(); });
   var recommendHighMax = document.getElementById("recommend-high-max");
@@ -590,37 +576,10 @@
     recommendHighMax.addEventListener("change", function () { recommendLimit = 30; renderRecommend(); });
   }
 
-  var manualForm = document.getElementById("manual-add-form");
-  fillNoteSelect(manualForm.elements.chestLow, false);
-  fillNoteSelect(manualForm.elements.chestHigh, false);
-  fillNoteSelect(manualForm.elements.falsettoHigh, true);
-  manualForm.elements.chestLow.value = "48";
-  manualForm.elements.chestHigh.value = "67";
-  manualForm.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var f = manualForm.elements;
-    var song = {
-      id: "manual-" + Date.now(),
-      title: f.title.value.trim(),
-      artist: f.artist.value.trim() || "アーティスト不明",
-      album: null,
-      chestLow: parseInt(f.chestLow.value, 10),
-      chestHigh: parseInt(f.chestHigh.value, 10),
-      falsettoHigh: f.falsettoHigh.value ? parseInt(f.falsettoHigh.value, 10) : null,
-      highFreq: "some", centerLow: null, centerHigh: null,
-      highPosition: null, lowPosition: null,
-      confidence: "低", sourceUrl: null,
-      note: "手動追加（自己申告）", damRank: null
-    };
-    if (!song.title) return;
-    state.manualSongs.push(song);
-    saveState();
-    renderAll();
-  });
 
 
   var singableSearch = document.getElementById("singable-search");
-  if (singableSearch) singableSearch.addEventListener("input", renderSingable);
+  if (singableSearch) singableSearch.addEventListener("input", function () { searchLimit = 30; renderSingable(); });
   var singableForm = document.getElementById("singable-add-form");
   if (singableForm) {
     fillNoteSelect(singableForm.elements.chestLow, true);
@@ -689,7 +648,7 @@
     input.value = "";
     renderFavoriteArtists();
     renderRecommend();
-    renderSearch();
+    renderSingable();
     renderMyNote();
   }
   [["fav-artist-input", "fav-artist-add"], ["fav-artist-input-2", "fav-artist-add-2"]].forEach(function (pair) {
@@ -713,7 +672,7 @@
       saveState();
       renderFavoriteArtists();
       renderRecommend();
-      renderSearch();
+      renderSingable();
       renderMyNote();
       return;
     }
@@ -738,7 +697,7 @@
       saveState();
       renderFavoriteArtists();
       renderRecommend();
-      renderSearch();
+      renderSingable();
       renderMyNote();
     }
   });
@@ -749,7 +708,7 @@
     var more = ev.target.closest("[data-more]");
     if (more) {
       if (more.dataset.more === "recommend") { recommendLimit += 30; renderRecommend(); }
-      else { searchLimit += 30; renderSearch(); }
+      else { searchLimit += 30; renderSingable(); }
       return;
     }
     var reg = ev.target.closest("[data-register]");
@@ -758,7 +717,7 @@
       if (state.saved[id]) delete state.saved[id];
       else state.saved[id] = { status: "want", sungKey: "", memo: "", savedAt: new Date().toISOString() };
       saveState();
-      renderRecommend(); renderSearch(); renderMyNote();
+      renderRecommend(); renderSingable(); renderMyNote();
       return;
     }
     var det = ev.target.closest("[data-detail]");
@@ -790,7 +749,7 @@
       if (p.chestHigh < p.chestLow) p.chestHigh = p.chestLow;
       if (p.chestLimit < p.chestHigh) p.chestLimit = p.chestHigh;
       saveState();
-      renderProfileFields(); renderPiano(); renderRecommend(); renderSearch(); renderMyNote();
+      renderProfileFields(); renderPiano(); renderRecommend(); renderSingable(); renderMyNote();
       return;
     }
     var cal = ev.target.closest("[data-cal-song]");
@@ -803,14 +762,14 @@
       renderSingable();
       renderMyNote();
       renderRecommend();
-      renderSearch();
+      renderSingable();
       return;
     }
     var del = ev.target.closest("[data-note-delete]");
     if (del) {
       delete state.saved[del.dataset.noteDelete];
       saveState();
-      renderRecommend(); renderSearch(); renderMyNote();
+      renderRecommend(); renderSingable(); renderMyNote();
     }
   });
 
