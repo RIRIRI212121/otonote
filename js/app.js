@@ -390,19 +390,33 @@
       }).join("") + "</div>";
   }
 
-  var audioCtx = null;
+  var toneCache = {};
+  function toneUrl(midi) {
+    if (toneCache[midi]) return toneCache[midi];
+    var freq = 440 * Math.pow(2, (midi - 69) / 12);
+    var rate = 22050, seconds = 1.2, n = Math.floor(rate * seconds);
+    var buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    function wstr(off, str) { for (var i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); }
+    wstr(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); wstr(8, "WAVEfmt ");
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    wstr(36, "data"); v.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) {
+      var t = i / rate;
+      var env = Math.exp(-3 * t);
+      var sample = (Math.sin(2 * Math.PI * freq * t) * 0.8 +
+        Math.sin(4 * Math.PI * freq * t) * 0.2) * env;
+      v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
+    }
+    var url = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+    toneCache[midi] = url;
+    return url;
+  }
   function playTone(midi) {
     try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
-      osc.type = "sine";
-      gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
-      osc.connect(gain).connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 1.2);
+      var audio = new Audio(toneUrl(midi));
+      audio.play();
     } catch (e) { /* 音が出なくても設定は続行 */ }
   }
 
@@ -464,7 +478,7 @@
       return order[state.calibration[a.id]] - order[state.calibration[b.id]];
     });
     var ratedList = document.getElementById("mynote-rated-list");
-    if (ratedList) ratedList.innerHTML = rated.map(ratingItemHtml).join("");
+    if (ratedList) ratedList.innerHTML = rated.map(function (x) { return songCardHtml(x); }).join("");
     var ratedEmpty = document.getElementById("mynote-rated-empty");
     if (ratedEmpty) ratedEmpty.style.display = rated.length ? "none" : "";
     var countEl = document.getElementById("mynote-rated-count");
@@ -508,7 +522,7 @@
       document.getElementById("singable-add-form").elements.title.value = input.value.trim();
     }
     var rated = Object.keys(state.calibration).map(songById).filter(Boolean);
-    document.getElementById("singable-list").innerHTML = rated.map(ratingItemHtml).join("");
+    document.getElementById("singable-list").innerHTML = rated.map(function (x) { return songCardHtml(x); }).join("");
     document.getElementById("singable-none").style.display = rated.length ? "none" : "";
   }
 
