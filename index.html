@@ -121,6 +121,19 @@
       <button class="chip" data-filter="key">キー変更で歌える</button>
       <button class="chip" data-filter="fav">♥ 好きなアーティスト</button>
     </div>
+    <div class="sheet-sec">誰と歌う？</div>
+    <div class="filter-row" id="mode-row">
+      <button class="chip active" data-mode="me">自分だけ</button>
+      <button class="chip" data-mode="all">みんなで歌える</button>
+      <button class="chip" data-mode="friend">友達に勧める</button>
+    </div>
+    <p class="small" id="mode-note">友達の音域は⚙設定から登録できます。</p>
+    <div class="sheet-sec">タグ</div>
+    <div class="filter-row" id="tag-row">
+      <button class="chip" data-tag="standard">定番（DAMランキング）</button>
+      <button class="chip" data-tag="duet">デュエット・コラボ</button>
+      <button class="chip" data-tag="falsetto">裏声を使う</button>
+    </div>
     <div class="sheet-sec">最高音</div>
     <select id="recommend-high-max" aria-label="地声最高音の上限">
       <option value="">最高音：指定なし</option>
@@ -151,6 +164,21 @@
       </div>
       <div id="fav-artist-chips-2" class="fav-artist-chips"></div>
     </div>
+    <div class="sheet-sec">友達の音域</div>
+    <p class="small">登録すると、絞り込みの「みんなで歌える」「友達に勧める」が使えます。音域は目安でOKです。</p>
+    <div class="fav-artists-row">
+      <input type="text" id="friend-name" placeholder="友達の名前">
+      <select id="friend-preset">
+        <option value="male-normal">男性・普通</option>
+        <option value="male-good">男性・高音得意</option>
+        <option value="male-weak">男性・高音苦手</option>
+        <option value="female-normal">女性・普通</option>
+        <option value="female-good">女性・高音得意</option>
+        <option value="female-weak">女性・高音苦手</option>
+      </select>
+      <button id="friend-add" class="primary-btn">追加</button>
+    </div>
+    <div id="friend-chips" class="fav-artist-chips"></div>
     <div class="sheet-sec">データの引き継ぎ（アカウント不要）</div>
     <p class="small">音域・評価・マイノート・お気に入りをQRコードにまとめて、新しい端末に引き継げます。メールアドレスもパスワードも要りません。</p>
     <button id="qr-make-btn" class="primary-btn">引き継ぎQRコードを作る</button>

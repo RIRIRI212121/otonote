@@ -18,11 +18,12 @@
         s.manualSongs = s.manualSongs || [];
         s.favoriteArtists = s.favoriteArtists || [];
         s.favBoostOff = s.favBoostOff || [];
+        s.friends = s.friends || [];
         if (s.onboarded === undefined) s.onboarded = true; // 既存ユーザーは設定済み扱い
         return s;
       }
     } catch (e) { /* 破損時は初期化 */ }
-    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], onboarded: false };
+    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], friends: [], onboarded: false };
   }
   function saveState() {
     try { localStorage.setItem("otonote-v1", JSON.stringify(state)); } catch (e) {}
@@ -196,6 +197,8 @@
   // ---------- おすすめ ----------
   var recommendFilter = "easy";
   var recommendLimit = 30;
+  var recommendMode = "me";
+  var recommendTags = {};
   var searchLimit = 30;
 
   function isFavoriteArtist(artist) {
@@ -283,6 +286,28 @@
       if (state.calibration[x.song.id] === "muri") return false; // 無理と評価した曲はおすすめから隠す
       if (!songMatches(x.song, q)) return false;
       if (highMax != null && (x.song.chestHigh == null || x.song.chestHigh > highMax)) return false;
+      // タグ（自動判定）
+      for (var tag in recommendTags) {
+        if (!recommendTags[tag]) continue;
+        if (tag === "standard" && !x.song.damRank) return false;
+        if (tag === "duet" && !/デュエット|コラボ|feat\./i.test(x.song.title + " " + (x.song.note || ""))) return false;
+        if (tag === "falsetto" && x.song.falsettoHigh == null) return false;
+      }
+      // 友達モード
+      var friends = state.friends || [];
+      if (recommendMode === "all" && friends.length) {
+        var everyoneOk = friends.every(function (f) {
+          var lv = L.judgeSong(f, x.song).original.level;
+          return lv === "easy" || lv === "challenge";
+        });
+        if (!everyoneOk) return false;
+      }
+      if (recommendMode === "friend" && friends.length) {
+        var someoneEasy = friends.some(function (f) {
+          return L.judgeSong(f, x.song).original.level === "easy";
+        });
+        if (!someoneEasy) return false;
+      }
       if (recommendFilter === "all") return true;
       if (recommendFilter === "key") return !!x.judged.recommended;
       if (recommendFilter === "fav") return isFavoriteArtist(x.song.artist);
@@ -295,7 +320,12 @@
     var chipBox = document.getElementById("active-filter-chips");
     if (chipBox) {
       var label = { easy: "① 歌いやすい", challenge: "② 挑戦すれば歌える", key: "キー変更で歌える", fav: "♥ 好きなアーティスト" }[recommendFilter];
-      chipBox.innerHTML = '<button class="active-chip" id="active-filter-chip">' + label + " ×</button>" +
+      var modeLabel = { all: "みんなで歌える", friend: "友達に勧める" }[recommendMode];
+      var tagLabels = { standard: "定番", duet: "デュエット・コラボ", falsetto: "裏声を使う" };
+      var extraChips = (modeLabel ? '<button class="active-chip" data-clear-mode="1">' + modeLabel + " ×</button>" : "") +
+        Object.keys(recommendTags).filter(function (t) { return recommendTags[t]; })
+          .map(function (t) { return '<button class="active-chip" data-clear-tag="' + t + '">' + tagLabels[t] + " ×</button>"; }).join("");
+      chipBox.innerHTML = '<button class="active-chip" id="active-filter-chip">' + label + " ×</button>" + extraChips +
         (highMax != null ? '<button class="active-chip" id="active-high-chip">最高音 ' + L.karaokeName(highMax) + "以下 ×</button>" : "");
     }
     var shown = filtered.slice(0, recommendLimit);
@@ -1016,6 +1046,87 @@
 
   var redoBtn = document.getElementById("redo-onboarding-btn");
   if (redoBtn) redoBtn.addEventListener("click", startOnboarding);
+
+  // ---------- 友達モード・タグ ----------
+  var FRIEND_PRESETS = {
+    "male-good": { chestLow: 45, chestHigh: 69, chestLimit: 71, falsettoHigh: 74 },
+    "male-normal": { chestLow: 47, chestHigh: 67, chestLimit: 69, falsettoHigh: 72 },
+    "male-weak": { chestLow: 48, chestHigh: 64, chestLimit: 65, falsettoHigh: 69 },
+    "female-good": { chestLow: 53, chestHigh: 74, chestLimit: 76, falsettoHigh: 79 },
+    "female-normal": { chestLow: 55, chestHigh: 71, chestLimit: 72, falsettoHigh: 76 },
+    "female-weak": { chestLow: 55, chestHigh: 69, chestLimit: 69, falsettoHigh: 72 }
+  };
+  function renderFriends() {
+    var box = document.getElementById("friend-chips");
+    if (box) {
+      box.innerHTML = (state.friends || []).map(function (f, i) {
+        return '<span class="fav-chip">' + esc(f.name) + "（地声 " + L.karaokeName(f.chestLow) + "〜" +
+          L.karaokeName(f.chestHigh) + '）<button class="fav-chip-remove" data-friend-remove="' + i +
+          '" aria-label="削除">×</button></span>';
+      }).join("") || '<span class="small">まだ登録がありません。</span>';
+    }
+    var note = document.getElementById("mode-note");
+    if (note) note.textContent = (state.friends || []).length
+      ? "登録済み：" + state.friends.map(function (f) { return f.name; }).join("、")
+      : "友達の音域は⚙設定から登録できます。";
+  }
+  var friendAddBtn = document.getElementById("friend-add");
+  if (friendAddBtn) friendAddBtn.addEventListener("click", function () {
+    var nameInput = document.getElementById("friend-name");
+    var presetSel = document.getElementById("friend-preset");
+    var name = nameInput.value.trim();
+    if (!name) { nameInput.focus(); return; }
+    var friend = Object.assign({ name: name }, FRIEND_PRESETS[presetSel.value]);
+    state.friends = state.friends || [];
+    state.friends.push(friend);
+    nameInput.value = "";
+    saveState(); renderFriends(); renderRecommend();
+  });
+  document.addEventListener("click", function (ev) {
+    var modeChip = ev.target.closest("[data-mode]");
+    if (modeChip) {
+      recommendMode = modeChip.dataset.mode;
+      document.querySelectorAll("[data-mode]").forEach(function (c) {
+        c.classList.toggle("active", c.dataset.mode === recommendMode);
+      });
+      recommendLimit = 30; renderRecommend();
+      return;
+    }
+    var tagChip = ev.target.closest("[data-tag]");
+    if (tagChip) {
+      var tag = tagChip.dataset.tag;
+      recommendTags[tag] = !recommendTags[tag];
+      tagChip.classList.toggle("active", !!recommendTags[tag]);
+      recommendLimit = 30; renderRecommend();
+      return;
+    }
+    var clearMode = ev.target.closest("[data-clear-mode]");
+    if (clearMode) {
+      recommendMode = "me";
+      document.querySelectorAll("[data-mode]").forEach(function (c) {
+        c.classList.toggle("active", c.dataset.mode === "me");
+      });
+      recommendLimit = 30; renderRecommend();
+      return;
+    }
+    var clearTag = ev.target.closest("[data-clear-tag]");
+    if (clearTag) {
+      recommendTags[clearTag.dataset.clearTag] = false;
+      document.querySelectorAll("[data-tag]").forEach(function (c) {
+        if (c.dataset.tag === clearTag.dataset.clearTag) c.classList.remove("active");
+      });
+      recommendLimit = 30; renderRecommend();
+      return;
+    }
+    var friendRemove = ev.target.closest("[data-friend-remove]");
+    if (friendRemove) {
+      state.friends.splice(parseInt(friendRemove.dataset.friendRemove, 10), 1);
+      saveState(); renderFriends(); renderRecommend();
+      return;
+    }
+  });
+  renderFriends();
+
 
   // ---------- シート（絞り込み・設定） ----------
   function openSheet(id) { var el = document.getElementById(id); if (el) el.hidden = false; }
