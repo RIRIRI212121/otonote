@@ -133,21 +133,21 @@
     }
     html += "</div>";
 
+    html += rangeBarHtml(song);
+    html += '<button class="detail-toggle" data-detail="' + esc(song.id) + '">詳細・評価</button>';
+    html += '<div class="song-detail" hidden>';
     if (judged.original.reasons.length) {
       html += '<ul class="reasons">' + judged.original.reasons.map(function (r) {
         return "<li>" + esc(r) + "</li>";
       }).join("") + "</ul>";
     }
-
-    html += rangeBarHtml(song);
     // カードから直接評価（原曲キーでの感覚）。無理を付けるとおすすめから消える
     html += '<div class="card-rating"><span class="card-rating-label">原曲キーで</span>' +
       [["easy", "余裕"], ["giri", "ギリギリ"], ["muri", "無理"]].map(function (pair) {
         return '<button class="rating-btn' + (myRating === pair[0] ? " active" : "") +
           '" data-cal-song="' + esc(song.id) + '" data-rating="' + pair[0] + '">' + pair[1] + "</button>";
       }).join("") + "</div>";
-    html += '<button class="detail-toggle" data-detail="' + esc(song.id) + '">詳細を見る</button>';
-    html += '<div class="song-detail" hidden>' + detailHtml(song) + "</div>";
+    html += detailHtml(song) + "</div>";
 
     if (opts.noteControls) html += noteControlsHtml(song);
     html += "</article>";
@@ -292,6 +292,12 @@
       songs.length + "曲を判定中（DAMランキング順→歌いやすさ順）。" +
       "①歌いやすい " + counts.easy + "曲 / ②挑戦 " + counts.challenge + "曲 / キー変更で歌える " + counts.key + "曲" +
       ((q || highMax != null) ? "（絞り込み結果 " + filtered.length + "曲）" : "");
+    var chipBox = document.getElementById("active-filter-chips");
+    if (chipBox) {
+      var label = { easy: "① 歌いやすい", challenge: "② 挑戦すれば歌える", key: "キー変更で歌える", fav: "♥ 好きなアーティスト" }[recommendFilter];
+      chipBox.innerHTML = '<button class="active-chip" id="active-filter-chip">' + label + " ×</button>" +
+        (highMax != null ? '<button class="active-chip" id="active-high-chip">最高音 ' + L.karaokeName(highMax) + "以下 ×</button>" : "");
+    }
     var shown = filtered.slice(0, recommendLimit);
     document.getElementById("recommend-list").innerHTML =
       filtered.length ? shown.map(function (x) { return songCardHtml(x.song); }).join("") +
@@ -948,6 +954,8 @@
   }
 
   function startOnboarding() {
+    var sheet = document.getElementById("settings-sheet");
+    if (sheet) sheet.hidden = true;
     ob = { step: 1, gender: "other", aptitude: "normal", ratings: {} };
     renderOnboarding();
   }
@@ -1008,6 +1016,111 @@
 
   var redoBtn = document.getElementById("redo-onboarding-btn");
   if (redoBtn) redoBtn.addEventListener("click", startOnboarding);
+
+  // ---------- シート（絞り込み・設定） ----------
+  function openSheet(id) { var el = document.getElementById(id); if (el) el.hidden = false; }
+  function closeSheet(id) { var el = document.getElementById(id); if (el) el.hidden = true; }
+  var filterOpenBtn = document.getElementById("filter-open-btn");
+  if (filterOpenBtn) filterOpenBtn.addEventListener("click", function () { openSheet("filter-sheet"); });
+  var settingsBtn = document.getElementById("settings-btn");
+  if (settingsBtn) settingsBtn.addEventListener("click", function () { openSheet("settings-sheet"); });
+  document.addEventListener("click", function (ev) {
+    var closer = ev.target.closest("[data-close-sheet]");
+    if (closer) { closeSheet(closer.dataset.closeSheet); return; }
+    if (ev.target.classList && ev.target.classList.contains("sheet-overlay")) ev.target.hidden = true;
+    if (ev.target.id === "active-filter-chip") openSheet("filter-sheet");
+    if (ev.target.id === "active-high-chip") {
+      var sel = document.getElementById("recommend-high-max");
+      if (sel) sel.value = "";
+      recommendLimit = 30; renderRecommend();
+    }
+  });
+
+  // ---------- QRコードでデータ引き継ぎ（アカウント不要） ----------
+  function bytesToB64url(bytes) {
+    var bin = "";
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64urlToBytes(str) {
+    var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function encodeTransfer() {
+    var json = JSON.stringify(state);
+    if (window.CompressionStream) {
+      var stream = new Blob([json]).stream().pipeThrough(new CompressionStream("gzip"));
+      return new Response(stream).arrayBuffer().then(function (buf) {
+        return "g" + bytesToB64url(new Uint8Array(buf));
+      });
+    }
+    return Promise.resolve("r" + bytesToB64url(new TextEncoder().encode(json)));
+  }
+  function decodeTransfer(code) {
+    var bytes = b64urlToBytes(code.slice(1));
+    if (code[0] === "g" && window.DecompressionStream) {
+      var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      return new Response(stream).text();
+    }
+    return Promise.resolve(new TextDecoder().decode(bytes));
+  }
+  var qrMakeBtn = document.getElementById("qr-make-btn");
+  if (qrMakeBtn) qrMakeBtn.addEventListener("click", function () {
+    var area = document.getElementById("qr-area");
+    area.innerHTML = '<p class="small">作成中…</p>';
+    encodeTransfer().then(function (code) {
+      var url = location.origin + location.pathname + "?import=" + code;
+      area.innerHTML = "";
+      if (url.length <= 1800 && window.QRCode) {
+        var box = document.createElement("div");
+        box.className = "qr-box";
+        area.appendChild(box);
+        new QRCode(box, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.L });
+        area.insertAdjacentHTML("beforeend",
+          '<p class="small">新しい端末のカメラでこのQRコードを読み取ると、データが引き継がれます。</p>');
+      } else {
+        area.insertAdjacentHTML("beforeend",
+          '<p class="small">データ量が多いためQRコードに収まりませんでした。下のリンクをコピーして新しい端末で開いてください。</p>');
+      }
+      var input = document.createElement("input");
+      input.className = "qr-link";
+      input.readOnly = true;
+      input.value = url;
+      input.addEventListener("click", function () { input.select(); });
+      area.appendChild(input);
+    }).catch(function () {
+      area.innerHTML = '<p class="small">作成に失敗しました。もう一度お試しください。</p>';
+    });
+  });
+  // 引き継ぎリンクを開いたとき
+  var importCode = new URLSearchParams(location.search).get("import");
+  if (importCode) {
+    decodeTransfer(importCode).then(function (json) {
+      var incoming = JSON.parse(json);
+      if (!incoming || !incoming.profile) throw new Error("invalid");
+      if (confirm("引き継ぎデータが見つかりました。この端末のデータを上書きして引き継ぎますか？")) {
+        state = incoming;
+        state.profile = Object.assign({}, DEFAULT_PROFILE, state.profile);
+        state.saved = state.saved || {};
+        state.calibration = state.calibration || {};
+        state.manualSongs = state.manualSongs || [];
+        state.favoriteArtists = state.favoriteArtists || [];
+        state.favBoostOff = state.favBoostOff || [];
+        saveState();
+        markOnboarded();
+        renderAll();
+        alert("引き継ぎが完了しました。");
+      }
+      history.replaceState(null, "", location.pathname);
+    }).catch(function () {
+      alert("引き継ぎデータを読み取れませんでした。");
+      history.replaceState(null, "", location.pathname);
+    });
+  }
+
 
   renderAll();
   if (hasHistory()) { if (!state.onboarded) markOnboarded(); }

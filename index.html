@@ -10,6 +10,7 @@
 <body>
 <div id="onboarding" class="onboarding" hidden></div>
 <header class="app-header">
+  <button id="settings-btn" class="settings-btn" aria-label="設定">⚙</button>
   <h1>🎵 オトノート</h1>
   <p class="tagline">自分の音域で歌える曲を見つける</p>
   <div id="profile-summary" class="profile-summary"></div>
@@ -25,28 +26,12 @@
 <main>
   <!-- おすすめ -->
   <section id="tab-recommend" class="tab-panel active">
-    <div class="filter-row">
-      <button class="chip active" data-filter="easy">① 歌いやすい</button>
-      <button class="chip" data-filter="challenge">② 挑戦すれば歌える</button>
-      <button class="chip" data-filter="key">キー変更で歌える</button>
-      <button class="chip" data-filter="fav">♥ 好きなアーティスト</button>
-    </div>
     <div class="recommend-search-row">
       <input type="search" id="recommend-search" class="search-input" placeholder="曲名・アーティスト名で絞り込み">
-      <select id="recommend-high-max" aria-label="地声最高音の上限">
-        <option value="">最高音：指定なし</option>
-      </select>
+      <button id="filter-open-btn" class="filter-open-btn">絞り込み</button>
     </div>
-    <div id="fav-artist-chips" class="fav-artist-chips recommend-fav-chips"></div>
-    <p class="section-note"><span id="recommend-note"></span>
-      <span class="range-legend">
-        <span class="legend-swatch legend-song"></span>曲の地声
-        <span class="legend-swatch legend-falsetto"></span>裏声
-        <span class="legend-swatch legend-user"></span>自分の地声
-      </span>
-    </p>
-    <p class="section-note small">歌手名の横の♡を押すとお気に入り登録でき、その歌手の曲が上位に来ます。上のチップの×は上位優先表示を止めるだけで、お気に入り自体は残ります（＋で戻せます）。お気に入りの削除はマイノートからできます。</p>
-
+    <div id="active-filter-chips" class="active-filter-chips"></div>
+    <p class="section-note"><span id="recommend-note"></span></p>
     <div id="recommend-list" class="song-list"></div>
   </section>
 
@@ -97,24 +82,10 @@
     <div id="calibration-list"></div>
     <button id="estimate-btn" class="primary-btn">この評価から音域を推定する</button>
     <div id="estimate-result" class="estimate-result" hidden></div>
-    <h2>はじめの設定</h2>
-    <p class="small">性別・高音の得意度・歌える曲から音域を決める最初の設定を、もう一度やり直せます。</p>
-    <button id="redo-onboarding-btn" class="primary-btn">はじめの設定をやり直す</button>
   </section>
 
   <!-- マイノート -->
   <section id="tab-mynote" class="tab-panel">
-    <div class="fav-artists">
-      <div class="fav-artists-head">♥ お気に入りの歌手</div>
-      <p class="small">登録した歌手の曲は、おすすめの上位に表示されます。</p>
-      <div class="fav-artists-row">
-        <input type="search" id="fav-artist-input-2" list="artist-list" placeholder="歌手名を入力して追加">
-        <datalist id="artist-list"></datalist>
-        <button id="fav-artist-add-2" class="primary-btn">追加</button>
-      </div>
-      <div id="fav-artist-chips-2" class="fav-artist-chips"></div>
-    </div>
-
     <h2>登録した曲</h2>
     <div class="filter-row">
       <button class="chip active" data-note-filter="all">全部</button>
@@ -138,11 +109,64 @@
   </section>
 </main>
 
+
+<!-- 絞り込みシート -->
+<div id="filter-sheet" class="sheet-overlay" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><h2>絞り込み</h2><button class="sheet-close" data-close-sheet="filter-sheet" aria-label="閉じる">×</button></div>
+    <div class="sheet-sec">判定</div>
+    <div class="filter-row">
+      <button class="chip active" data-filter="easy">① 歌いやすい</button>
+      <button class="chip" data-filter="challenge">② 挑戦すれば歌える</button>
+      <button class="chip" data-filter="key">キー変更で歌える</button>
+      <button class="chip" data-filter="fav">♥ 好きなアーティスト</button>
+    </div>
+    <div class="sheet-sec">最高音</div>
+    <select id="recommend-high-max" aria-label="地声最高音の上限">
+      <option value="">最高音：指定なし</option>
+    </select>
+    <div class="sheet-sec">お気に入りの歌手（上位優先表示）</div>
+    <div id="fav-artist-chips" class="fav-artist-chips"></div>
+    <p class="small">歌手名の横の♡でお気に入り登録できます。チップの×は上位優先表示を止めるだけで、お気に入り自体は残ります（＋で戻せます）。</p>
+    <p class="small"><span class="range-legend">
+      <span class="legend-swatch legend-song"></span>曲の地声
+      <span class="legend-swatch legend-falsetto"></span>裏声
+      <span class="legend-swatch legend-user"></span>自分の地声
+    </span></p>
+    <button class="primary-btn sheet-apply" data-close-sheet="filter-sheet">この条件で表示</button>
+  </div>
+</div>
+
+<!-- 設定シート -->
+<div id="settings-sheet" class="sheet-overlay" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><h2>設定</h2><button class="sheet-close" data-close-sheet="settings-sheet" aria-label="閉じる">×</button></div>
+    <div class="fav-artists">
+      <div class="fav-artists-head">♥ お気に入りの歌手</div>
+      <p class="small">登録した歌手の曲は、おすすめの上位に表示されます。</p>
+      <div class="fav-artists-row">
+        <input type="search" id="fav-artist-input-2" list="artist-list" placeholder="歌手名を入力して追加">
+        <datalist id="artist-list"></datalist>
+        <button id="fav-artist-add-2" class="primary-btn">追加</button>
+      </div>
+      <div id="fav-artist-chips-2" class="fav-artist-chips"></div>
+    </div>
+    <div class="sheet-sec">データの引き継ぎ（アカウント不要）</div>
+    <p class="small">音域・評価・マイノート・お気に入りをQRコードにまとめて、新しい端末に引き継げます。メールアドレスもパスワードも要りません。</p>
+    <button id="qr-make-btn" class="primary-btn">引き継ぎQRコードを作る</button>
+    <div id="qr-area" class="qr-area"></div>
+    <div class="sheet-sec">はじめの設定</div>
+    <p class="small">性別・高音の得意度・歌える曲から音域を決める最初の設定を、もう一度やり直せます。</p>
+    <button id="redo-onboarding-btn" class="primary-btn">はじめの設定をやり直す</button>
+  </div>
+</div>
+
 <footer class="app-footer">
   <p>音域データは出典・自信度付きで1曲ずつ確認して登録しています。間違いを見つけたら教えてください。</p>
   <p><a href="https://www.clubdam.com/ranking/" target="_blank" rel="noopener">CLUB DAM ランキング</a> を参考にしています。</p>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="js/logic.js"></script>
 <script src="js/data.js"></script>
 <script src="js/data-researched.js"></script>
