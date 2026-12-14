@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#f7ecd2"/>
+  <!-- ノート -->
+  <path d="M96 176 Q256 156 256 176 Q256 156 416 176 L416 420 Q256 400 256 420 Q256 400 96 420 Z"
+        fill="#fdf6e0" stroke="#4da372" stroke-width="16" stroke-linejoin="round"/>
+  <line x1="256" y1="176" x2="256" y2="420" stroke="#4da372" stroke-width="10"/>
+  <!-- リング -->
+  <g fill="none" stroke="#4da372" stroke-width="9">
+    <path d="M96 216 q-22 4 0 22"/><path d="M96 262 q-22 4 0 22"/>
+    <path d="M96 308 q-22 4 0 22"/><path d="M96 354 q-22 4 0 22"/>
+  </g>
+  <g fill="#4da372">
+    <circle cx="104" cy="227" r="9"/><circle cx="104" cy="273" r="9"/>
+    <circle cx="104" cy="319" r="9"/><circle cx="104" cy="365" r="9"/>
+  </g>
+  <!-- 罫線 -->
+  <g stroke="#a9cbb2" stroke-width="9" stroke-linecap="round">
+    <path d="M140 252 Q196 244 232 250"/><path d="M140 300 Q196 292 232 298"/>
+    <path d="M284 250 Q340 244 376 252"/><path d="M284 298 Q340 292 376 300"/>
+  </g>
+  <!-- 音域バー -->
+  <rect x="128" y="372" width="272" height="24" rx="12" fill="#4da372"/>
+  <rect x="232" y="377" width="118" height="14" rx="7" fill="#f06414"/>
+  <!-- 音符 -->
+  <path d="M262 60 L262 196 Q226 168 196 184 Q162 202 172 232 Q182 264 222 260 Q262 256 262 214 L262 96 Q330 118 338 176 Q316 150 262 128 Z"
+        fill="#f06414"/>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "オトノート",
+  "short_name": "オトノート",
+  "description": "自分の音域で歌える曲を見つけるカラオケノート",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf7ef",
+  "theme_color": "#e07a2f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
