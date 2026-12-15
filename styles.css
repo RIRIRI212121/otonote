@@ -515,3 +515,26 @@ main { border-radius: var(--radius); margin-top: 14px; }
 .tabs { background: #efe9dc; border-top: 1px solid var(--border); }
 .tab { color: #8a7a5f; }
 .tab.active { background: #fffdf9; color: var(--accent); box-shadow: 0 1px 4px rgba(90,70,40,0.18); }
+
+/* コーチマーク */
+.coach-overlay { position: fixed; inset: 0; z-index: 80; background: rgba(43,38,32,0.55); }
+.coach-hole {
+  position: fixed; border-radius: 14px; pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(43,38,32,0.55);
+  outline: 3px solid var(--accent);
+}
+.coach-card {
+  position: fixed; left: 16px; right: 16px; max-width: 480px; margin: 0 auto;
+  background: #fffdf9; border-radius: 16px; padding: 18px;
+  box-shadow: 0 10px 32px rgba(0,0,0,0.3);
+}
+.coach-card p { margin: 10px 0 14px; font-size: 0.98rem; }
+.coach-dots { display: flex; gap: 6px; }
+.coach-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.coach-dots span.on { background: var(--accent); }
+.coach-btns { display: flex; justify-content: space-between; align-items: center; }
+.coach-skip { border: none; background: none; color: var(--muted); min-height: 44px; padding: 8px 4px; cursor: pointer; }
+.coach-next {
+  border: none; background: var(--accent); color: #fff; font-weight: 700;
+  border-radius: 999px; min-height: 48px; padding: 10px 28px; cursor: pointer;
+}
