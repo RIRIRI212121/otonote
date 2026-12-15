@@ -1146,7 +1146,8 @@
   var COACH_STEPS = [
     { target: "#filter-open-btn", text: "おすすめは①歌いやすい曲から出てるよ。判定の切り替えやタグは「絞り込み」から。" },
     { target: "#recommend-list .song-card", text: "好きな歌手は♡で登録すると、その曲が上に出るようになるよ。" },
-    { target: '.tab[data-tab="mynote"]', text: "歌いたい曲は「登録」してマイノートへ。歌ったキーとメモも残せるよ。" }
+    { target: '.tab[data-tab="mynote"]', text: "歌いたい曲は「登録」してマイノートへ。歌ったキーとメモも残せるよ。" },
+    { target: "#settings-btn", text: "最後に、⚙設定から「ホーム画面に追加」しておくと、アプリみたいにすぐ開けるよ。" }
   ];
   function showCoachMarks() {
     var step = 0;
