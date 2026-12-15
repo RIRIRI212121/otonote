@@ -339,7 +339,8 @@
       var tagLabels = { standard: "定番", duet: "デュエット・コラボ", falsetto: "裏声を使う" };
       var extraChips = Object.keys(recommendTags).filter(function (t) { return recommendTags[t]; })
           .map(function (t) { return '<button class="active-chip" data-clear-tag="' + t + '">' + tagLabels[t] + " ×</button>"; }).join("");
-      chipBox.innerHTML = '<button class="active-chip" id="active-filter-chip">' + label + " ×</button>" + extraChips +
+      chipBox.innerHTML = (recommendFilter !== "easy"
+        ? '<button class="active-chip" id="active-filter-chip">' + label + " ×</button>" : "") + extraChips +
         (highMax != null ? '<button class="active-chip" id="active-high-chip">最高音 ' + L.karaokeName(highMax) + "以下 ×</button>" : "");
     }
     if (!q) {
@@ -1134,7 +1135,13 @@
     var closer = ev.target.closest("[data-close-sheet]");
     if (closer) { closeSheet(closer.dataset.closeSheet); return; }
     if (ev.target.classList && ev.target.classList.contains("sheet-overlay")) ev.target.hidden = true;
-    if (ev.target.id === "active-filter-chip") openSheet("filter-sheet");
+    if (ev.target.id === "active-filter-chip") {
+      recommendFilter = "easy";
+      document.querySelectorAll("[data-filter]").forEach(function (c) {
+        c.classList.toggle("active", c.dataset.filter === "easy");
+      });
+      recommendLimit = 30; renderRecommend();
+    }
     if (ev.target.id === "active-high-chip") {
       var sel = document.getElementById("recommend-high-max");
       if (sel) sel.value = "";
