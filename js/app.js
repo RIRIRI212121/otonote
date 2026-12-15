@@ -199,6 +199,7 @@
   var recommendLimit = 30;
   var recommendTags = {};
   var recommendEra = null;
+  var selectedFavArtist = null;
   var searchLimit = 30;
 
   function isFavoriteArtist(artist) {
@@ -213,7 +214,8 @@
     // おすすめ側: ×はお気に入り削除ではなく、上位優先表示のON/OFF切り替え
     var recommendHtml = favs.map(function (name) {
       var on = isFavBoostOn(name);
-      return '<span class="fav-chip' + (on ? "" : " boost-off") + '">' + (on ? "♥ " : "♡ ") + esc(name) +
+      return '<span class="fav-chip' + (on ? "" : " boost-off") + (selectedFavArtist === name ? " selected" : "") +
+        '" data-select-fav-artist="' + esc(name) + '">' + (on ? "♥ " : "♡ ") + esc(name) +
         '<button class="fav-chip-remove" data-fav-boost="' + esc(name) + '" aria-label="' +
         esc(name) + 'の上位優先表示を' + (on ? "止める" : "戻す") + '" title="上位優先表示を' +
         (on ? "止める（お気に入りは残ります）" : "戻す") + '">' + (on ? "×" : "＋") + "</button></span>";
@@ -307,6 +309,7 @@
       if (state.calibration[x.song.id] === "muri") return false; // 無理と評価した曲はおすすめから隠す
       if (!songMatches(x.song, q)) return false;
       if (highMax != null && (x.song.chestHigh == null || x.song.chestHigh > highMax)) return false;
+      if (selectedFavArtist && x.song.artist !== selectedFavArtist) return false;
       if (recommendEra != null) {
         var ry = x.song.releaseYear;
         if (ry == null) return false;
@@ -333,9 +336,11 @@
     if (chipBox) {
       var label = { easy: "① 歌いやすい", challenge: "② 挑戦すれば歌える", key: "キー変更で歌える", fav: "♥ 好きなアーティスト", all: "判定：全部" }[recommendFilter];
       var tagLabels = { standard: "定番", duet: "デュエット・コラボ", falsetto: "裏声を使う" };
+      var favArtistChip = selectedFavArtist
+        ? '<button class="active-chip" data-clear-fav-artist="1">♥ ' + esc(selectedFavArtist) + " ×</button>" : "";
       var eraChip = recommendEra != null
         ? '<button class="active-chip" data-clear-era="1">' + (recommendEra === 1990 ? "1990年代以前" : recommendEra + "年代") + " ×</button>" : "";
-      var extraChips = eraChip + Object.keys(recommendTags).filter(function (t) { return recommendTags[t]; })
+      var extraChips = favArtistChip + eraChip + Object.keys(recommendTags).filter(function (t) { return recommendTags[t]; })
           .map(function (t) { return '<button class="active-chip" data-clear-tag="' + t + '">' + tagLabels[t] + " ×</button>"; }).join("");
       chipBox.innerHTML = (recommendFilter !== "all"
         ? '<button class="active-chip" id="active-filter-chip">' + label + " ×</button>" : "") + extraChips +
@@ -748,6 +753,20 @@
       renderRecommend();
       renderSingable();
       renderMyNote();
+      return;
+    }
+    var clearFavArtist = ev.target.closest("[data-clear-fav-artist]");
+    if (clearFavArtist) {
+      selectedFavArtist = null;
+      renderFavoriteArtists(); renderRecommend();
+      return;
+    }
+    var selectFav = ev.target.closest("[data-select-fav-artist]");
+    if (selectFav && !ev.target.closest("[data-fav-boost]")) {
+      var selName = selectFav.dataset.selectFavArtist;
+      selectedFavArtist = selectedFavArtist === selName ? null : selName;
+      recommendLimit = 30;
+      renderFavoriteArtists(); renderRecommend();
       return;
     }
     var boostBtn = ev.target.closest("[data-fav-boost]");

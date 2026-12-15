@@ -599,3 +599,7 @@ main { border-radius: var(--radius); margin-top: 14px; }
   display: block; text-align: center; text-decoration: none;
   padding: 14px; margin: 8px 0 14px;
 }
+
+.fav-chip { cursor: pointer; }
+.fav-chip.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+.fav-chip.selected .fav-chip-remove { color: #fff; }
