@@ -222,16 +222,6 @@
       recommendChips.innerHTML = recommendHtml;
       recommendChips.style.display = favs.length ? "" : "none";
     }
-    // マイノート側: ×でお気に入り自体を削除
-    var mynoteHtml = favs.map(function (name) {
-      return '<span class="fav-chip">♥ ' + esc(name) +
-        '<button class="fav-chip-remove" data-fav-remove="' + esc(name) + '" aria-label="お気に入りから削除">×</button></span>';
-    }).join("");
-    var mynoteChips = document.getElementById("fav-artist-chips-2");
-    if (mynoteChips) {
-      mynoteChips.innerHTML = favs.length ? mynoteHtml
-        : '<span class="small">まだ登録がありません。曲カードの歌手名の横の♡からも登録できます。</span>';
-    }
     var list = document.getElementById("artist-list");
     if (list && !list.options.length) {
       var seen = {}, artists = [];
@@ -467,6 +457,8 @@
     if (q) {
       songs = songs.filter(function (s) { return songMatches(s, q); });
     } else {
+      // 評価済みの曲はマイノートに集約し、ここでは未評価の曲だけ出す
+      songs = songs.filter(function (s) { return !state.calibration[s.id]; });
       // 歌えそうな曲を先に（判定①→②→キー変更→無理、同順位はDAM順）
       var rank = { easy: 0, challenge: 1, hard: 2, unknown: 3 };
       songs = songs.map(function (s) { return { s: s, j: L.judgeSong(state.profile, s).original }; })
@@ -725,7 +717,7 @@
     renderSingable();
     renderMyNote();
   }
-  [["fav-artist-input", "fav-artist-add"], ["fav-artist-input-2", "fav-artist-add-2"]].forEach(function (pair) {
+  [["fav-artist-input", "fav-artist-add"]].forEach(function (pair) {
     var input = document.getElementById(pair[0]);
     var btn = document.getElementById(pair[1]);
     if (btn) btn.addEventListener("click", function () { addFavoriteArtist(input); });

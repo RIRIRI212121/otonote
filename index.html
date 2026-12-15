@@ -57,7 +57,7 @@
     <div id="piano" class="piano" aria-label="ピアノ鍵盤"></div>
 
     <h2>歌える曲から推定</h2>
-    <p class="small">原曲キーで歌ったときの感覚で選んでください。「無理」な曲があると推定が正確になります。曲名・アーティスト名で検索もできます。</p>
+    <p class="small">原曲キーで歌ったときの感覚で選んでください。「無理」な曲があると推定が正確になります。曲名・アーティスト名で検索もできます。評価した曲はマイノートにまとまります。</p>
     <input type="search" id="cal-search" class="search-input" placeholder="曲名・アーティスト名で検索">
     <div id="calibration-list"></div>
     <button id="estimate-btn" class="primary-btn">この評価から音域を推定する</button>
@@ -137,6 +137,11 @@
       <option value="">最高音：指定なし</option>
     </select>
     <div class="sheet-sec">お気に入りの歌手（上位優先表示）</div>
+    <div class="fav-artists-row">
+      <input type="search" id="fav-artist-input" list="artist-list" placeholder="歌手名を入力して追加">
+      <datalist id="artist-list"></datalist>
+      <button id="fav-artist-add" class="primary-btn">追加</button>
+    </div>
     <div id="fav-artist-chips" class="fav-artist-chips"></div>
     <p class="small">歌手名の横の♡でお気に入り登録できます。チップの×は上位優先表示を止めるだけで、お気に入り自体は残ります（＋で戻せます）。</p>
     <p class="small"><span class="range-legend">
@@ -152,16 +157,6 @@
 <div id="settings-sheet" class="sheet-overlay" hidden>
   <div class="sheet">
     <div class="sheet-head"><button class="sheet-back" data-close-sheet="settings-sheet">← 戻る</button><h2>設定</h2><button class="sheet-close" data-close-sheet="settings-sheet" aria-label="閉じる">×</button></div>
-    <div class="fav-artists">
-      <div class="fav-artists-head">♥ お気に入りの歌手</div>
-      <p class="small">登録した歌手の曲は、おすすめの上位に表示されます。</p>
-      <div class="fav-artists-row">
-        <input type="search" id="fav-artist-input-2" list="artist-list" placeholder="歌手名を入力して追加">
-        <datalist id="artist-list"></datalist>
-        <button id="fav-artist-add-2" class="primary-btn">追加</button>
-      </div>
-      <div id="fav-artist-chips-2" class="fav-artist-chips"></div>
-    </div>
     <div class="sheet-sec">おすすめの寄せ方</div>
     <p class="small">選ぶと、おすすめに同性ボーカルの曲が6:4くらいで多めに出ます。</p>
     <div class="filter-row" id="gender-row">
