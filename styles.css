@@ -538,3 +538,11 @@ main { border-radius: var(--radius); margin-top: 14px; }
   border: none; background: var(--accent); color: #fff; font-weight: 700;
   border-radius: 999px; min-height: 48px; padding: 10px 28px; cursor: pointer;
 }
+
+/* 設定ボタンを大きく */
+.settings-btn {
+  width: 56px; height: 56px; font-size: 28px;
+  right: 12px; top: 12px;
+  box-shadow: 0 2px 8px rgba(90,70,40,0.18);
+}
+.settings-btn:active { transform: scale(0.94); }
