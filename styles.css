@@ -594,3 +594,8 @@ main { border-radius: var(--radius); margin-top: 14px; }
 .register-btn { padding: 6px 12px; font-size: 0.88rem; }
 .rank-badge { font-size: 0.72rem; padding: 3px 8px; }
 .song-card { padding: 14px 14px; }
+
+.contact-link {
+  display: block; text-align: center; text-decoration: none;
+  padding: 14px; margin: 8px 0 14px;
+}
