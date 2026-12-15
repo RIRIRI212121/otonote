@@ -335,7 +335,7 @@
       ((q || highMax != null) ? "（絞り込み結果 " + filtered.length + "曲）" : "");
     var chipBox = document.getElementById("active-filter-chips");
     if (chipBox) {
-      var label = { easy: "① 歌いやすい", challenge: "② 挑戦すれば歌える", key: "キー変更で歌える", fav: "♥ 好きなアーティスト" }[recommendFilter];
+      var label = { easy: "① 歌いやすい", challenge: "② 挑戦すれば歌える", key: "キー変更で歌える", fav: "♥ 好きなアーティスト", all: "判定：全部" }[recommendFilter];
       var tagLabels = { standard: "定番", duet: "デュエット・コラボ", falsetto: "裏声を使う" };
       var extraChips = Object.keys(recommendTags).filter(function (t) { return recommendTags[t]; })
           .map(function (t) { return '<button class="active-chip" data-clear-tag="' + t + '">' + tagLabels[t] + " ×</button>"; }).join("");
@@ -626,9 +626,15 @@
 
   document.querySelectorAll("[data-filter]").forEach(function (chip) {
     chip.addEventListener("click", function () {
-      document.querySelectorAll("[data-filter]").forEach(function (c) { c.classList.remove("active"); });
-      chip.classList.add("active");
-      recommendFilter = chip.dataset.filter;
+      // 選択中のチップを再タップすると解除（判定で絞らない）
+      if (recommendFilter === chip.dataset.filter) {
+        recommendFilter = "all";
+        chip.classList.remove("active");
+      } else {
+        document.querySelectorAll("[data-filter]").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        recommendFilter = chip.dataset.filter;
+      }
       recommendLimit = 30;
       renderRecommend();
     });
