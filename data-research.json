@@ -53,7 +53,8 @@
   "note": "グループ曲のため曲全体の音域。出典は2番Aメロのラップ的パートを除外して最低音mid1F(F3)としており、同パートを含めると最低音mid1B(B2)とする出典もある。地声最高音hiB(B4)自体は序盤2回だが、hiAが29回など高音域が頻出するためfrequent。裏声最高音hiC#(C#5)はサビ。",
   "sourceUrl": "https://vocal-range.com/archives/post-17714.html",
   "title": "好きすぎて滅！",
-  "id": "dam-3"
+  "id": "dam-3",
+  "releaseYear": 2025
  },
  {
   "album": null,
@@ -203,7 +204,8 @@
   "note": "大人数グループ曲のため曲全体の音域。出典はABメロのラップパートを音域調査から除外。地声最高音hiD#(D#5)は1回のみでrare（次点hiC・hiB・hiA#も各1回、hiAは14回）。裏声最高音hiC#(C#5)はラストサビで1回。うたキーでもmid1F〜hiD#で一致。",
   "sourceUrl": "https://vocal-range.com/archives/post-18878.html",
   "title": "Yes! 東京",
-  "id": "dam-11"
+  "id": "dam-11",
+  "releaseYear": 2026
  },
  {
   "album": null,
@@ -715,7 +717,8 @@
   "confidence": "高",
   "sourceUrl": "https://vocal-range.com/archives/post-18780.html",
   "note": "地声mid1G#(G#3)〜hiE(E5)、裏声hiC#(C#5)。中心音域D#4〜A#4はonkey.fmの値（同サイトの全体音域はG#3〜C5と異なる）。HIDEはコーラス参加、曲全体の音域。アルバムは公式サイトで確認。",
-  "id": "dam-38"
+  "id": "dam-38",
+  "releaseYear": 2018
  },
  {
   "title": "丸の内サディスティック",
@@ -733,7 +736,8 @@
   "confidence": "中",
   "sourceUrl": "https://nashikoe.com/5664/",
   "note": "地声mid2A#(A#3)〜hiD#(D#5)。裏声hiG(G5)はアウトロのフェイク/アドリブで通常メロディ外（KKTI等）、地声最高音には含めていない。アルバムは別出典で確認。",
-  "id": "dam-39"
+  "id": "dam-39",
+  "releaseYear": 1999
  },
  {
   "title": "爆裂愛してる",
@@ -1321,7 +1325,8 @@
   "note": "地声mid1D(D3)〜hiC(C5)、裏声hiE(E5)。地声最高音hiCはサビで4回程度、次点hiB・hiAも多数。中心音域はonkey.fmのB3〜G#4による。裏声hiEは聞き取りにくく通常のBメロではhiC#まで、onkey.fm自動解析の最高音はD#5。最低音の位置はAメロとする出典もある。出典記事時点でアルバム未収録のためalbumはnull。",
   "sourceUrl": "https://vocal-range.com/archives/post-16540.html",
   "title": "革命道中",
-  "id": "dam-72"
+  "id": "dam-72",
+  "releaseYear": 2025
  },
  {
   "album": "バラッド3 〜the album of LOVE〜",
@@ -1358,7 +1363,8 @@
   "confidence": "高",
   "sourceUrl": "https://onikikenkyujo.com/2026/09/07/%e3%83%81%e3%82%a7%e3%83%83%e3%82%af%e3%81%ae%e3%83%af%e3%83%b3%e3%83%94%e3%83%bc%e3%82%b9%ef%bc%88back-number%ef%bc%89%e9%9f%b3%e5%9f%9f/",
   "note": "地声mid1D#(D#3)〜mid2G#(G#4)、裏声なし。最高音8回・最低音18回。中心音域はonkey.fmのMost of the melody sits G#3-D#4による。一部サイト(うたキー)は最低音mid1C表記で食い違いあり。",
-  "id": "dam-74"
+  "id": "dam-74",
+  "releaseYear": 2011
  },
  {
   "title": "シンデレラボーイ",
@@ -1471,7 +1477,8 @@
   "confidence": "中",
   "sourceUrl": "https://vocal-range.com/archives/post-11542.html",
   "note": "地声mid1G#(G#3)〜hiC#(C#5)約2-3回（通常サビhiCも複数回）、裏声hiF#(F#5)ラストサビ。中心音域はonkey.fm C4-G#4。出典食い違い: stepupkaraokeは裏声hiF、onkey.fm自動計測は全体G#3-D#5。vocal-rangeは2026年に裏声をhiF#へ修正済みのためそちらを採用。",
-  "id": "dam-80"
+  "id": "dam-80",
+  "releaseYear": 2023
  },
  {
   "title": "ハレンチ",
@@ -1584,7 +1591,8 @@
   "confidence": "中",
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/radwimps/sparkle",
   "note": "地声mid1C#(C#3)〜mid2G#(G#4)、裏声なし（出典はmovie ver./original ver.を音域上同一として扱う）。中心音域はonkey.fmのB3〜D#4。出典間で食い違いあり: onkey.fm自動解析はF#3〜F#4、カラ音は地声mid1B〜mid2G#、vocal-range.comのoriginal ver.は裏声mid2G#(G#4)をアウトロに記載。",
-  "id": "dam-87"
+  "id": "dam-87",
+  "releaseYear": 2016
  },
  {
   "title": "Love so sweet",
@@ -3843,7 +3851,8 @@
   "confidence": "低",
   "sourceUrl": "https://realsound.jp/2026/03/post-2343013.html",
   "note": "主旋律パート基準で調査したが、2026年配信の新曲で地声/裏声音域を数値で示す出典を確認できなかったためchestLow/chestHigh/falsettoHighはnull。過去の24karatsシリーズ曲の音域は流用しない。sourceUrlは曲・アルバム『24karats GOLDEN BEST』収録の確認出典であり音域出典ではない。",
-  "id": "artist-1411"
+  "id": "artist-1411",
+  "releaseYear": 2026
  },
  {
   "title": "Carry On",
@@ -3955,7 +3964,8 @@
   "confidence": "低",
   "sourceUrl": "https://natalie.mu/music/news/686006",
   "note": "主旋律パート基準で調査したが、EXILE版（ZOOカバー）の地声/裏声音域を数値で示す出典を確認できなかったためchestLow/chestHigh/falsettoHighはnull。ZOO原曲の全体音域D3〜C5とする出典はあるが、EXILE版のキー同一性を確認できないため採用しない。sourceUrlは曲・アルバム収録の確認出典であり音域出典ではない。",
-  "id": "artist-1413"
+  "id": "artist-1413",
+  "releaseYear": 2026
  },
  {
   "title": "HAVANA LOVE",
@@ -4011,7 +4021,8 @@
   "confidence": "低",
   "sourceUrl": "https://ototoy.jp/_/default/p/2335968",
   "note": "主旋律パート基準で調査したが、地声/裏声音域を数値で示す出典を確認できなかったためchestLow/chestHigh/falsettoHighはnull。推測では埋めていない。sourceUrlはアルバム『ASIA』収録の確認出典であり音域出典ではない。",
-  "id": "artist-1410"
+  "id": "artist-1410",
+  "releaseYear": 2006
  },
  {
   "title": "Heads or Tails",
@@ -4143,7 +4154,8 @@
   "confidence": "低",
   "sourceUrl": "https://karaoke.ragnet.co.jp/ranking-exile-karaoke-songs/5",
   "note": "主旋律パート基準で調査したが、地声/裏声音域を数値で示す出典を確認できなかったためchestLow/chestHigh/falsettoHighはnull。同名他アーティスト曲の音域は流用しない。sourceUrlは曲の存在確認出典であり音域出典ではない。アルバム『STAR OF WISH』収録確認済み。",
-  "id": "artist-1415"
+  "id": "artist-1415",
+  "releaseYear": 2018
  },
  {
   "title": "My Star",
@@ -4351,7 +4363,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/163.html",
   "note": "主旋律パート基準。音域データ@ウィキ: 地声mid1C(C3=48)〜mid2G(G4=67)、裏声最高mid2G。旧EXILE音域調査ページでは裏声最高hiC(C5=72)とされるが、主旋律かハモリ・フェイクか区別できないため除外しnoteにのみ記録。うたキー機械解析は最高mid2Gで一致するが最低音mid1D(D3=50)と食い違うため中。アルバム『ASIA』収録確認済み。",
-  "id": "artist-1418"
+  "id": "artist-1418",
+  "releaseYear": 2006
  },
  {
   "title": "nobody else",
@@ -4369,7 +4382,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/645962/",
   "note": "主旋律パート基準。うたキー機械解析: 最低mid1C#(C#3=49)〜最高mid2G(G4=67)。地声・裏声区分の明記がないため最高音はchestHighに記録しfalsettoHighはnull。機械解析単一出典のため中。アルバム『our style』収録はRAG MUSICで確認。",
-  "id": "artist-1405"
+  "id": "artist-1405",
+  "releaseYear": 2002
  },
  {
   "title": "song for you",
@@ -4443,7 +4457,8 @@
   "note": "うたキー: 地声mid1A(A2=45)〜mid2G(G4=67)、裏声hiA(A4=69)。Aのオクターブ表記割れのため実音で記録。全体A2〜A4はshowbusiness-ranking、最高音hiAはKKTIとも一致。地声/裏声区分はうたキー単一出典のため中。グループ曲全体の音域",
   "sourceUrl": "https://utakey.jp/songs/645750/",
   "title": "ただ…逢いたくて",
-  "id": "artist-616"
+  "id": "artist-616",
+  "releaseYear": 2005
  },
  {
   "album": null,
@@ -4556,7 +4571,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/645925/",
   "note": "主旋律パート基準。うたキー機械解析: 最低mid1E(E3=52)〜最高mid2G(G4=67)。地声・裏声区分の明記がないため最高音はchestHighに記録しfalsettoHighはnull。機械解析単一出典のため中。アルバム『ASIA』収録確認済み。",
-  "id": "artist-1406"
+  "id": "artist-1406",
+  "releaseYear": 2006
  },
  {
   "album": null,
@@ -4973,7 +4989,8 @@
   "note": "地声mid1A〜hiC#、裏声なし。出典はA基準表記（mid1A=A2=45、本スキーマではlowA相当）で科学的音名を優先。KKTI（最低A2・最高C#5・安定音域mid1C=C3=48〜hiA=A4=69）およびカラ音でも一致。ラスサビは通常サビと音程が変わりhiBが頻出するが、hiC#の頻度は出典で確認できずhighFreqはnull。グループ曲全体の音域。アルバム収録は検索で確認。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/936.html",
   "title": "恋文～ラブレター～",
-  "id": "artist-776"
+  "id": "artist-776",
+  "releaseYear": 2013
  },
  {
   "title": "愛し君へ",
@@ -5561,7 +5578,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/2317",
   "note": "KKTI: 最低mid1D(D3)、地声上限hiA、最高hiA#(A#4)は裏声、安定音域mid1F-mid2F#。stepupkaraokeも地声hiA・裏声hiA#で一致。最低音はKKTIのみのため中",
-  "id": "artist-809"
+  "id": "artist-809",
+  "releaseYear": 1994
  },
  {
   "title": "Caress of Venus",
@@ -5579,7 +5597,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/291.html",
   "note": "音域データ@ウィキで地声最高音hiA(A4=69)のみ確認。最低音は同出典で空欄、再調査でもうたキー・カラ音等で最低音の出典を確認できなかったためchestLowはnull。単一出典のためconfidence中。",
-  "id": "artist-830"
+  "id": "artist-830",
+  "releaseYear": 1996
  },
  {
   "title": "DAYBREAK'S BELL",
@@ -5597,7 +5616,8 @@
   "confidence": "高",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/291.html",
   "note": "音域データ@ウィキ: 地声最高mid2G、裏声hiC。最低音は間奏のオクターブ下ハモリlowF#(F#2=42)を主旋律外として除くとBメロのmid1B。A区切り表記のmid1BはB2=47。music-studio・anison-rangeも最低音mid1B(B2)で一致。",
-  "id": "artist-808"
+  "id": "artist-808",
+  "releaseYear": 2007
  },
  {
   "album": "ark",
@@ -5615,7 +5635,8 @@
   "note": "KKTI: 最低mid1E(E3)=52・地声上限hiA#=70・裏声hiC(C5)=72・安定mid1G〜mid2G#。カラオケステップアップ講座も地声hiA#・裏声hiCで一致し、サビで高音が頻出するとされる。",
   "sourceUrl": "https://kkti.app/key/songs/253",
   "title": "DIVE TO BLUE",
-  "id": "artist-816"
+  "id": "artist-816",
+  "releaseYear": 1998
  },
  {
   "title": "Driver's High",
@@ -5633,7 +5654,8 @@
   "confidence": "高",
   "sourceUrl": "https://www.ragnet.co.jp/en-us/high-tone-songs/18",
   "note": "RAG: 音域mid1E(E3=52)〜hiB(B4=71)、hiBはミックスボイスで計6回。KKTI一覧(https://kkti.app/key/songs/)でも最高音hiBで一致。裏声最高・中心音域の出典なし（hiBは裏声として扱わずchestHighに記録）。album『Ark』収録はWikipedia検索結果で確認。グループ曲のため曲全体の音域。",
-  "id": "artist-912"
+  "id": "artist-912",
+  "releaseYear": 1999
  },
  {
   "album": "ark",
@@ -5651,7 +5673,8 @@
   "note": "キミキー: 最低音mid1D(D3=50)・最高音hiA(A4=69)。最高音は音域データ@ウィキの地声最高hiAと一致。最低音は単一出典のためconfidence中。裏声・中心音域の出典は確認できずnull。",
   "sourceUrl": "https://kimikey-app.vercel.app/songs/heaven-s-drive-823/",
   "title": "HEAVEN'S DRIVE",
-  "id": "artist-820"
+  "id": "artist-820",
+  "releaseYear": 1999
  },
  {
   "title": "HONEY",
@@ -5669,7 +5692,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/335",
   "note": "KKTI: 最低mid1F(F3)、地声上限hiA、最高hiD(D5)は裏声、安定音域mid1G#-hiA#。stepupkaraokeも地声hiA・裏声hiDで一致。鬼レンチャンDBはサビ範囲としてhiD-mid1Gと最低音が異なるため中",
-  "id": "artist-805"
+  "id": "artist-805",
+  "releaseYear": 1998
  },
  {
   "title": "Killing Me",
@@ -5687,7 +5711,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/291.html",
   "note": "音域データ@ウィキとKKTI一覧で最高音hiA(A4=69)一致（KKTI表記はKillng Me）。最低音は再調査でも出典を確認できなかったためchestLowはnull。裏声の区別も確認できずfalsettoHighはnull。",
-  "id": "artist-829"
+  "id": "artist-829",
+  "releaseYear": 2005
  },
  {
   "title": "LOST HEAVEN",
@@ -5705,7 +5730,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/255",
   "note": "KKTI: mid1F(F3)-hiC(C5)、安定音域mid1G#-mid2G#、地声上限hiC。stepupkaraokeも地声hiC・裏声なしで一致。最低音はKKTIのみのため中",
-  "id": "artist-813"
+  "id": "artist-813",
+  "releaseYear": 2005
  },
  {
   "title": "Lies and Truth",
@@ -5723,7 +5749,8 @@
   "confidence": "高",
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/larc-en-ciel-1",
   "note": "カラオケステップアップ講座: 地声最高mid2G#(G#4=68)、裏声hiB(B4=71)。utakey(https://utakey.jp/songs/peak/mid2g-sharp/)はmid1E(E3=52)〜mid2G#で地声範囲が一致し最低音を採用。KKTI一覧も最高音hiB。",
-  "id": "artist-825"
+  "id": "artist-825",
+  "releaseYear": 1996
  },
  {
   "title": "Link",
@@ -5741,7 +5768,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/254",
   "note": "KKTI: mid1C(C3)-hiC(C5)、安定音域mid1D#-mid2G#、地声上限hiC。stepupkaraokeも地声hiC・裏声なしで一致。最低音はKKTIのみのため中",
-  "id": "artist-812"
+  "id": "artist-812",
+  "releaseYear": 2005
  },
  {
   "album": "KISS",
@@ -5759,7 +5787,8 @@
   "note": "うたキー(音源解析): 最低音mid1A。A区切り表記のmid1AはA2=45。地声最高hiB=71・裏声hiD=74はカラオケステップアップ講座と音域データ@ウィキで一致し既存値を保持。うたキーの最高音hiD#(D#5=75)は地声/裏声未分離のため採用せず表記割れとして記録。A/Bメロは低めでサビに裏声混じりの高音が頻出。",
   "sourceUrl": "https://utakey.jp/songs/13402/",
   "title": "MY HEART DRAWS A DREAM",
-  "id": "artist-822"
+  "id": "artist-822",
+  "releaseYear": 2007
  },
  {
   "album": "REAL",
@@ -5777,7 +5806,8 @@
   "note": "KKTI: 最低mid1F#(F#3)=54・地声上限hiB=71・裏声hiC#=73・安定mid2A〜hiA。カラオケステップアップ講座も地声hiB・裏声hiC#で一致。音域データwikiは地声最低mid1D#=51・裏声hiF#=78と食い違う（フェイク/シャウト込みの可能性）ため、2出典一致の値を採用し食い違いを記録。wiki集計ではhiBが複数回出るためfrequent。",
   "sourceUrl": "https://kkti.app/key/songs/2314",
   "title": "NEO UNIVERSE",
-  "id": "artist-814"
+  "id": "artist-814",
+  "releaseYear": 2000
  },
  {
   "album": "AWAKE",
@@ -5795,7 +5825,8 @@
   "note": "KKTI: 最低mid1F#(F#3)=54・最高/地声上限hiC#(C#5)=73・安定mid2A〜hiA。カラオケステップアップ講座も地声hiC#・裏声なしで一致し、サビで高音が連発するとされる。",
   "sourceUrl": "https://kkti.app/key/songs/343",
   "title": "New World",
-  "id": "artist-819"
+  "id": "artist-819",
+  "releaseYear": 2005
  },
  {
   "title": "Pieces",
@@ -5813,7 +5844,8 @@
   "confidence": "高",
   "sourceUrl": "https://kkti.app/key/songs/2740",
   "note": "KKTI: 最低mid1E(E3=52)、最高hiC(C5=72)、地声上限hiB(B4=71)、最高音hiCは裏声、安定音域mid1G(G3=55)〜mid2G#(G#4=68)を中心音域とした。カラオケステップアップ講座(https://stepupkaraoke.com/song-introduction/larc-en-ciel-1)も地声hiB・裏声hiCで一致。",
-  "id": "artist-824"
+  "id": "artist-824",
+  "releaseYear": 1999
  },
  {
   "title": "READY STEADY GO",
@@ -5831,7 +5863,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/338",
   "note": "KKTI: mid1D#(D#3)-hiA#(A#4)、安定音域mid1F#-mid2F#、地声上限hiA#。stepupkaraokeも地声最高hiA#・裏声なしで一致。最低音はKKTIのみのため中",
-  "id": "artist-804"
+  "id": "artist-804",
+  "releaseYear": 2004
  },
  {
   "title": "SEVENTH HEAVEN",
@@ -5849,7 +5882,8 @@
   "confidence": "高",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/291.html",
   "note": "音域データ@ウィキとmusic-studioで地声最低音mid1E(E3=52)一致。最高音hiB(B4=71)はラストサビ後のシャウト部分のためchestHighに含めず、通常メロディの地声最高mid2G#(G#4=68)を保持。裏声なし。",
-  "id": "artist-831"
+  "id": "artist-831",
+  "releaseYear": 2007
  },
  {
   "album": "REAL",
@@ -5867,7 +5901,8 @@
   "note": "KKTI: 最低mid1A(A2)=45・最高/地声上限mid2G#(G#4)=68・安定mid1C〜mid2E。カラオケステップアップ講座も地声mid2G#・裏声なしで一致。ラストサビ最後のシャウト的演出はchestHighに含めていない。最高音の頻度・位置は出典で特定できず不明。",
   "sourceUrl": "https://kkti.app/key/songs/341",
   "title": "STAY AWAY",
-  "id": "artist-815"
+  "id": "artist-815",
+  "releaseYear": 2000
  },
  {
   "title": "Vivid Colors",
@@ -5885,7 +5920,8 @@
   "confidence": "中",
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/larc-en-ciel-1",
   "note": "カラオケステップアップ講座: 地声最高mid2G(G4=67)、裏声hiC(C5=72)。utakey(https://utakey.jp/songs/peak/mid2g-sharp/)はmid1A(A3=57)〜mid2G#と地声最高が1半音割れるため最低音mid1Aのみ採用し自信度中。",
-  "id": "artist-832"
+  "id": "artist-832",
+  "releaseYear": 1995
  },
  {
   "title": "X X X",
@@ -5903,7 +5939,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/peak/hic/",
   "note": "utakey検索スニペット: mid1A(A3=57)〜hiC(C5=72)。地声/裏声の区別は出典で確認できず、最高音hiCをchestHighに置きfalsettoHighはnullとした。単一出典のため自信度中。",
-  "id": "artist-827"
+  "id": "artist-827",
+  "releaseYear": 2011
  },
  {
   "title": "flower",
@@ -5921,7 +5958,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/252",
   "note": "KKTI: mid1F#(F#3)-hiB(B4)、安定音域mid2A-mid2G、地声上限hiB。stepupkaraokeも地声hiB・裏声なしで一致。最低音はKKTIのみのため中",
-  "id": "artist-806"
+  "id": "artist-806",
+  "releaseYear": 1996
  },
  {
   "album": "ray",
@@ -5939,7 +5977,8 @@
   "note": "KKTI: 最低mid1C#(C#3)=49・最高/地声上限hiA(A4)=69・安定mid1E〜mid2F。カラオケステップアップ講座も地声hiA・裏声なしで一致し、サビでhiAが繰り返し出るとされる。",
   "sourceUrl": "https://kkti.app/key/songs/339",
   "title": "snow drop",
-  "id": "artist-817"
+  "id": "artist-817",
+  "releaseYear": 1998
  },
  {
   "title": "the Fourth Avenue Café",
@@ -5957,7 +5996,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/291.html",
   "note": "音域データ@ウィキ: 地声最低mid1D(D3=50)、裏声hiC#=73。地声最高は同出典hiB(B4=71)だがカラオケステップアップ講座のhiA(A4=69)を既存値として保持し表記割れを記録。papasu1102は最低音mid1Bとしており最低音にも表記割れあり。サビは最高音に準じる高音が多く頻出、裏声は1か所。",
-  "id": "artist-810"
+  "id": "artist-810",
+  "releaseYear": 1996
  },
  {
   "title": "winter fall",
@@ -5975,7 +6015,8 @@
   "confidence": "高",
   "sourceUrl": "https://kkti.app/key/songs/346",
   "note": "KKTI: lowG#(G#2)-hiB(B4)、安定音域mid1B-mid2G、地声上限hiB。鬼レンチャンDBもhiB-lowG#で一致。stepupkaraokeは地声hiB・裏声hiB",
-  "id": "artist-807"
+  "id": "artist-807",
+  "releaseYear": 1998
  },
  {
   "title": "あなた",
@@ -5993,7 +6034,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/peak/hic/",
   "note": "utakey検索スニペット: mid1F(F3=53)〜hiC(C5=72)。KKTI一覧(https://kkti.app/key/songs/)も最高音hiCで一致。地声/裏声の区別は確認できずfalsettoHighはnull。",
-  "id": "artist-828"
+  "id": "artist-828",
+  "releaseYear": 1998
  },
  {
   "title": "叙情詩",
@@ -6011,7 +6053,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/2728",
   "note": "KKTI: 最低mid1E(E3=52)、最高hiB(B4=71)、地声上限hiA(A4=69)、最高音hiBは裏声、安定音域mid1G(G3=55)〜mid2G(G4=67)を中心音域とした。カラオケステップアップ講座(https://stepupkaraoke.com/song-introduction/larc-en-ciel-1)も地声hiA・裏声hiBで一致。utakey(https://utakey.jp/songs/peak/hic/)はmid1C〜hiCと表記割れのため自信度中。",
-  "id": "artist-826"
+  "id": "artist-826",
+  "releaseYear": 2005
  },
  {
   "title": "瞳の住人",
@@ -6029,7 +6072,8 @@
   "confidence": "高",
   "sourceUrl": "https://kkti.app/key/songs/256",
   "note": "KKTI: 最低mid1E(E3)、地声上限hiC、最高hihiA(A5)は裏声、安定音域mid1G-hiF。音域データwikiも地低mid1E・地高hiC・裏高hihiAで一致し、hiA/hiBが頻出。stepupkaraokeも地声hiC・裏声hihiA",
-  "id": "artist-811"
+  "id": "artist-811",
+  "releaseYear": 2004
  },
  {
   "album": "AWAKE",
@@ -6047,7 +6091,8 @@
   "note": "KKTI: 最低mid2A(A3)=57・地声上限mid2G=67・裏声hiE(E5)=76・安定mid2C〜hiC。カラオケステップアップ講座も地声mid2G・裏声hiEで一致。最高音の頻度・位置は出典で特定できず不明。",
   "sourceUrl": "https://kkti.app/key/songs/259",
   "title": "自由への招待",
-  "id": "artist-823"
+  "id": "artist-823",
+  "releaseYear": 2004
  },
  {
   "album": "ray",
@@ -6065,7 +6110,8 @@
   "note": "KKTI: 最低lowG(G2)=43・地声上限hiA=69・裏声hiD(D5)=74・安定mid1A#〜hiA#。カラオケステップアップ講座も地声hiA・裏声hiDで一致し、裏声使用頻度が高いとされる。highFreqは高音域（裏声含む）の頻出を指す。",
   "sourceUrl": "https://kkti.app/key/songs/2315",
   "title": "花葬",
-  "id": "artist-821"
+  "id": "artist-821",
+  "releaseYear": 1998
  },
  {
   "album": "HEART",
@@ -6083,7 +6129,8 @@
   "note": "KKTI: 最低mid1D(D3)=50・最高/地声上限hiB(B4)=71・安定mid1F〜mid2G。カラオケステップアップ講座も地声hiB・裏声なしで一致し、冒頭サビから最高音が複数使われるとされる。",
   "sourceUrl": "https://kkti.app/key/songs/258",
   "title": "虹",
-  "id": "artist-818"
+  "id": "artist-818",
+  "releaseYear": 1997
  },
  {
   "title": "Buffalo Shuffle",
@@ -6652,7 +6699,8 @@
   "note": "カラ音・音域データ@wikiで地声mid1C#(C#3=49)〜hiC#(C#5=73)、裏声記載なしで一致し、KKTIの最高音hiC#とも一致。ただし最高音はシャウト的に勢い余って上がった音と出典が注記しており、サビの中心はhiA〜hiA#のため中。中心音域の出典なし。アルバム『DISCOVERY』収録。",
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "title": "#2601",
-  "id": "artist-1141"
+  "id": "artist-1141",
+  "releaseYear": 1999
  },
  {
   "album": "B-SIDE",
@@ -6670,7 +6718,8 @@
   "note": "地声mid1C〜mid2E、裏声表記なし。音域データ@ウィキとも一致。中心音域・高音頻度・位置は出典なしのためnull/不明。",
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "title": "1999年、夏、沖縄",
-  "id": "artist-1148"
+  "id": "artist-1148",
+  "releaseYear": 2000
  },
  {
   "title": "365日",
@@ -6897,7 +6946,8 @@
   "note": "地声mid1D〜hiA、裏声最高mid2G。位置・頻度はMr.Children音域調査Memo（https://w.atwiki.jp/mc_onniki/pages/15.html）の検索結果で確認。中心音域は出典なしのためnull。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "Melody",
-  "id": "artist-1143"
+  "id": "artist-1143",
+  "releaseYear": 2014
  },
  {
   "album": "Q",
@@ -6953,7 +7003,8 @@
   "note": "音域データ@ウィキ・カラ音とも地声mid1F#(54)〜hiD#(75)、裏声最高hiB(71)で一致。hiDはシャウト含みの出現として区別されており、シャウトは最高音判定から除外。KKTIは最高hiDと1半音差の表記割れあり。中心音域の出典なし。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "REM",
-  "id": "artist-1124"
+  "id": "artist-1124",
+  "releaseYear": 2013
  },
  {
   "album": "産声",
@@ -7028,7 +7079,8 @@
   "note": "地声mid1B〜mid2D、裏声表記なし。音域データ@ウィキとも一致。中心音域・高音頻度・位置は出典なしのためnull/不明。",
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "title": "So Let's Get Truth",
-  "id": "artist-1149"
+  "id": "artist-1149",
+  "releaseYear": 1996
  },
  {
   "album": "REFLECTION",
@@ -7292,7 +7344,8 @@
   "note": "地声mid1C(48)〜mid2G(67)、裏声なし。別出典（Mr.Children音域調査Memo）でも同値で、mid2Gは計7回・Cメロとラスサビ以外ではmid2Eが最高音とされる。中心音域・最低音位置・albumは確認できずnull。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "インマイタウン",
-  "id": "artist-1153"
+  "id": "artist-1153",
+  "releaseYear": 2012
  },
  {
   "album": "産声",
@@ -7764,7 +7817,8 @@
   "note": "音域データ@wiki・Mr.Children音域調査Memoで地声mid1A(A2=45)〜hiA#(A#4=70)、裏声最高hiC(C5=72)が一致。mid1AはA基準表記でA2=45。中心音域の出典なし。アルバム『[(an imitation) blood orange]』収録。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "祈り ～涙の軌道",
-  "id": "artist-1140"
+  "id": "artist-1140",
+  "releaseYear": 2012
  },
  {
   "album": "重力と呼吸",
@@ -7933,7 +7987,8 @@
   "note": "オクターブ上パートを歌った場合の地声mid1G#〜mid2G#、裏声最高hiC#。オクターブ下パートでは最高mid2C#・最低lowG#との出典あり。最高音mid2G#と裏声hiC#はnoteの全アルバム調査でも一致。うたキーはmid1G〜hiFと大きく食い違うため不採用。中心音域・高音頻度は出典なしのためnull。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "雨の日のパレード",
-  "id": "artist-1147"
+  "id": "artist-1147",
+  "releaseYear": 2023
  },
  {
   "album": "ANTENNA",
@@ -8996,7 +9051,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/peak/hia/",
   "note": "utakey: mid1G(G3)〜hiA(A4)。地声/裏声の別は出典に明記なし",
-  "id": "artist-130"
+  "id": "artist-130",
+  "releaseYear": 2016
  },
  {
   "title": "DARMA GRAND PRIX",
@@ -9014,7 +9070,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/peak/hia/",
   "note": "utakey: mid1E(E3)〜hiA(A4)。アルバム収録はWeblioで確認",
-  "id": "artist-131"
+  "id": "artist-131",
+  "releaseYear": 2013
  },
  {
   "album": "RADWIMPS 4〜おかずのごはん〜",
@@ -9032,7 +9089,8 @@
   "note": "music-studioは地声mid1B(B2=47)～hiA(A4=69)、KKTIも最高音hiA。onkey.fm実測はB2～G#4(68)で最高音が半音食い違うため中。中心音域はonkey.fmのG#3(56)～E4(64)。",
   "sourceUrl": "https://music-studio.jp/voice-range-radwimps/",
   "title": "me me she",
-  "id": "artist-112"
+  "id": "artist-112",
+  "releaseYear": 2006
  },
  {
   "album": "RADWIMPS 4〜おかずのごはん〜",
@@ -9050,7 +9108,8 @@
   "note": "カラ音は地声mid1F#(F#3=54)～mid2G#(G#4=68)、裏声最高mid2G#。music-studio（F#3～G#4、裏声G#4）・showbusiness（F#3～G#4）とも一致。utakeyは最低音mid1F(F3)と半音食い違う。",
   "sourceUrl": "https://www.karaoto.net/artist/5",
   "title": "いいんですか?",
-  "id": "artist-116"
+  "id": "artist-116",
+  "releaseYear": 2006
  },
  {
   "title": "うるうびと",
@@ -9087,7 +9146,8 @@
   "confidence": "高",
   "sourceUrl": "https://www.karaoto.net/artist/5",
   "note": "カラ音: 地声mid1F(F3)〜mid2G#(G#4)、裏高hiA#(A#4)。utakeyは最低mid1E〜mid2G#と半音違い",
-  "id": "artist-135"
+  "id": "artist-135",
+  "releaseYear": 2009
  },
  {
   "title": "すずめ feat.十明",
@@ -9105,7 +9165,8 @@
   "confidence": "中",
   "sourceUrl": "https://onkey.fm/songs/radwimps-suzume/",
   "note": "feat.十明歌唱、曲全体の音域。地声mid2A(A3)〜hiA(A4)、裏声hiD(D5)はatwiki/うたキー系表記、onkey実測は全体A#3〜D5・中心音域D4〜A4で最低音が半音食い違う。browser.openが429のため検索スニペットで複数出典を確認。",
-  "id": "artist-123"
+  "id": "artist-123",
+  "releaseYear": 2022
  },
  {
   "album": "ANTI ANTI GENERATION",
@@ -9123,7 +9184,8 @@
   "note": "onkey.fm実測D#3(51)～A#4(70)、中心音域C4(60)～D#4(63)。KKTIの最高音hiA#(A#4)とも一致。最高音付近は歌唱時間の約1%で短いピークのためrare。地声/裏声の区別は出典になく全体の最高音をchestHighに記録。",
   "sourceUrl": "https://onkey.fm/songs/radwimps-sokkenai/",
   "title": "そっけない",
-  "id": "artist-114"
+  "id": "artist-114",
+  "releaseYear": 2018
  },
  {
   "album": null,
@@ -9141,7 +9203,8 @@
   "note": "KKTI（movie ver.）は最低音C#3(mid1C#=49)、地声最高A#4(hiA#=70)、裏声最高B4(hiB=71)。カラ音・music-studioとも一致。showbusinessは最低音D#3と食い違う。",
   "sourceUrl": "https://kkti.app/key/en/songs/1530",
   "title": "なんでもないや",
-  "id": "artist-119"
+  "id": "artist-119",
+  "releaseYear": 2017
  },
  {
   "title": "ふたりごと",
@@ -9159,7 +9222,8 @@
   "confidence": "高",
   "sourceUrl": "https://music-studio.jp/voice-range-radwimps/",
   "note": "地声mid1F(F3)〜mid2G(G4)、裏声hiD(D5)。music-studioとカラ音で一致。カラオケ表記はA区切り(mid1A=A2等)のため科学的音名で換算。browser.openが429のため検索スニペットで複数出典の一致を確認。",
-  "id": "artist-120"
+  "id": "artist-120",
+  "releaseYear": 2006
  },
  {
   "title": "ます。",
@@ -9177,7 +9241,8 @@
   "confidence": "中",
   "sourceUrl": "https://www.karaoto.net/artist/5",
   "note": "カラ音/KKTI: mid2A(A3)〜hiA(A4)、幅12半音。utakeyは最低mid1F#(F#3)と食い違いあり。mid2AはA基準表記でA3",
-  "id": "artist-138"
+  "id": "artist-138",
+  "releaseYear": 2006
  },
  {
   "title": "カナタハルカ",
@@ -9214,7 +9279,8 @@
   "confidence": "低",
   "sourceUrl": "https://utakey.jp/songs/peak/hib/",
   "note": "デュエット曲のため曲全体の音域。うたキーは通常版・feat.三浦透子版ともmid1E(E3)〜hiB(B4)。一方KKTIは最高音mid2G(G4)としており大きく食い違う（男性パートのみの可能性は未確認）。地声/裏声の別は出典に明記なし。browser.openが429のため検索スニペットで確認。",
-  "id": "artist-127"
+  "id": "artist-127",
+  "releaseYear": 2019
  },
  {
   "title": "サイハテアイニ",
@@ -9232,7 +9298,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/peak/hia/",
   "note": "utakey: mid1D(D3)〜hiA(A4)。KKTIも最高hiAで一致。地声/裏声の別は明記なし",
-  "id": "artist-139"
+  "id": "artist-139",
+  "releaseYear": 2017
  },
  {
   "album": "人間開花",
@@ -9268,7 +9335,8 @@
   "confidence": "高",
   "sourceUrl": "https://www.karaoto.net/artist/5",
   "note": "カラ音: 地声mid1A(A3)〜mid2G(G4)、裏高hiA(A4)。atwiki歌ってみた原キーでも同値",
-  "id": "artist-136"
+  "id": "artist-136",
+  "releaseYear": 2006
  },
  {
   "title": "トレモロ",
@@ -9286,7 +9354,8 @@
   "confidence": "高",
   "sourceUrl": "https://www.karaoto.net/artist/5",
   "note": "カラ音: 地声mid1E〜mid2G、裏声なし。科学的音名E3〜G4の出典とも一致",
-  "id": "artist-137"
+  "id": "artist-137",
+  "releaseYear": 2006
  },
  {
   "album": "×と○と罪と",
@@ -9304,7 +9373,8 @@
   "note": "音域データ@Wiki: 地声mid1D(50)〜mid2G#(68、ロングトーンあり)、裏声最高hiB(71)。うたキーもmid1D〜mid2G#で一致。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/344.html",
   "title": "ラストバージン",
-  "id": "artist-115"
+  "id": "artist-115",
+  "releaseYear": 2013
  },
  {
   "title": "五月の蝿",
@@ -9322,7 +9392,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/peak/mid2g-sharp/",
   "note": "うたキーmid1C#(C#3)〜mid2G#(G#4)。KKTIの最高音mid2G#と一致。地声/裏声の別は出典に明記なしのためfalsettoHighはnull。browser.openが429のため検索スニペットで複数出典を確認。",
-  "id": "artist-128"
+  "id": "artist-128",
+  "releaseYear": 2013
  },
  {
   "album": "×と○と罪と",
@@ -9340,7 +9411,8 @@
   "note": "music-studioは地声mid1G#(G#3=56)～mid2G#(G#4=68)、KKTIも最高音mid2G#で一致。showbusinessは最低音F3(53)と食い違うため中。最高音hiA#/hiBとするAI生成系記事は音域サイトと食い違うため採用していない。",
   "sourceUrl": "https://music-studio.jp/voice-range-radwimps/",
   "title": "会心の一撃",
-  "id": "artist-117"
+  "id": "artist-117",
+  "releaseYear": 2013
  },
  {
   "album": "人間開花",
@@ -9376,7 +9448,8 @@
   "confidence": "中",
   "sourceUrl": "https://onkey.fm/songs/radwimps-kimi-to-hitsuji-to-ao/",
   "note": "onkey実測F#3〜A#4、中心音域C#4〜E4。地声/裏声の別は出典に明記なしのため最高音をchestHighに記録しfalsettoHighはnull。別出典(showbusiness)は最低音E3としており食い違いあり。browser.openが429のため検索スニペットで確認。",
-  "id": "artist-121"
+  "id": "artist-121",
+  "releaseYear": 2011
  },
  {
   "album": null,
@@ -9413,7 +9486,8 @@
   "confidence": "高",
   "sourceUrl": "https://www.karaoto.net/artist/5",
   "note": "地声mid1A#(A#2)〜mid2G#(G#4)、裏声なし。カラ音・KKTI・showbusinessで一致。A区切り表記のため科学的音名で換算。",
-  "id": "artist-124"
+  "id": "artist-124",
+  "releaseYear": 2016
  },
  {
   "title": "大丈夫",
@@ -9431,7 +9505,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/2360",
   "note": "KKTI: 最低mid1E(E3)、地声上限mid2G(G4)、最高hiA(A4)は裏声、安定音域mid1G〜mid2F。wacci同名曲のデータ(mid1C#〜hiA)と混同しないこと",
-  "id": "artist-132"
+  "id": "artist-132",
+  "releaseYear": 2019
  },
  {
   "title": "愛にできることはまだあるかい",
@@ -9449,7 +9524,8 @@
   "confidence": "高",
   "sourceUrl": "https://music-studio.jp/voice-range-radwimps/",
   "note": "地声mid1C#(C#3)〜mid2F#(F#4)、裏声なし。music-studioとカラ音で一致、KKTIの最高音mid2F#とも一致。browser.openが429のため検索スニペットで複数出典の一致を確認。",
-  "id": "artist-125"
+  "id": "artist-125",
+  "releaseYear": 2019
  },
  {
   "title": "有心論",
@@ -9467,7 +9543,8 @@
   "confidence": "中",
   "sourceUrl": "https://music-studio.jp/voice-range-radwimps/",
   "note": "地声mid1A(A2)〜mid2G(G4)、裏声なし。music-studioとカラ音で一致。別出典(showbusiness)は最高音F#4としており食い違いあり。A区切り表記のため科学的音名で換算。browser.openが429のため検索スニペットで複数出典を確認。",
-  "id": "artist-122"
+  "id": "artist-122",
+  "releaseYear": 2006
  },
  {
   "album": "ANTI ANTI GENERATION",
@@ -11821,7 +11898,8 @@
   "confidence": "高",
   "sourceUrl": "https://vocal-range.com/archives/post-11407.html",
   "note": "vocal-range.comと音域データ@ウィキ(Vaundy)が地声mid1F#(F#3)〜hiA#(A#4)、裏声hiC#(C#5)で一致。地声最高音は全体11回でfrequent。Cory Wongはギター参加でボーカルはVaundy。",
-  "id": "artist-148"
+  "id": "artist-148",
+  "releaseYear": 2023
  },
  {
   "album": "strobo",
@@ -12181,7 +12259,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/peak/hid/",
   "note": "utakey表記mid1D〜hiD（D3〜D5）。地声/裏声の区別は出典に明示なし。竹内まりや同名曲の音域（mid1F#〜hiA#）とは別曲。アルバムは夏服収録を出典で確認。429のため検索スニペットで確認。",
-  "id": "artist-437"
+  "id": "artist-437",
+  "releaseYear": 2001
  },
  {
   "title": "be master of life",
@@ -12731,7 +12810,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/547",
   "note": "KKTI: 最低音mid1E(E3)、地声上限hiA(A4)、最高音hiC#(C#5)は裏声、安定音域mid1G(G3)〜hiA(A4)。utakey.jpもmid1E〜hiA（地声範囲）で一致。 highFreq根拠: 音域データ@ウィキで地声hiAはラストのロングトーンのみ、それ以外はmid2F#までとされるためrare。出典: https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
-  "id": "artist-996"
+  "id": "artist-996",
+  "releaseYear": 2015
  },
  {
   "title": "Jaguar",
@@ -12787,7 +12867,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/550",
   "note": "KKTI: 最低音mid1E(E3)、地声上限hiA#(A#4)、最高音hiC(C5)は裏声、安定音域mid1G(G3)〜mid2G#(G#4)を中心音域とした。 highFreq根拠: 音域データ@ウィキで地声最高hiA#自体はCメロで1回だが、付近のhiA・mid2G・mid2Fが全体を通して多いとされるため、最高音付近の頻度としてfrequent。出典: https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
-  "id": "artist-965"
+  "id": "artist-965",
+  "releaseYear": 2015
  },
  {
   "title": "Life",
@@ -12805,7 +12886,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "note": "再調査で取得。単一出典(atwiki): 地声mid1F#(F#3)〜mid2G(G4)、裏声最高hiB(B4)。mid2F#が全体を通して多い旨の記載あり（中心音域の範囲は未確定のためcenterはnull）。",
-  "id": "artist-932"
+  "id": "artist-932",
+  "releaseYear": 2010
  },
  {
   "title": "MOTTO",
@@ -12880,7 +12962,8 @@
   "confidence": "高",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "note": "再調査で取得・既存chestHighを訂正。atwikiとKKTI一致: 最低mid1F#(F#3)、地声最高hiA(A4)、全体/裏声最高hiB(B4)。既存の71は裏声を含む全体最高音だったためchestHigh=69、falsettoHigh=71に分離。",
-  "id": "artist-948"
+  "id": "artist-948",
+  "releaseYear": 2012
  },
  {
   "title": "fallman",
@@ -12898,7 +12981,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/544",
   "note": "KKTI: 最低mid1C#(C#3)・最高hiC(C5)・安定音域mid1E〜mid2G#をcenterに採用。裏声区分なし。 highFreq根拠: vocal-range.com/atwikiでhiCはラストサビで1回のみだが、次点hiA#が計8回（atwikiでは3,4回程度）、サビではmid2G#等の中高音が頻出。最高音付近は各所に出るためsome。検索スニペットで確認。https://vocal-range.com/archives/post-18529.html https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
-  "id": "artist-933"
+  "id": "artist-933",
+  "releaseYear": 2010
  },
  {
   "title": "fish",
@@ -12935,7 +13019,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/551",
   "note": "KKTI: 最低mid1F(F3)・最高mid2G(G4)・安定音域mid1G#〜mid2D#をcenterに採用。裏声区分なし。 highFreq根拠: atwikiでmid2Gは3回登場、頻出するのは一段下のmid2F。最高音自体は数回のみのためrare。検索スニペットで確認（atwiki直接取得は429）。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
-  "id": "artist-934"
+  "id": "artist-934",
+  "releaseYear": 2010
  },
  {
   "title": "monaural fantasy",
@@ -12990,7 +13075,8 @@
   "note": "utakey（科学的音名併記）: mid1F(F3=53)〜mid2G#(G#4=68)を地声最高として記録。KKTI一覧の全体最高音hiB(B4=71)を裏声最高と解釈。ページ確認時に429が出たため検索スニペットで複数出典の数値を確認。 highFreq根拠: atwikiで地声最高mid2G#はBメロとCメロで使われ頻出、mid2F#も曲全体で頻出。2番のhiBフェイクは別途あり。chestHigh付近が頻出のためfrequent。検索スニペットで確認（atwiki直接取得は429）。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "sourceUrl": "https://utakey.jp/songs/peak/mid2g-sharp/",
   "title": "stay with me",
-  "id": "artist-27"
+  "id": "artist-27",
+  "releaseYear": 2010
  },
  {
   "album": "逃した魚",
@@ -13027,7 +13113,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/557",
   "note": "KKTI: 最低mid1C(C3)・最高hiC(C5)・安定音域mid1D#〜mid2G#をcenterに採用。裏声区分なし。 highFreq根拠: atwikiでサビにhiAが挟まるmid2Gロングトーンがあり、サビ構成が繰り返される。hiC自体の回数は未確認だが最高音付近（hiA）が各サビで出るためsome。検索スニペットで確認（atwiki直接取得は429）。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
-  "id": "artist-928"
+  "id": "artist-928",
+  "releaseYear": 2010
  },
  {
   "album": "逃した魚",
@@ -13083,7 +13170,8 @@
   "note": "KKTI: 最低音mid1C#(C#3)、地声上限・最高音hiB(B4)、安定音域mid1E(E3)〜mid2G(G4)。 highFreq根拠: atwikiでhiBは計9回（すべて瞬音）、hiA・mid2Gも各所にある。最高音付近は繰り返し出るが瞬音中心のためsome。検索スニペットで確認（atwiki直接取得は429）。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "sourceUrl": "https://kkti.app/key/songs/898",
   "title": "あとのうた",
-  "id": "artist-920"
+  "id": "artist-920",
+  "releaseYear": 2010
  },
  {
   "album": "スーパースター",
@@ -13101,7 +13189,8 @@
   "note": "KKTI: 最低mid1D(D3)・最高mid2G(G4)・安定音域mid1F〜mid2D#。裏声区分の記載なしのためfalsettoHigh=null。 highFreq根拠: 音域データ@ウィキ(back number一覧、検索スニペットで確認。ページ取得は429)でmid2G・mid2F#が曲全体で頻出と記載。最高音mid2G自体が繰り返し出るためfrequent。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "sourceUrl": "https://kkti.app/key/songs/899",
   "title": "あやしいひかり",
-  "id": "artist-938"
+  "id": "artist-938",
+  "releaseYear": 2011
  },
  {
   "album": "ある未来より愛を込めて（配信）",
@@ -13138,7 +13227,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/901",
   "note": "KKTI表記mid1A=A2(45)・最高hiA(A4)・安定音域mid1C〜mid2Fをcenterに採用。出典のmid1AはA基準カラオケ表記で本スキーマのmid1A(57)とは異なるため科学的音名で換算。裏声区分なし。 highFreq根拠: 音域データ@ウィキ(検索スニペットで確認。ページ取得は429)でhiAは頭サビ除くサビで1回ずつ計2回、Bメロ・サビでmid2F#・mid2G頻出と記載。最高音付近が各サビ等で繰り返されるためsome。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
-  "id": "artist-935"
+  "id": "artist-935",
+  "releaseYear": 2010
  },
  {
   "title": "おまえさん",
@@ -13156,7 +13246,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/906",
   "note": "KKTI: 最低mid1E(E3)・最高hiC(C5)・安定音域mid1G〜mid2G#をcenterに採用。裏声区分なし。 highFreq根拠: 音域データ@ウィキ(検索スニペットで確認。ページ取得は429)でhiCは落ちサビで1回と記載のためrare。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
-  "id": "artist-930"
+  "id": "artist-930",
+  "releaseYear": 2010
  },
  {
   "album": "スーパースター",
@@ -13174,7 +13265,8 @@
   "note": "KKTI: 最低mid1C#(C#3)・最高hiA(A4)・安定音域mid1E〜mid2F。裏声区分の記載なしのためfalsettoHigh=null。 highFreq根拠: 音域データ@ウィキ(検索スニペットで確認。ページ取得は429)でhiAはmid2G#との組み合わせで各Bメロ2回ずつ計6回、サビ最高音mid2F#も頻出と記載のためsome。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "sourceUrl": "https://kkti.app/key/songs/908",
   "title": "こぼれ落ちて",
-  "id": "artist-941"
+  "id": "artist-941",
+  "releaseYear": 2011
  },
  {
   "title": "こわいはなし",
@@ -13192,7 +13284,8 @@
   "confidence": "高",
   "sourceUrl": "https://kkti.app/key/songs/909",
   "note": "再調査で取得。KKTI・音域データ@ウィキ一致: 最低mid1E(E3=52)、地声最高hiA(A4=69)、裏声記載なし。中心はKKTI安定音域mid1G〜mid2F。A区切り表記、MIDIは科学的音名換算。",
-  "id": "artist-957"
+  "id": "artist-957",
+  "releaseYear": 2014
  },
  {
   "album": "blues",
@@ -13210,7 +13303,8 @@
   "note": "KKTI: 最低mid1E(E3)・最高hiA(A4)・安定音域mid1G〜mid2F。裏声区分の記載なしのためfalsettoHigh=null。 highFreq根拠: 音域データ@ウィキ(検索スニペットで確認。ページ取得は429)はmid1E〜hiAで頻度コメントなし。サビ繰り返しは確認できたが最高音付近の回数を裏付ける出典が取れず、推測を避けhighFreq/highPositionはnullのまま。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "sourceUrl": "https://kkti.app/key/songs/911",
   "title": "ささえる人の歌",
-  "id": "artist-947"
+  "id": "artist-947",
+  "releaseYear": 2012
  },
  {
   "title": "そのドレスちょっと待った",
@@ -13228,7 +13322,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/2336",
   "note": "KKTI: 最低mid1E(E3)・最高hiA(A4)・安定音域mid1G〜mid2Fをcenterに採用。裏声区分なし。 highFreq根拠: vocal-range.comで地声最高音hiAはBメロ・サビで曲全体6回程度、mid2E〜mid2F#の登場頻度も高いと記載のためsome。https://vocal-range.com/archives/post-6334.html",
-  "id": "artist-929"
+  "id": "artist-929",
+  "releaseYear": 2010
  },
  {
   "album": "花束（シングル）",
@@ -13320,7 +13415,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/1712",
   "note": "KKTI: 最低mid1D(D3)、地声最高mid2G(G4)、裏声最高hiB(B4)、安定mid1F-mid2G。A基準表記、科学的音名でMIDI換算。 highFreq根拠: KKTI安定音域上限が地声最高mid2Gと一致し、歌詞構成でもサビ相当フレーズが2回繰り返されるため、最高音付近は各サビで出る程度と判定。頻度を直接数えた出典はなく中心音域と構成からの判定。https://www.uta-net.com/song/207090/",
-  "id": "artist-998"
+  "id": "artist-998",
+  "releaseYear": 2016
  },
  {
   "title": "ゆめなのであれば",
@@ -13546,7 +13642,8 @@
   "confidence": "高",
   "sourceUrl": "https://kkti.app/key/songs/910",
   "note": "KKTI: 最低音mid1F#(F#3)、地声上限hiA(A4)、最高音hiE(E5)は裏声、安定音域mid2A(A3)〜hiC(C5)。カラ音(https://www.karaoto.net/artist/62)も地声mid1F#〜hiA・裏高hiEで一致。 highFreq根拠: 音域データ@ウィキ備考で地声hiAは1・2番サビとCメロで各1回、ラストサビで2回の計5回、mid2F#/mid2G#も全体で多用とされ、各サビ数回程度のsome。裏声hiEはCメロで1回（https://w.atwiki.jp/saikouon_dokoda/pages/743.html 、検索スニペットで確認、ページ直接取得は429）。",
-  "id": "artist-960"
+  "id": "artist-960",
+  "releaseYear": 2015
  },
  {
   "title": "サマーワンダーランド",
@@ -13621,7 +13718,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/1708",
   "note": "正式表記はネタンデルタール人。KKTI: 最低音mid1E(E3)、地声上限hiA(A4)、最高音hiB(B4)は裏声、安定音域mid1G(G3)〜mid2G(G4)を中心音域とした。 highFreq根拠: 音域データ@ウィキ備考でBメロからサビにかけてhiA・mid2G・mid2F#が頻出と明記されfrequent（https://w.atwiki.jp/saikouon_dokoda/pages/743.html 、検索スニペットで確認）。",
-  "id": "artist-958"
+  "id": "artist-958",
+  "releaseYear": 2014
  },
  {
   "title": "ハイスクールガール",
@@ -13639,7 +13737,8 @@
   "confidence": "高",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "note": "再調査で取得。音域データ@ウィキ地声mid1D(D3=50)〜mid2G#(G#4=68)、裏声なし。blaxeasonも同値で一致。A区切り表記、MIDIは科学的音名換算。",
-  "id": "artist-931"
+  "id": "artist-931",
+  "releaseYear": 2010
  },
  {
   "title": "バースデー",
@@ -13657,7 +13756,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/1709",
   "note": "KKTI: 最低音mid1E(E3)、最高音hiA(A4)、安定音域mid1G(G3)〜mid2F(F4)。裏声区分の記載なし。単一出典のため自信度は中。 highFreq根拠: 音域データ@ウィキ備考で地声最高hiAはAメロで2回のみ、それ以外はmid2F#までとされrare（https://w.atwiki.jp/saikouon_dokoda/pages/743.html 、検索スニペットで確認）。",
-  "id": "artist-991"
+  "id": "artist-991",
+  "releaseYear": 2013
  },
  {
   "title": "パレード",
@@ -13675,7 +13775,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "note": "再調査で取得したが最低音に出典割れ: 音域データ@ウィキmid1E(E3=52)を採用、うたキーmid1D#(51)、blaxeason mid1D(50)。最高は全出典mid2F#(F#4=66)で一致、裏声記載なし。A区切り表記、MIDIは科学的音名換算。",
-  "id": "artist-997"
+  "id": "artist-997",
+  "releaseYear": 2016
  },
  {
   "album": "ユーモア",
@@ -13731,7 +13832,8 @@
   "note": "KKTI: 最低mid1C(C3)・最高hiA(A4)・安定音域mid1D#〜mid2F。裏声区分の記載なしのためfalsettoHigh=null。 highFreq根拠: 音域データ@ウィキ備考で地声hiAは各Bメロで2回、各サビで裏声hiA1回・mid2G1回とされ、各セクションで繰り返すsome（https://w.atwiki.jp/saikouon_dokoda/pages/743.html 、検索スニペットで確認）。",
   "sourceUrl": "https://kkti.app/key/songs/1716",
   "title": "ミスターパーフェクト",
-  "id": "artist-940"
+  "id": "artist-940",
+  "releaseYear": 2011
  },
  {
   "title": "ミラーボールとシンデレラ",
@@ -13749,7 +13851,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/1717",
   "note": "KKTI: 最低音mid1C(C3)、地声上限hiA(A4)、最高音hiC(C5)は裏声、安定音域mid1D#(D#3)〜mid2G#(G#4)を中心音域とした。 highFreq根拠: J-POP音域の沼で地声最高hiAはサビやDメロに全体で9回程度、次点mid2Gピークは全体で15回程度とされfrequent（https://vocal-range.com/archives/post-12682.html）。",
-  "id": "artist-962"
+  "id": "artist-962",
+  "releaseYear": 2015
  },
  {
   "album": "スーパースター",
@@ -13767,7 +13870,8 @@
   "note": "utakey最高音mid2G#一覧にmid1E〜mid2G#と記載（検索スニペットで確認、ページ内検索は429のため個別行の再確認不可）。裏声・中心音域の記載なし。 highFreq根拠: 音域データ@ウィキ備考でmid2G#はAメロ2回、1・2番サビ各4回、落ちサビ2回の計12回、mid2F#もAメロとサビで多用とされfrequent（https://w.atwiki.jp/saikouon_dokoda/pages/743.html 、検索スニペットで確認）。中心音域の出典は確認できずnullのまま。",
   "sourceUrl": "https://utakey.jp/songs/peak/mid2g-sharp/",
   "title": "リッツパーティー",
-  "id": "artist-942"
+  "id": "artist-942",
+  "releaseYear": 2011
  },
  {
   "title": "ロンリネス",
@@ -13823,7 +13927,8 @@
   "note": "KKTI単独出典: 最低mid1B(B2)=47（A基準表記、lowB相当）、最高hiB(B4)=71まで地声、安定mid1D〜mid2G=50〜67。裏声最高音の記載なし。 highFreq根拠: KKTI/atwiki/utakeyで最高hiBと安定音域mid1D〜mid2Gは確認できたが、出現回数・位置の記載が見つからず、追加検索は429レート制限のためnullのまま。 https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "sourceUrl": "https://kkti.app/key/songs/1737",
   "title": "信者よ盲目であれ",
-  "id": "artist-986"
+  "id": "artist-986",
+  "releaseYear": 2012
  },
  {
   "title": "僕が今できることを",
@@ -13841,7 +13946,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/peak/mid2g-sharp/",
   "note": "utakey mid1D#〜mid2G#、KKTI最高音mid2G#と一致。429のため検索スニペットで複数出典一致確認 highFreq根拠: KKTI個別ページで安定音域mid1F#(54)〜mid2E(64)を補充したが、最高mid2G#の出現回数・位置の記載が見つからず、追加検索は429レート制限のためnullのまま。 https://kkti.app/key/songs/1751",
-  "id": "artist-950"
+  "id": "artist-950",
+  "releaseYear": 2012
  },
  {
   "album": "アンコール",
@@ -13878,7 +13984,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/1753",
   "note": "KKTI（科学的音名併記）:最低mid1E=E3=52、最高hiA#=A#4=70まで地声で歌う設計、安定音域mid1G=G3=55〜mid2F#=F#4=66。onkey.fmは最低F3=53と1半音差、最高A#4は一致。裏声最高の出典なしのためnull。 highFreq根拠: vocal-range.comで地声最高hiA#はサビ中心に計5回、次点mid2G#がピークの場面19回・mid2F#12回・mid2F17回と記載。サビのフレーズ自体が高音域で繰り返されるためfrequent。 https://vocal-range.com/archives/post-18045.html",
-  "id": "artist-9"
+  "id": "artist-9",
+  "releaseYear": 2015
  },
  {
   "title": "優柔不断宣言",
@@ -13896,7 +14003,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/1755",
   "note": "KKTI: 最低音mid1F#(F#3)、最高音mid2G#(G#4)、安定音域mid2A(A3)〜mid2E(E4)。裏声区分の記載なし。単一出典のため自信度は中。 highFreq根拠: KKTI/atwikiで最高mid2G#と安定音域mid2A〜mid2Eは確認できたが、出現回数・位置の記載が見つからず、追加検索は429レート制限のためnullのまま。 https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
-  "id": "artist-992"
+  "id": "artist-992",
+  "releaseYear": 2014
  },
  {
   "album": "ラブストーリー",
@@ -13971,7 +14079,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "note": "再調査で取得。音域データ@ウィキ地声mid1G(G3=55)〜hiA(A4=69)、裏声最高hiC(C5=72)。うたキーは最低mid1G一致だが全体最高hiB(71)で裏声最高に1半音差のためconfidence中。A区切り表記、MIDIは科学的音名換算。",
-  "id": "artist-963"
+  "id": "artist-963",
+  "releaseYear": 2015
  },
  {
   "title": "勝手にオリンピック",
@@ -14027,7 +14136,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/1745",
   "note": "KKTI: 最低音mid1D(D3)、最高音hiA(A4)、安定音域mid1F(F3)〜mid2F(F4)。裏声区分の記載なし。単一出典のため自信度は中。 highFreq根拠: 音域データ@ウィキの当該行に頻度・位置の備考なし。追加検索は429レート制限のため検索スニペットでも頻度根拠を確認できず、highFreq=nullのまま。出典: https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
-  "id": "artist-990"
+  "id": "artist-990",
+  "releaseYear": 2012
  },
  {
   "title": "君がドアを閉めた後",
@@ -14064,7 +14174,8 @@
   "confidence": "高",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "note": "再調査で取得。音域データ@ウィキ地声mid1E(E3=52)〜mid2F#(F#4=66)、裏声なし。うたキー一覧もmid1E〜mid2F#で一致。A区切り表記、MIDIは科学的音名換算。",
-  "id": "artist-989"
+  "id": "artist-989",
+  "releaseYear": 2012
  },
  {
   "title": "君の恋人になったら",
@@ -14082,7 +14193,8 @@
   "confidence": "中",
   "sourceUrl": "https://onkey.fm/songs/back-number-kimi-no-koibito-ni-nattara/",
   "note": "うたキー地声mid1C(C3=48)〜hiA(A4=69)。onkey.fm/KKTI最高C5=72のため裏声最高として記録。中心はonkey.fmのメロディの大半G3=55〜F4=65、最高音付近は短いピーク。アルバム収録は出典で確定できずnull。browser.openで429が出たため検索スニペットで複数出典の一致を確認。",
-  "id": "artist-4"
+  "id": "artist-4",
+  "releaseYear": 2016
  },
  {
   "title": "君はいらないだろうな",
@@ -14175,7 +14287,8 @@
   "note": "KKTI: 最低mid1D#(D#3)・最高hiB(B4)・安定音域mid1F#〜mid2G。地声はhiAまででhiBは裏声と明記されているためchestHigh=hiA、falsettoHigh=hiBに分離。 highFreq根拠: 音域データ@ウィキ備考で、サビで地声最高音（hiA）が多めとされるためfrequent。出典: https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "sourceUrl": "https://kkti.app/key/songs/1748",
   "title": "平日のブルース",
-  "id": "artist-945"
+  "id": "artist-945",
+  "releaseYear": 2012
  },
  {
   "title": "強化書",
@@ -14269,7 +14382,8 @@
   "note": "KKTI: 最低mid1F#(F#3)・最高hiB(B4)・安定音域mid2A(A3)〜mid2G。裏声区分の記載なしのためfalsettoHigh=null。 highFreq根拠: 音域データ@ウィキ備考で地声最高音hiBは1回のみとされるためrare。出典: https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "sourceUrl": "https://kkti.app/key/songs/1733",
   "title": "手の鳴る方へ",
-  "id": "artist-943"
+  "id": "artist-943",
+  "releaseYear": 2012
  },
  {
   "title": "手紙",
@@ -14363,7 +14477,8 @@
   "confidence": "高",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "note": "地声mid1D〜hiA。音域データ@ウィキと、うたキー最高音hiA一覧（mid1D〜hiA）の2出典で一致。裏声・中心音域・高音頻度・位置の出典なし。",
-  "id": "artist-964"
+  "id": "artist-964",
+  "releaseYear": 2015
  },
  {
   "title": "楽園の地図",
@@ -14419,7 +14534,8 @@
   "note": "KKTI: 最低音mid1D(D3)、地声上限hiA#(A#4)、最高音hiD(D5)は裏声、安定音域mid1F(F3)〜hiA#(A#4)。 highFreq根拠: 音域データ@wiki備考はラストに地声hiA#ロングトーンありと明記。KKTI安定上限もhiA#と一致しサビが繰り返される構成のため、単発ではなく各サビ程度のsomeと判定（回数を直接数えた出典なし）。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "sourceUrl": "https://kkti.app/key/songs/1747",
   "title": "浮ついた気持ち",
-  "id": "artist-921"
+  "id": "artist-921",
+  "releaseYear": 2010
  },
  {
   "album": "逃した魚",
@@ -14513,7 +14629,8 @@
   "note": "地声mid1C#〜hiA#（音域データ@ウィキ、単一出典）。hiA#は1番サビ1回・2番サビ2回、サビではmid2F/mid2F#頻発・mid2G#複数回。裏声・中心音域の出典なし。同名他アーティスト曲と混同注意。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "title": "笑顔",
-  "id": "artist-946"
+  "id": "artist-946",
+  "releaseYear": 2012
  },
  {
   "title": "繋いだ手から",
@@ -14550,7 +14667,8 @@
   "confidence": "高",
   "sourceUrl": "https://onikikenkyujo.com/2026/11/17/back-number%E3%81%AE%E9%9F%B3%E5%9F%9F%E3%81%BE%E3%81%A8%E3%82%81%EF%BD%9C%E6%98%A5%E3%82%92%E6%AD%8C%E3%81%AB%E3%81%97%E3%81%A6%E3%83%BB%E5%8D%8A%E9%80%8F%E6%98%8E%E4%BA%BA%E9%96%93%E3%83%BB%E8%81%96/",
   "note": "地声mid1B〜hiA、裏声hiE。KKTI最高音hiEは裏声含む表記。地声最高音6回",
-  "id": "artist-951"
+  "id": "artist-951",
+  "releaseYear": 2014
  },
  {
   "album": "逃した魚",
@@ -14606,7 +14724,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/songs/peak/hia/",
   "note": "utakey.jp検索スニペット: mid1C#(C#3)〜hiA(A4)。429のためページ内確認できず検索スニペットで記録。裏声・中心音域の記載は確認できずnull。 highFreq根拠: atwiki back number表は地高mid2G・サビ最高mid2E、2番サビ後のフェイクで地mid2G#と記載。既存chestHigh hiA(69)と出典間で食い違うが、最高音付近はフェイクの単発のみのためrare。https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
-  "id": "artist-993"
+  "id": "artist-993",
+  "releaseYear": 2014
  },
  {
   "album": "逃した魚",
@@ -14700,7 +14819,8 @@
   "note": "KKTI（科学的音名併記）: 最低mid1G#(G#3=56)、地声上限mid2G#(G#4=68)、最高hiA#(A#4=70)は裏声。centerは同サイトの安定音域mid2B(B3=59)〜mid2F#(F#4=66)をA基準で換算。単一出典のため中。 highFreq根拠: 音域研究所は地mid2G#が12回、1番・2番・落ち・ラスサビに登場しサビで3回ずつ、mid2F付近も連発と記載のためfrequent。https://onikikenkyujo.com/2026/07/22/%e9%a0%ac%e3%82%92%e6%bf%a1%e3%82%89%e3%81%99%e9%9b%a8%e3%81%ae%e3%82%88%e3%81%86%e3%81%ab%e3%80%80%ef%bc%88back-number%ef%bc%89%e9%9f%b3%e5%9f%9f/",
   "sourceUrl": "https://kkti.app/key/songs/1750",
   "title": "頬を濡らす雨のように",
-  "id": "artist-20"
+  "id": "artist-20",
+  "releaseYear": 2014
  },
  {
   "album": "あとのまつり",
@@ -14718,7 +14838,8 @@
   "note": "地声mid1C〜hiA#。音域データ@ウィキとblaxeason（https://blaxeason.com/kaze-bn/）で一致。hiA#は落ちサビ除くサビに1回ずつ計3回、Aメロは低い。裏声・中心音域の出典なし。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "title": "風の強い日",
-  "id": "artist-922"
+  "id": "artist-922",
+  "releaseYear": 2010
  },
  {
   "title": "魔女と僕",
@@ -14736,7 +14857,8 @@
   "confidence": "高",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/743.html",
   "note": "地声mid1C#〜mid2F#。音域データ@ウィキとblaxeason（https://blaxeason.com/majo-bn2/）で一致。裏声・中心音域・高音頻度・位置の出典なし。",
-  "id": "artist-999"
+  "id": "artist-999",
+  "releaseYear": 2016
  },
  {
   "album": "ユーモア",
@@ -15400,7 +15522,8 @@
   "note": "再調査でも音域出典が見つからなかった（KKTI・カラ音あいみょん一覧・vocal-range.com・うたキー・キミキー・web検索で数値確認できず。最終確認検索の一部は429）。推測では埋めていない。sourceUrlはアルバム出典であり音域出典ではない。",
   "sourceUrl": "https://www.oricon.co.jp/prof/643494/products/1128002/1/",
   "title": "幸せになりたい",
-  "id": "artist-13"
+  "id": "artist-13",
+  "releaseYear": 2015
  },
  {
   "album": "瞬間的シックスセンス",
@@ -15608,7 +15731,8 @@
   "note": "Bloom: G3(55)～C5(72)+裏声D5(74)。utakey・showbusinessもmid1G～hiD/G3～D5で全体範囲一致。atwiki(歌ってみた)は地高hiD・裏高hiDで地声/裏声区分が食い違う。アルバムは出典で未確認のためnull。",
   "sourceUrl": "https://www.bloomvocal.site/en/blog/how-to-sing-like-aimyon",
   "title": "貴方解剖純愛歌 ～死ね～",
-  "id": "artist-85"
+  "id": "artist-85",
+  "releaseYear": 2015
  },
  {
   "title": "1 2 3 〜恋がはじまる〜",
@@ -16063,7 +16187,8 @@
   "note": "地声mid2A(57)〜hiC#(73)。ラスサビでキー+1。裏声最高音の記載なし。単一出典のため自信度中。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "title": "季節",
-  "id": "artist-1103"
+  "id": "artist-1103",
+  "releaseYear": 2019
  },
  {
   "title": "帰りたくなったよ",
@@ -16119,7 +16244,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "音域データ@ウィキ: 地低mid1G(G3=55)・地高hiC(C5=72)・裏高hiD#(D#5=75)。単一の音域出典のため中。中心音域・高音頻度・位置の出典なし。アルバム『あそび』収録を公式情報で確認。",
-  "id": "artist-1118"
+  "id": "artist-1118",
+  "releaseYear": 2024
  },
  {
   "title": "歩いていこう",
@@ -16308,7 +16434,8 @@
   "note": "地声mid2A(57)〜hiA#(70)、裏声最高音hiD(74)。出典では曲名が「雪やまぬ二人」と表記され、アルバム収録は-2010 version-表記。単一出典・表記揺れのため自信度中。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "title": "雪やまぬ夜二人",
-  "id": "artist-1107"
+  "id": "artist-1107",
+  "releaseYear": 2006
  },
  {
   "album": "あそび",
@@ -16383,7 +16510,8 @@
   "note": "主旋律mid2C(C4)〜mid2G(G4)、mid2G連発。音域データ@ウィキ・カラ音・voice-keyで一致。裏声記載なし。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/286.html",
   "title": "3番線",
-  "id": "artist-1192"
+  "id": "artist-1192",
+  "releaseYear": 2003
  },
  {
   "album": "PEOPLE",
@@ -16932,7 +17060,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/286.html",
   "note": "地声mid1D(D3)〜hiC(C5)、裏声hiD(D5)。@wiki・カラ音（https://www.karaoto.net/artist/89）で最高音・裏声一致。最低音mid1Dはアウフタクト使用で、それを除くとmid1F（カラ音の最低音もmid1F）。Bメロとサビで高音連発。中心音域は不明でnull。",
-  "id": "artist-1187"
+  "id": "artist-1187",
+  "releaseYear": 2003
  },
  {
   "album": "SEES",
@@ -17045,7 +17174,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/286.html",
   "note": "地声mid1E〜mid2F#、裏声なし。単一出典。ハモリで地声hiB（主旋律には含めず注記）。デュオ曲全体（主旋律）の音域。",
-  "id": "artist-1180"
+  "id": "artist-1180",
+  "releaseYear": 2000
  },
  {
   "title": "贈る詩",
@@ -17291,7 +17421,8 @@
   "confidence": "中",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1302.html",
   "note": "mid1B-hiA#、裏hiB。ボーカルはEveソロ担当（atwikiコラボ欄）。地hiA#は1番サビ1回のみ。キタニカバーver.（原キー-1）は不採用。表記割れ注意:出典のmid1A/mid1BはA2/B2（MIDI45/47）として実音換算。",
-  "id": "artist-1384"
+  "id": "artist-1384",
+  "releaseYear": 2023
  },
  {
   "title": "人間みたいね",
@@ -18257,7 +18388,8 @@
   "confidence": "高",
   "sourceUrl": "https://kkti.app/key/songs/636",
   "note": "KKTI: 最低mid1B(B2)、地声上限hiA(A4)、最高hiA#(A#4)は裏声、安定音域mid1D〜mid2F#を中心音域とした。カラ音(https://www.karaoto.net/artist/41)も地声mid1B〜hiA・裏高hiA#で一致し、ステップアップ講座も地声最高音hiA・裏声最高音hiA#で一致。showbusiness-rankingはB2〜G4と最高音が低く食い違う(主旋律のみ等の可能性、noteに記録)。収録アルバムは今回の出典で確認できなかったためnull。",
-  "id": "artist-645"
+  "id": "artist-645",
+  "releaseYear": 2007
  },
  {
   "title": "蕾（つぼみ）",
@@ -18976,7 +19108,8 @@
   "note": "地声mid1A〜hiA、裏声mid2F#〜hiA。",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "LOVE AFFAIR～秘密のデート",
-  "id": "artist-217"
+  "id": "artist-217",
+  "releaseYear": 1998
  },
  {
   "album": "人気者で行こう",
@@ -19069,7 +19202,8 @@
   "note": "地声mid1B～hiA、裏声mid2G～hiA。アルバム収録は別出典で確認。",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "あなただけを～Summer Heartbreak～",
-  "id": "artist-260"
+  "id": "artist-260",
+  "releaseYear": 1995
  },
  {
   "title": "みんなのうた",
@@ -19143,7 +19277,8 @@
   "note": "地声mid1B～mid2G#、裏声mid2E～hiB。2番終了後のシャウトhiGは通常メロディ外としてchestHighに含めない。",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "シュラバ★ラ★バンバ",
-  "id": "artist-262"
+  "id": "artist-262",
+  "releaseYear": 1992
  },
  {
   "title": "チャコの海岸物語",
@@ -19388,7 +19523,8 @@
   "confidence": "高",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "note": "地声mid1B-hiA。転調後キー2個上昇、ラスサビ直後フェイクmid2G#。utakey.jp hiA一覧でもmid1B-hiAと一致し複数出典一致。",
-  "id": "artist-258"
+  "id": "artist-258",
+  "releaseYear": 2003
  },
  {
   "album": null,
@@ -19615,7 +19751,8 @@
   "confidence": "低",
   "sourceUrl": "https://recochoku.jp/song/S1029752185/hires_single?ds=1046305115",
   "note": "音域データが見つからなかった。うたキーのサンボマスター90曲一覧にも未掲載で、他の音域サイトでも確認できず推測で埋めていない。sourceUrlは曲の存在と収録アルバムNaked E.P.の確認に使用。",
-  "id": "artist-1332"
+  "id": "artist-1332",
+  "releaseYear": 2026
  },
  {
   "title": "稲妻",
@@ -19766,7 +19903,8 @@
   "confidence": "中",
   "sourceUrl": "https://www.karaoto.net/max_key/36",
   "note": "カラ音:地声mid1D〜hiA、裏声なし。単一出典のため中。",
-  "id": "artist-350"
+  "id": "artist-350",
+  "releaseYear": 1990
  },
  {
   "album": "kettle",
@@ -19841,7 +19979,8 @@
   "note": "地声mid1D〜mid2E、裏声なし（カラ音）。KKTIも最高音mid2Eで一致。",
   "sourceUrl": "https://www.karaoto.net/max_key/31",
   "title": "コスモス",
-  "id": "artist-361"
+  "id": "artist-361",
+  "releaseYear": 1992
  },
  {
   "album": "色色衣",
@@ -20391,7 +20530,8 @@
   "confidence": "中",
   "sourceUrl": "https://www.karaoto.net/artist/67",
   "note": "地声mid1G#〜hiA、裏声なし。KKTI一覧でも最高音hiAを確認。",
-  "id": "artist-329"
+  "id": "artist-329",
+  "releaseYear": 2015
  },
  {
   "album": "foo?",
@@ -22100,7 +22240,8 @@
   "note": "カラ音: 地声mid1G(G3=55)〜mid2G#(G#4=68)、裏声なし。独立した第二出典で数値確認できなかったため単一出典として自信度中。収録アルバムはカラ音表記。",
   "sourceUrl": "https://www.karaoto.net/artist/13",
   "title": "ファイト！",
-  "id": "artist-859"
+  "id": "artist-859",
+  "releaseYear": 1983
  },
  {
   "title": "ヘッドライト・テールライト",
@@ -22516,7 +22657,8 @@
   "note": "KKTI: 最低mid1B(B2=47)、最高mid2D(D4=62)、安定音域mid1D(D3=50)〜mid2A#(A基準でA#3=58)を中心音域とした。showbusiness-rankingもB2〜D4で一致。裏声最高・高音頻度・位置の出典なし",
   "sourceUrl": "https://kkti.app/key/songs/528",
   "title": "おはん",
-  "id": "artist-685"
+  "id": "artist-685",
+  "releaseYear": 2015
  },
  {
   "title": "おまえとふたり",
@@ -22819,7 +22961,8 @@
   "note": "木の実ナナとのデュエット曲全体の音域。再調査でshowbusiness-ranking（木の実ナナ人気曲一覧）A#2(46)〜F4(65)を確認し採用。うたキー機械解析はloF#(F#2=42)〜hiA#(A#4=70)と大きく割れ、楽器/コーラス等の誤検出疑いがあるため採用せず、出典間の食い違いによりconfidence低。裏声・中心音域・高音頻度・位置は出典なし。",
   "sourceUrl": "https://www.showbusiness-ranking.net/2020/07/20/post-21863/",
   "title": "居酒屋",
-  "id": "artist-676"
+  "id": "artist-676",
+  "releaseYear": 1982
  },
  {
   "title": "山河",
@@ -22837,7 +22980,8 @@
   "confidence": "高",
   "sourceUrl": "https://kkti.app/key/songs/530",
   "note": "KKTI: 最低lowG#(G#2=44)・最高mid2F#(F#4=66)、安定音域mid1B(B2=47)〜mid2D(D4=62)をA基準で換算。showbusiness-rankingもG#2〜F#4で一致。冒頭の中国語ナレーションは歌唱音域に含めていない。裏声・高音頻度・最高/最低音位置の出典なしのためnull/不明。",
-  "id": "artist-730"
+  "id": "artist-730",
+  "releaseYear": 2015
  },
  {
   "title": "待っている女",
@@ -23045,7 +23189,8 @@
   "note": "再調査でも原曲音域の出典を確認できなかったためnull。atwiki歌ってみたデータでは地声mid1F#〜hiC#（参考値、原曲キーか未確認のため採用せず）。うたキー倖田來未97曲一覧・カラ音にも未掲載。調査中429発生。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1196.html",
   "title": "1000の言葉",
-  "id": "artist-574"
+  "id": "artist-574",
+  "releaseYear": 2003
  },
  {
   "album": null,
@@ -23234,7 +23379,8 @@
   "confidence": "低",
   "sourceUrl": "https://utakey.jp/artists/431/",
   "note": "再調査でも音域出典が見つからなかったためnull。うたキー倖田來未97曲一覧・カラ音に未掲載。調査中429発生。",
-  "id": "artist-588"
+  "id": "artist-588",
+  "releaseYear": 2014
  },
  {
   "title": "Selfish",
@@ -24657,7 +24803,8 @@
   "confidence": "低",
   "sourceUrl": "https://www.oricon.co.jp/prof/249987/products/87354/1/",
   "note": "再調査でも音域出典なし。KKTI・カラ音・うたキー・showbusiness等を当たったが曲単位の数値を確認できず、chestLow/chestHighともnull（推測で埋めていない）。出典は曲情報確認用",
-  "id": "artist-839"
+  "id": "artist-839",
+  "releaseYear": 1998
  },
  {
   "album": null,
@@ -24675,7 +24822,8 @@
   "note": "再調査でも音域出典なし。KKTI・カラ音・うたキー・楽譜サイト等を当たったが曲単位の数値を確認できず全てnull（推測で埋めていない）。検索で429も発生しスニペット確認に留まった箇所あり。出典はシングル情報確認用",
   "sourceUrl": "https://www.oricon.co.jp/prof/249987/products/594915/1/",
   "title": "還暦",
-  "id": "artist-850"
+  "id": "artist-850",
+  "releaseYear": 2005
  },
  {
   "title": "風雪ながれ旅",
@@ -25262,7 +25410,8 @@
   "confidence": "高",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "音域データ@ウィキ:地声mid1E(E3=52)〜mid2E(E4=64)、裏声最高hiA(A4=69)。キミキーの全体音域mid1E〜hiAとも整合。メロディは比較的低め。アルバム版の唸り声はシャウト類として除外。",
-  "id": "artist-1215"
+  "id": "artist-1215",
+  "releaseYear": 2002
  },
  {
   "title": "PIKA☆☆NCHI DOUBLE",
@@ -25337,7 +25486,8 @@
   "note": "グループ曲・曲全体の音域。地声mid1D〜mid2F#",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "title": "SUNRISE日本",
-  "id": "artist-313"
+  "id": "artist-313",
+  "releaseYear": 2000
  },
  {
   "album": null,
@@ -25412,7 +25562,8 @@
   "confidence": "中",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "音域データ@ウィキ:地声mid1D(D3=50)〜mid2G(G4=67)、裏声記載なし。ハモリでhiA(A4)・終盤フェイクでmid2Gロングトーンあり（主旋律の地声最高はmid2Gとして記録）。アルバムBeautiful World収録を確認。",
-  "id": "artist-1219"
+  "id": "artist-1219",
+  "releaseYear": 2010
  },
  {
   "album": null,
@@ -25487,7 +25638,8 @@
   "confidence": "中",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "音域データ@ウィキ:地声mid1F(F3=53)〜mid2G#(G#4=68)、裏声最高hiA#(A#4=70)。中心音域・位置の出典なし。シングルカップリング曲のためalbumはnull。",
-  "id": "artist-1220"
+  "id": "artist-1220",
+  "releaseYear": 2017
  },
  {
   "title": "Your Eyes",
@@ -25505,7 +25657,8 @@
   "confidence": "中",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "地声mid1E〜mid2G。単一出典。最高音・最低音の位置と頻度は出典に記載なし。",
-  "id": "artist-1240"
+  "id": "artist-1240",
+  "releaseYear": 2012
  },
  {
   "title": "a Day in Our Life",
@@ -25637,7 +25790,8 @@
   "confidence": "中",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "地声mid1G〜hiA、裏声hiC。最高音はBメロのオクターブ上パートのみで、それ以外はmid2Gが最高音。単一出典。",
-  "id": "artist-1237"
+  "id": "artist-1237",
+  "releaseYear": 2011
  },
  {
   "album": null,
@@ -25712,7 +25866,8 @@
   "confidence": "中",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "音域データ@ウィキ: 地声mid1F#(F#3=54)〜hiA(A4=69)、裏声記載なし。フェイク地声mid2F#は最高音未満のため影響なし。シングル『truth/風の向こうへ』通常盤カップリング、アルバム『ウラ嵐マニア』等に収録。音域の第二出典は確認できず自信度中。",
-  "id": "artist-1224"
+  "id": "artist-1224",
+  "releaseYear": 2008
  },
  {
   "title": "ナイスな心意気",
@@ -25843,7 +25998,8 @@
   "confidence": "中",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "音域データ@ウィキ: 地声mid1F(F3=53)〜mid2F(F4=65)、裏声最高hiA(A4=69)。音域速報(https://voice-key.news/mid2f-song/4/)は地声最高・裏声最高が一致するが最低音をmid1Gとし、地声mid2FはBメロ・サビ、裏声hiAはサビ後半と記載。最低音の表記割れのため中、atwiki値を採用。",
-  "id": "artist-1203"
+  "id": "artist-1203",
+  "releaseYear": 2002
  },
  {
   "title": "君のために僕がいる",
@@ -25899,7 +26055,8 @@
   "confidence": "中",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "音域データ@ウィキ: 地声mid1F(F3=53)〜mid2G(G4=67)、裏声記載なし。うたキー（機械解析）は最低音mid1D#〜最高音mid2Gで最高音は一致、最低音が半音食い違うため手動調査の@ウィキを採用し自信度中。収録アルバム『Japonism』。ラップ部分は@ウィキ調査対象外。",
-  "id": "artist-1227"
+  "id": "artist-1227",
+  "releaseYear": 2015
  },
  {
   "album": null,
@@ -25974,7 +26131,8 @@
   "confidence": "高",
   "sourceUrl": "https://www.karaoto.net/artist/101",
   "note": "カラ音・音域データ@ウィキとも地声mid1D(D3=50)〜mid2F(F4=65)、裏声なしで一致。ラスサビのフェイク地声hiA#はフェイクのためchestHighに含めず除外。収録アルバム『嵐 Single Collection 1999-2001』。",
-  "id": "artist-1229"
+  "id": "artist-1229",
+  "releaseYear": 2001
  },
  {
   "album": null,
@@ -26087,7 +26245,8 @@
   "confidence": "中",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "音域データ@ウィキ: 地声mid1D(D3=50)〜mid2D(D4=62)、裏声記載なし。シングル『PIKA☆NCHI』カップリング／映画サウンドトラック収録（短い挿入歌）。音域の第二出典は確認できず自信度中。",
-  "id": "artist-1230"
+  "id": "artist-1230",
+  "releaseYear": 2002
  },
  {
   "title": "青空の下、キミの隣",
@@ -26539,7 +26698,8 @@
   "confidence": "低",
   "sourceUrl": "https://karaoke.ragnet.co.jp/hirai-ken-easy-songs/5",
   "note": "音域データ@ウィキ・カラ音・KKTI・うたキー等の検索で地声/裏声の音域データが見つからなかったため全てnull（推測で埋めていない）。アルバム『Stare At』収録のみ確認。",
-  "id": "artist-1264"
+  "id": "artist-1264",
+  "releaseYear": 1996
  },
  {
   "title": "キャンバス",
@@ -26747,7 +26907,8 @@
   "note": "音域速報・音域データ@ウィキ・カラ音とも地声mid1C(C3=48)〜hiA(A4=69)、裏声hiB(B4=71)で一致。中心音域の出典なし。アルバムは出典で確定できずnull。",
   "sourceUrl": "https://voice-key.news/hia-song/2/",
   "title": "哀歌（エレジー）",
-  "id": "artist-1248"
+  "id": "artist-1248",
+  "releaseYear": 2007
  },
  {
   "album": "LIFE is...",
@@ -26784,7 +26945,8 @@
   "note": "音域データ@ウィキ: 地声lowG#(G#2=44)〜mid2F#(F#4=66)、裏声最高hiA#(A#4=70)。うたキーもloG#〜mid2F#、KKTI一覧の全体最高音hiA#と一致。カラ音・カラオケステップアップ講座は裏声最高をmid2G#(68)としており表記割れがあるため自信度中。中心音域の出典なし。アルバム収録はrockinon.comのアルバム収録曲一覧で確認。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/267.html",
   "title": "思いがかさなるその前に…",
-  "id": "artist-1272"
+  "id": "artist-1272",
+  "releaseYear": 2004
  },
  {
   "album": "THE STILL LIFE",
@@ -28264,7 +28426,8 @@
   "confidence": "低",
   "sourceUrl": "http://ja.wikipedia.org/wiki/ルーキー_(玉置浩二の曲)",
   "note": "音域データの出典を確認できなかったためchestLow/chestHighはnull。sourceUrlは曲の存在・収録アルバム確認出典。サカナクション同名曲の音域とは別。",
-  "id": "artist-1361"
+  "id": "artist-1361",
+  "releaseYear": 1998
  },
  {
   "title": "愛なんだ",
@@ -28282,7 +28445,8 @@
   "confidence": "低",
   "sourceUrl": "https://natalie.mu/music/news/76233",
   "note": "V6提供曲の玉置浩二セルフカバー版。音域データの出典を確認できなかったためchestLow/chestHighはnull。sourceUrlはセルフカバー収録の存在確認出典。",
-  "id": "artist-1365"
+  "id": "artist-1365",
+  "releaseYear": 2012
  },
  {
   "title": "氷点",
@@ -28642,7 +28806,8 @@
   "note": "KKTI科学的表記C#3～B4。地声/裏声の区分は出典未確認のためfalsettoHighはnull、chestHighは最高音として記録。429のため検索スニペットで確認。",
   "sourceUrl": "https://kkti.app/key/en/songs/",
   "title": "がらくた",
-  "id": "artist-78"
+  "id": "artist-78",
+  "releaseYear": 2024
  },
  {
   "title": "さよーならまたいつか！",
@@ -28660,7 +28825,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/1911",
   "note": "KKTI: 最低mid1D(D3=50)、地声mid2G(67)まで、最高hiD(D5=74)は裏声、安定音域mid1F〜hiA#。onkey.fmはD#3(51)〜A4(69)、中心G3〜D4で、最低音と裏声最高音が食い違う。",
-  "id": "artist-55"
+  "id": "artist-55",
+  "releaseYear": 2024
  },
  {
   "title": "アイネクライネ",
@@ -28735,7 +28901,8 @@
   "confidence": "高",
   "sourceUrl": "https://pitchtest.app/songs/peace-sign/",
   "note": "D#3(51)〜G#4(68)。KKTI/onkey.fm/カラ音（mid1D#〜mid2G#、裏声なし）で一致。429のためKKTI個別ページの安定音域は未確認で中心音域はnull。",
-  "id": "artist-54"
+  "id": "artist-54",
+  "releaseYear": 2017
  },
  {
   "album": "Bremen",
@@ -28791,7 +28958,8 @@
   "note": "onkey.fm科学的表記B2～G#4・中心G3～E4。utakeyはloF#～mid2G#で最低音が食い違うため科学的表記を優先。地声/裏声区分は未確認。",
   "sourceUrl": "https://onkey.fm/songs/kenshi-yonezu-yodaka/",
   "title": "夜鷹",
-  "id": "artist-77"
+  "id": "artist-77",
+  "releaseYear": 2026
  },
  {
   "title": "感電",
@@ -28903,7 +29071,8 @@
   "confidence": "中",
   "sourceUrl": "https://kkti.app/key/songs/2750",
   "note": "KKTI: 最低mid1A#(科学的表記A#2=46、A基準表記のためmid1A#でもA#3ではない)、地声mid2G#(G#4=68)まで、裏声hiA#(A#4=70)。utakeyもmid1A#〜mid2G#で地声範囲一致。2026年配信シングルのためalbum null。",
-  "id": "artist-68"
+  "id": "artist-68",
+  "releaseYear": 2026
  },
  {
   "title": "馬と鹿",
@@ -28996,7 +29165,8 @@
   "note": "showbusiness-rankingでD#3(51)〜A#4(70)。うたキー美空ひばり一覧はmid1D(50)〜hiA#(70)で最高音は一致するが最低音が半音低く表記割れあり（機械解析の装飾音拾いの可能性）、最低音は51を採用しconfidence中。最高音はサビのみとの定性記述あり",
   "sourceUrl": "https://www.showbusiness-ranking.net/2019/07/24/post-3721/",
   "title": "ある女の詩",
-  "id": "artist-512"
+  "id": "artist-512",
+  "releaseYear": 1995
  },
  {
   "title": "おまえに惚れた",
@@ -29183,7 +29353,8 @@
   "confidence": "中",
   "sourceUrl": "https://api.lib.kyushu-u.ac.jp/opac_download_md/7391059/%E5%B9%B4%E8%A1%A8%EF%BC%92%EF%BC%9A%E3%80%8C%E8%8B%A5%E3%81%8D%E7%BE%8E%E7%A9%BA%E3%81%B2%E3%81%B0%E3%82%8A%E3%81%AE%E6%AD%8C%E5%A3%B0%E3%80%8D%E3%83%BB%E3%80%8C%E8%B6%8A%E5%BE%8C%E7%8D%85%E5%AD%90%E3%81%AE%E5%94%84%E3%80%8D%E3%81%8B%E3%82%89%E3%80%8C%E6%9F%94%E3%80%8D%E3%81%BE%E3%81%A7.pdf",
   "note": "九州大学リポジトリ年表（嶋田洋一郎）音域一覧 a~c2 をA3〜C5と解釈（小文字=第3オクターブ、数字1=第4、2=第5のドイツ式系表記）。高音域中心との記述あり。単一出典のため中。地声/裏声区別なし。",
-  "id": "artist-509"
+  "id": "artist-509",
+  "releaseYear": 1958
  },
  {
   "title": "哀愁出船",
@@ -29296,7 +29467,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/artists/5658/",
   "note": "うたキー（機械解析）mid1F#(F#3)〜hiA#(A#4)。単一出典のため中。地声/裏声区別・中心音域なし。",
-  "id": "artist-505"
+  "id": "artist-505",
+  "releaseYear": 1987
  },
  {
   "album": null,
@@ -29409,7 +29581,8 @@
   "note": "再調査でも音域数値の出典見つからずnull。九州大学年表に曲名と中音域中心の地声歌唱との記述はあるが音域一覧の数値なし。福島県民謡のため他歌手版は流用しなかった。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/118.html",
   "title": "相馬盆唄",
-  "id": "artist-520"
+  "id": "artist-520",
+  "releaseYear": 1995
  },
  {
   "title": "真赤な太陽",
@@ -30092,7 +30265,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/artists/269/",
   "note": "再調査で確認。うたキー西野カナ一覧で「遠くても」mid1G(G3)〜hiE(E5)。feat.WISE曲のため曲全体の音域として記録(WISEパートを含むかは出典で明示なし)。単一出典のためconfidence中。地声/裏声区分・中心音域・高音頻度・最高/最低音の位置は未確認。",
-  "id": "artist-703"
+  "id": "artist-703",
+  "releaseYear": 2009
  },
  {
   "title": "=LOVE",
@@ -30528,7 +30702,8 @@
   "confidence": "中",
   "sourceUrl": "https://utakey.jp/artists/351/",
   "note": "utakeyアーティスト一覧（スタジオ音源）: mid1G#〜hiD(56〜74)、Full Size表記。出典表記はA区切り（mid2A=A3=57, mid2B=B3=59, mid1G#=G#3=56等）で換算。グループ曲全体の音域。地声/裏声の区別・中心音域・アルバムは未確認。429レート制限のため個別曲ページは開けず、検索スニペットで確認可能な範囲で照合した。",
-  "id": "artist-473"
+  "id": "artist-473",
+  "releaseYear": 2025
  },
  {
   "title": "手遅れcaution",
@@ -30641,6 +30816,7 @@
   "note": "グループ曲全体の音域。KKTI: 最低mid1G#(G#3=56)、最高hiD(D5=74)まで地声、安定音域mid2B(B3=59)〜hiA#(A#4=70)。裏声出典なしのためfalsettoHighはnull。単一出典。8thシングル表題曲。",
   "sourceUrl": "https://kkti.app/key/songs/1229",
   "title": "青春“サブリミナル”",
-  "id": "artist-459"
+  "id": "artist-459",
+  "releaseYear": 2020
  }
 ]
