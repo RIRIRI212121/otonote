@@ -101,7 +101,6 @@
     var isSaved = !!state.saved[song.id];
     var html = '<article class="song-card" data-song-id="' + esc(song.id) + '">';
     html += '<div class="song-head">';
-    if (song.damRank) html += '<span class="rank-badge">DAM週間 ' + song.damRank + "位</span>";
     var isFav = isFavoriteArtist(song.artist);
     html += '<div class="song-head-main"><div class="song-title">' + esc(song.title) + "</div>" +
       '<div class="song-artist"><span class="song-artist-name">' + esc(song.artist) + "</span>" +
@@ -115,6 +114,7 @@
     html += "</div>";
 
     html += '<div class="judge-row">';
+    if (song.damRank) html += '<span class="rank-badge">DAM週間 ' + song.damRank + "位</span>";
     html += '<span class="judge-badge judge-' + level + '">' + LEVEL_LABEL[level] + "</span>";
     var myRating = state.calibration[song.id];
     if (myRating) {
