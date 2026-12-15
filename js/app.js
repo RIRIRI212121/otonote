@@ -198,6 +198,7 @@
   var recommendFilter = "all";
   var recommendLimit = 30;
   var recommendTags = {};
+  var recommendEra = null;
   var searchLimit = 30;
 
   function isFavoriteArtist(artist) {
@@ -306,6 +307,11 @@
       if (state.calibration[x.song.id] === "muri") return false; // 無理と評価した曲はおすすめから隠す
       if (!songMatches(x.song, q)) return false;
       if (highMax != null && (x.song.chestHigh == null || x.song.chestHigh > highMax)) return false;
+      if (recommendEra != null) {
+        var ry = x.song.releaseYear;
+        if (ry == null) return false;
+        if (recommendEra === 1990 ? ry >= 2000 : (ry < recommendEra || ry >= recommendEra + 10)) return false;
+      }
       // タグ（自動判定）
       for (var tag in recommendTags) {
         if (!recommendTags[tag]) continue;
@@ -327,7 +333,9 @@
     if (chipBox) {
       var label = { easy: "① 歌いやすい", challenge: "② 挑戦すれば歌える", key: "キー変更で歌える", fav: "♥ 好きなアーティスト", all: "判定：全部" }[recommendFilter];
       var tagLabels = { standard: "定番", duet: "デュエット・コラボ", falsetto: "裏声を使う" };
-      var extraChips = Object.keys(recommendTags).filter(function (t) { return recommendTags[t]; })
+      var eraChip = recommendEra != null
+        ? '<button class="active-chip" data-clear-era="1">' + (recommendEra === 1990 ? "1990年代以前" : recommendEra + "年代") + " ×</button>" : "";
+      var extraChips = eraChip + Object.keys(recommendTags).filter(function (t) { return recommendTags[t]; })
           .map(function (t) { return '<button class="active-chip" data-clear-tag="' + t + '">' + tagLabels[t] + " ×</button>"; }).join("");
       chipBox.innerHTML = (recommendFilter !== "all"
         ? '<button class="active-chip" id="active-filter-chip">' + label + " ×</button>" : "") + extraChips +
@@ -1108,6 +1116,23 @@
       var tag = tagChip.dataset.tag;
       recommendTags[tag] = !recommendTags[tag];
       tagChip.classList.toggle("active", !!recommendTags[tag]);
+      recommendLimit = 30; renderRecommend();
+      return;
+    }
+    var eraChipEl = ev.target.closest("[data-era]");
+    if (eraChipEl) {
+      var era = parseInt(eraChipEl.dataset.era, 10);
+      recommendEra = recommendEra === era ? null : era;
+      document.querySelectorAll("[data-era]").forEach(function (c) {
+        c.classList.toggle("active", parseInt(c.dataset.era, 10) === recommendEra);
+      });
+      recommendLimit = 30; renderRecommend();
+      return;
+    }
+    var clearEra = ev.target.closest("[data-clear-era]");
+    if (clearEra) {
+      recommendEra = null;
+      document.querySelectorAll("[data-era]").forEach(function (c) { c.classList.remove("active"); });
       recommendLimit = 30; renderRecommend();
       return;
     }
