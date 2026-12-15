@@ -103,13 +103,13 @@
     html += '<div class="song-head">';
     if (song.damRank) html += '<span class="rank-badge">DAM週間 ' + song.damRank + "位</span>";
     var isFav = isFavoriteArtist(song.artist);
-    html += "<div><div class=\"song-title\">" + esc(song.title) + "</div>" +
-      '<div class="song-artist">' + esc(song.artist) +
+    html += '<div class="song-head-main"><div class="song-title">' + esc(song.title) + "</div>" +
+      '<div class="song-artist"><span class="song-artist-name">' + esc(song.artist) + "</span>" +
       '<button class="artist-fav-btn' + (isFav ? " active" : "") + '" data-fav-artist="' + esc(song.artist) +
       '" aria-label="' + esc(song.artist) + 'をお気に入り' + (isFav ? "解除" : "登録") + '" title="お気に入りの歌手に' +
-      (isFav ? "登録済み（押すと解除）" : "登録") + '">' + (isFav ? "♥" : "♡") + "</button>" +
-      (song.album ? ' <span class="song-album">/ 『' + esc(song.album) + "』</span>" : "") +
-      "</div></div>";
+      (isFav ? "登録済み（押すと解除）" : "登録") + '">' + (isFav ? "♥" : "♡") + "</button></div>" +
+      (song.album ? '<div class="song-album">『' + esc(song.album) + "』</div>" : "") +
+      "</div>";
     html += '<button class="register-btn' + (isSaved ? " registered" : "") + '" data-register="' + esc(song.id) + '">' +
       (isSaved ? "登録済み" : "登録") + "</button>";
     html += "</div>";
