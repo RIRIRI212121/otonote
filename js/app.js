@@ -308,6 +308,13 @@
         });
         if (!someoneEasy) return false;
       }
+      // 友達モード・タグ選択時は自分の判定フィルターで隠さない
+      var anyTag = Object.keys(recommendTags).some(function (t) { return recommendTags[t]; });
+      if (recommendMode === "all" && friends.length) {
+        return x.judged.original.level === "easy" || x.judged.original.level === "challenge";
+      }
+      if (recommendMode === "friend" && friends.length) return true;
+      if (anyTag && recommendFilter !== "fav") return true;
       if (recommendFilter === "all") return true;
       if (recommendFilter === "key") return !!x.judged.recommended;
       if (recommendFilter === "fav") return isFavoriteArtist(x.song.artist);
@@ -355,7 +362,6 @@
     { key: "falsettoHigh", name: "裏声 最高音" }
   ];
   var selectedField = "chestHigh";
-  var candidateNote = null; // 鍵盤で押した音（ボタンで設定するまで未反映）
   var PIANO_LOW = 41, PIANO_HIGH = 77; // F2〜F5
   var BLACK = { 1: true, 3: true, 6: true, 8: true, 10: true };
 
@@ -386,7 +392,6 @@
       if (m >= state.profile.chestLow && m <= state.profile.chestHigh) cls += " in-range";
       else if (m > state.profile.chestHigh && m <= state.profile.chestLimit) cls += " limit-range";
       if (state.profile[selectedField] === m) cls += " selected-key";
-      if (candidateNote === m) cls += " candidate-key";
       var label = m % 12 === 0 ? L.karaokeName(m) : "";
       html += '<button class="' + cls + '" data-midi="' + m + '" aria-label="' + L.noteLabel(m) + '">' +
         '<span class="key-label">' + label + "</span></button>";
@@ -402,29 +407,13 @@
       if (b >= state.profile.chestLow && b <= state.profile.chestHigh) cls2 += " in-range";
       else if (b > state.profile.chestHigh && b <= state.profile.chestLimit) cls2 += " limit-range";
       if (state.profile[selectedField] === b) cls2 += " selected-key";
-      if (candidateNote === b) cls2 += " candidate-key";
       html += '<button class="' + cls2 + '" data-midi="' + b + '" aria-label="' + L.noteLabel(b) +
         '" style="left:calc(' + ((leftWhite + 1) * whiteW) + "% - " + (whiteW * 0.32) + "%);width:" +
         (whiteW * 0.64) + '%"></button>';
     }
     piano.innerHTML = html;
-    renderPianoApply();
   }
 
-  function renderPianoApply() {
-    var box = document.getElementById("piano-apply");
-    if (!box) return;
-    if (candidateNote == null) {
-      box.innerHTML = '<p class="small">鍵盤を押すと、ここに設定ボタンが出ます。</p>';
-      return;
-    }
-    box.innerHTML = '<div class="piano-apply-head">選択中：<b>' + L.noteLabel(candidateNote) + "</b></div>" +
-      '<div class="piano-apply-btns">' +
-      PROFILE_FIELDS.map(function (f) {
-        return '<button class="chip' + (selectedField === f.key ? " active" : "") +
-          '" data-apply-note="' + f.key + '">' + f.name + "に設定</button>";
-      }).join("") + "</div>";
-  }
 
   var toneCache = {};
   function toneUrl(midi) {
@@ -457,9 +446,28 @@
   }
 
   // ---------- 曲から推定 ----------
+  var calLimit = 10;
   function renderCalibration() {
+    var input = document.getElementById("cal-search");
+    var q = input ? normalizeText(input.value) : "";
     var songs = allSongs().filter(function (s) { return s.chestLow != null; });
-    document.getElementById("calibration-list").innerHTML = songs.map(function (s) {
+    if (q) {
+      songs = songs.filter(function (s) { return songMatches(s, q); });
+    } else {
+      // 歌えそうな曲を先に（判定①→②→キー変更→無理、同順位はDAM順）
+      var rank = { easy: 0, challenge: 1, hard: 2, unknown: 3 };
+      songs = songs.map(function (s) { return { s: s, j: L.judgeSong(state.profile, s).original }; })
+        .sort(function (x, y) {
+          var d = rank[x.j.level] - rank[y.j.level];
+          if (d) return d;
+          return (x.s.damRank || 9999) - (y.s.damRank || 9999);
+        }).map(function (x) { return x.s; });
+    }
+    var total = songs.length;
+    songs = songs.slice(0, calLimit);
+    document.getElementById("calibration-list").innerHTML =
+      (q && total === 0 ? '<p class="empty-box">見つかりませんでした。マイノートの検索から手動で追加できます。</p>' : "") +
+      songs.map(function (s) {
       var rating = state.calibration[s.id] || "";
       function btn(v, label) {
         return '<button class="rating-btn' + (rating === v ? " active" : "") +
@@ -469,7 +477,10 @@
         '<span class="cal-artist">' + esc(s.artist) + " / 地声 " + L.karaokeName(s.chestLow) + "〜" +
         L.karaokeName(s.chestHigh) + "</span></div>" +
         '<div class="rating-btns">' + btn("easy", "余裕") + btn("giri", "ギリギリ") + btn("muri", "無理") + "</div></div>";
-    }).join("");
+      }).join("") +
+      (total > songs.length
+        ? '<button class="primary-btn more-btn" data-more="calibration">もっと見る（残り' +
+          (total - songs.length) + "曲）</button>" : "");
   }
 
   function runEstimate() {
@@ -557,9 +568,6 @@
     if (q && results.length === 0) {
       document.getElementById("singable-add-form").elements.title.value = input.value.trim();
     }
-    var rated = Object.keys(state.calibration).map(songById).filter(Boolean);
-    document.getElementById("singable-list").innerHTML = rated.map(function (x) { return songCardHtml(x); }).join("");
-    document.getElementById("singable-none").style.display = rated.length ? "none" : "";
   }
 
   function renderAll() {
@@ -567,7 +575,6 @@
     renderPiano();
     renderFavoriteArtists();
     renderRecommend();
-    renderSingable();
     renderSingable();
     renderMyNote();
     // 音域タブの全曲リストは重いので、タブを開いたときに描画する
@@ -582,7 +589,7 @@
       tab.classList.add("active");
       document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
       if (tab.dataset.tab === "profile") renderCalibration();
-      if (tab.dataset.tab === "singable") renderSingable();
+      if (tab.dataset.tab === "mynote") renderSingable();
       if (tab.dataset.tab === "mynote") renderMyNote();
     });
   });
@@ -628,6 +635,8 @@
 
 
 
+  var calSearch = document.getElementById("cal-search");
+  if (calSearch) calSearch.addEventListener("input", function () { calLimit = 10; renderCalibration(); });
   var singableSearch = document.getElementById("singable-search");
   if (singableSearch) singableSearch.addEventListener("input", function () { searchLimit = 30; renderSingable(); });
   var singableForm = document.getElementById("singable-add-form");
@@ -658,27 +667,6 @@
       renderAll();
     });
   }
-  var singableEstimateBtn = document.getElementById("singable-estimate-btn");
-  if (singableEstimateBtn) singableEstimateBtn.addEventListener("click", function () {
-    var entries = Object.keys(state.calibration).map(function (id) {
-      var song = songById(id);
-      return song && song.chestLow != null ? { song: song, rating: state.calibration[id] } : null;
-    }).filter(Boolean);
-    var box = document.getElementById("singable-estimate-result");
-    var result = L.estimateProfile(entries);
-    box.hidden = false;
-    if (!result) {
-      box.innerHTML = "音域データのある曲を「余裕」または「ギリギリ」で1曲以上追加してください。";
-      return;
-    }
-    if (result.profile.falsettoHigh == null) result.profile.falsettoHigh = state.profile.falsettoHigh;
-    state.profile = result.profile;
-    saveState();
-    box.innerHTML = "<b>音域を更新しました</b><ul>" +
-      result.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
-      '<p class="small">おすすめタブの判定も更新されています。</p>';
-    renderAll();
-  });
 
 
   function addFavoriteArtist(input) {
@@ -758,6 +746,7 @@
     var more = ev.target.closest("[data-more]");
     if (more) {
       if (more.dataset.more === "recommend") { recommendLimit += 30; renderRecommend(); }
+      else if (more.dataset.more === "calibration") { calLimit += 10; renderCalibration(); }
       else { searchLimit += 30; renderSingable(); }
       return;
     }
@@ -785,15 +774,9 @@
     }
     var key = ev.target.closest("[data-midi]");
     if (key) {
-      candidateNote = parseInt(key.dataset.midi, 10);
-      playTone(candidateNote);
-      renderPiano();
-      return;
-    }
-    var applyBtn = ev.target.closest("[data-apply-note]");
-    if (applyBtn && candidateNote != null) {
-      selectedField = applyBtn.dataset.applyNote;
-      state.profile[selectedField] = candidateNote;
+      var midi = parseInt(key.dataset.midi, 10);
+      playTone(midi);
+      state.profile[selectedField] = midi;
       // 整合性: 最低音 <= 余裕上限 <= 限界 を保つ
       var p = state.profile;
       if (p.chestHigh < p.chestLow) p.chestHigh = p.chestLow;
@@ -812,7 +795,6 @@
       renderSingable();
       renderMyNote();
       renderRecommend();
-      renderSingable();
       return;
     }
     var del = ev.target.closest("[data-note-delete]");
@@ -1189,7 +1171,7 @@
         var box = document.createElement("div");
         box.className = "qr-box";
         area.appendChild(box);
-        new QRCode(box, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.L });
+        new QRCode(box, { text: url, width: 280, height: 280, correctLevel: QRCode.CorrectLevel.L });
         area.insertAdjacentHTML("beforeend",
           '<p class="small">新しい端末のカメラでこのQRコードを読み取ると、データが引き継がれます。</p>');
       } else {
@@ -1223,6 +1205,7 @@
         saveState();
         markOnboarded();
         renderAll();
+        renderFriends();
         alert("引き継ぎが完了しました。");
       }
       history.replaceState(null, "", location.pathname);
