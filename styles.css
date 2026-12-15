@@ -510,3 +510,8 @@ main { border-radius: var(--radius); margin-top: 14px; }
   font-weight: 700; font-size: 0.95rem; cursor: pointer;
   min-height: 44px; padding: 8px 4px;
 }
+
+/* タブバーは茶色ベースで見分けやすく */
+.tabs { background: #efe9dc; border-top: 1px solid var(--border); }
+.tab { color: #8a7a5f; }
+.tab.active { background: #fffdf9; color: var(--accent); box-shadow: 0 1px 4px rgba(90,70,40,0.18); }

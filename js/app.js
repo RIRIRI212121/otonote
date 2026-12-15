@@ -23,7 +23,7 @@
         return s;
       }
     } catch (e) { /* 破損時は初期化 */ }
-    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], friends: [], onboarded: false };
+    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], friends: [], gender: null, onboarded: false };
   }
   function saveState() {
     try { localStorage.setItem("otonote-v1", JSON.stringify(state)); } catch (e) {}
@@ -255,6 +255,36 @@
     return overlap - protrude * 2;
   }
 
+  var FEMALE_ARTISTS = ["あいみょん","aiko","中島みゆき","倖田來未","AKB48","Ado","浜崎あゆみ","美空ひばり","西野カナ","＝LOVE","=LOVE","いきものがかり","DREAMS COME TRUE","石川さゆり","高橋洋子","中島美嘉","AI","BoA","太田裕美","一青 窈","MISIA","椎名林檎","Superfly","宇多田ヒカル","岩崎良美","アイナ･ジ･エンド","tuki.","ちゃんみな"];
+  var MIXED_ARTISTS = ["HY"];
+  function artistGender(artist) {
+    if (FEMALE_ARTISTS.indexOf(artist) !== -1) return "female";
+    if (MIXED_ARTISTS.indexOf(artist) !== -1) return "other";
+    return "male";
+  }
+  // 同性ボーカル:異性ボーカル = 6:4 で混ぜる（各グループ内の順序は維持）
+  function interleaveByGender(items) {
+    if (state.gender !== "male" && state.gender !== "female") return items;
+    var same = [], other = [], neutral = [];
+    items.forEach(function (x) {
+      var g = artistGender(x.song.artist);
+      if (g === state.gender) same.push(x);
+      else if (g === "other") neutral.push(x);
+      else other.push(x);
+    });
+    var pattern = [1,1,0,1,0,1,1,0,1,0]; // 1=同性 0=異性（6:4）
+    var out = [], si = 0, oi = 0, pi = 0;
+    while (si < same.length || oi < other.length) {
+      var wantSame = pattern[pi % pattern.length] === 1;
+      pi++;
+      if (wantSame && si < same.length) out.push(same[si++]);
+      else if (!wantSame && oi < other.length) out.push(other[oi++]);
+      else if (si < same.length) out.push(same[si++]);
+      else out.push(other[oi++]);
+    }
+    return out.concat(neutral);
+  }
+
   function renderRecommend() {
     var songs = allSongs().slice().sort(function (a, b) {
       var fa = isFavBoostOn(a.artist) ? 0 : 1;
@@ -334,6 +364,11 @@
           .map(function (t) { return '<button class="active-chip" data-clear-tag="' + t + '">' + tagLabels[t] + " ×</button>"; }).join("");
       chipBox.innerHTML = '<button class="active-chip" id="active-filter-chip">' + label + " ×</button>" + extraChips +
         (highMax != null ? '<button class="active-chip" id="active-high-chip">最高音 ' + L.karaokeName(highMax) + "以下 ×</button>" : "");
+    }
+    if (!q) {
+      var favPart = filtered.filter(function (x) { return isFavBoostOn(x.song.artist); });
+      var restPart = filtered.filter(function (x) { return !isFavBoostOn(x.song.artist); });
+      filtered = favPart.concat(interleaveByGender(restPart));
     }
     var shown = filtered.slice(0, recommendLimit);
     document.getElementById("recommend-list").innerHTML =
@@ -757,6 +792,21 @@
     }
   });
 
+  function renderGenderChips() {
+    document.querySelectorAll("[data-gender]").forEach(function (c) {
+      c.classList.toggle("active", (state.gender || "other") === c.dataset.gender);
+    });
+  }
+  document.querySelectorAll("[data-gender]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      state.gender = chip.dataset.gender;
+      saveState();
+      renderGenderChips();
+      renderRecommend();
+    });
+  });
+  renderGenderChips();
+
   document.getElementById("estimate-btn").addEventListener("click", runEstimate);
 
   document.addEventListener("click", function (ev) {
@@ -993,6 +1043,7 @@
   // 初回設定の完了は、状態データ・専用キー・Cookieの3か所に残す。
   // どれか1つでも残っていれば、アップデート後も初回画面を出さない。
   function markOnboarded() {
+    if (ob && ob.gender) state.gender = ob.gender;
     state.onboarded = true;
     saveState();
     try { localStorage.setItem("otonote-onboarded", "1"); } catch (e) {}
