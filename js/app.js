@@ -310,6 +310,7 @@
     var q = searchEl ? normalizeText(searchEl.value) : "";
     var highEl = document.getElementById("recommend-high-max");
     var highMax = highEl && highEl.value ? parseInt(highEl.value, 10) : null;
+    var anyTag = Object.keys(recommendTags).some(function (t) { return recommendTags[t]; });
     var filtered = judged.filter(function (x) {
       if (x.judged.original.level === "unknown") return false; // 音域未登録は検索のみ
       if (state.calibration[x.song.id] === "muri") return false; // 無理と評価した曲はおすすめから隠す
