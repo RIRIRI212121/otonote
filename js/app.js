@@ -570,6 +570,23 @@
     }
   }
 
+  var undoTimer = null;
+  function showUndoToast(message, undoFn) {
+    var old = document.getElementById("undo-toast");
+    if (old) old.remove();
+    if (undoTimer) clearTimeout(undoTimer);
+    var el = document.createElement("div");
+    el.id = "undo-toast";
+    el.className = "undo-toast";
+    el.innerHTML = "<span>" + esc(message) + '</span><button type="button">元に戻す</button>';
+    el.querySelector("button").addEventListener("click", function () {
+      undoFn();
+      el.remove();
+    });
+    document.body.appendChild(el);
+    undoTimer = setTimeout(function () { el.remove(); }, 5000);
+  }
+
   function renderAll() {
     renderProfileFields();
     renderPiano();
@@ -753,10 +770,21 @@
     var reg = ev.target.closest("[data-register]");
     if (reg) {
       var id = reg.dataset.register;
-      if (state.saved[id]) delete state.saved[id];
-      else state.saved[id] = { status: "want", sungKey: "", memo: "", savedAt: new Date().toISOString() };
-      saveState();
-      renderRecommend(); renderSingable(); renderMyNote();
+      if (state.saved[id]) {
+        var removedSaved = state.saved[id];
+        delete state.saved[id];
+        saveState();
+        renderRecommend(); renderSingable(); renderMyNote();
+        showUndoToast("マイノートから外しました", function () {
+          state.saved[id] = removedSaved;
+          saveState();
+          renderRecommend(); renderSingable(); renderMyNote();
+        });
+      } else {
+        state.saved[id] = { status: "want", sungKey: "", memo: "", savedAt: new Date().toISOString() };
+        saveState();
+        renderRecommend(); renderSingable(); renderMyNote();
+      }
       return;
     }
     var det = ev.target.closest("[data-detail]");
@@ -788,9 +816,19 @@
     var cal = ev.target.closest("[data-cal-song]");
     if (cal) {
       var cid = cal.dataset.calSong;
-      if (state.calibration[cid] === cal.dataset.rating) delete state.calibration[cid];
+      var prevRating = state.calibration[cid];
+      if (prevRating === cal.dataset.rating) delete state.calibration[cid];
       else state.calibration[cid] = cal.dataset.rating;
       saveState();
+      if (cal.dataset.rating === "muri" && prevRating !== "muri") {
+        showUndoToast("「無理」にしたのでおすすめから隠しました", function () {
+          if (prevRating) state.calibration[cid] = prevRating;
+          else delete state.calibration[cid];
+          saveState();
+          renderRecommend(); renderSingable(); renderMyNote();
+          if (document.getElementById("tab-profile").classList.contains("active")) renderCalibration();
+        });
+      }
       if (document.getElementById("tab-profile").classList.contains("active")) renderCalibration();
       renderSingable();
       renderMyNote();
@@ -799,9 +837,16 @@
     }
     var del = ev.target.closest("[data-note-delete]");
     if (del) {
-      delete state.saved[del.dataset.noteDelete];
+      var delId = del.dataset.noteDelete;
+      var removedNote = state.saved[delId];
+      delete state.saved[delId];
       saveState();
       renderRecommend(); renderSingable(); renderMyNote();
+      if (removedNote) showUndoToast("マイノートから削除しました", function () {
+        state.saved[delId] = removedNote;
+        saveState();
+        renderRecommend(); renderSingable(); renderMyNote();
+      });
     }
   });
 
