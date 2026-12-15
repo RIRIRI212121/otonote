@@ -103,7 +103,7 @@
     html += '<div class="song-head">';
     var isFav = isFavoriteArtist(song.artist);
     html += '<div class="song-head-main"><div class="song-title">' + esc(song.title) + "</div>" +
-      '<div class="song-artist"><span class="song-artist-name">' + esc(song.artist) + "</span>" +
+       '<div class="song-artist"><button class="song-artist-name" data-artist-filter="' + esc(song.artist) + '" title="' + esc(song.artist) + 'の曲だけ表示">' + esc(song.artist) + "</button>" +
       '<button class="artist-fav-btn' + (isFav ? " active" : "") + '" data-fav-artist="' + esc(song.artist) +
       '" aria-label="' + esc(song.artist) + 'をお気に入り' + (isFav ? "解除" : "登録") + '" title="お気に入りの歌手に' +
       (isFav ? "登録済み（押すと解除）" : "登録") + '">' + (isFav ? "♥" : "♡") + "</button></div>" +
@@ -753,6 +753,16 @@
       renderRecommend();
       renderSingable();
       renderMyNote();
+      return;
+    }
+    var artistFilter = ev.target.closest("[data-artist-filter]");
+    if (artistFilter) {
+      selectedFavArtist = artistFilter.dataset.artistFilter;
+      recommendLimit = 30;
+      var recTab = document.querySelector('.tab[data-tab="recommend"]');
+      if (recTab && !recTab.classList.contains("active")) recTab.click();
+      renderFavoriteArtists(); renderRecommend();
+      window.scrollTo(0, 0);
       return;
     }
     var clearFavArtist = ev.target.closest("[data-clear-fav-artist]");
