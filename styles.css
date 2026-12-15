@@ -579,3 +579,18 @@ main { border-radius: var(--radius); margin-top: 14px; }
 .song-album {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+
+/* 省略しすぎ対策: 曲名は2行まで表示、歌手名は省略しない */
+.song-title {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.35;
+}
+.song-artist-name { overflow: visible; text-overflow: clip; }
+.song-artist .artist-fav-btn { min-width: 38px; width: 38px; padding: 0; }
+.register-btn { padding: 6px 12px; font-size: 0.88rem; }
+.rank-badge { font-size: 0.72rem; padding: 3px 8px; }
+.song-card { padding: 14px 14px; }
