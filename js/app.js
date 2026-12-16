@@ -247,7 +247,7 @@
     return overlap - protrude * 2;
   }
 
-  var FEMALE_ARTISTS = ["あいみょん","aiko","中島みゆき","倖田來未","AKB48","Ado","浜崎あゆみ","美空ひばり","西野カナ","＝LOVE","=LOVE","いきものがかり","DREAMS COME TRUE","石川さゆり","高橋洋子","中島美嘉","AI","BoA","太田裕美","一青 窈","MISIA","椎名林檎","Superfly","宇多田ヒカル","岩崎良美","アイナ･ジ･エンド","tuki.","ちゃんみな","広瀬香美","岡本真夜","安室奈美恵","SPEED","モーニング娘。","夏川りみ","島谷ひとみ","大塚愛","ZARD","Every Little Thing","globe","乃木坂46"];
+  var FEMALE_ARTISTS = ["あいみょん","aiko","中島みゆき","倖田來未","AKB48","Ado","浜崎あゆみ","美空ひばり","西野カナ","＝LOVE","=LOVE","いきものがかり","DREAMS COME TRUE","石川さゆり","高橋洋子","中島美嘉","AI","BoA","太田裕美","一青 窈","MISIA","椎名林檎","Superfly","宇多田ヒカル","岩崎良美","アイナ･ジ･エンド","tuki.","ちゃんみな","広瀬香美","岡本真夜","安室奈美恵","SPEED","モーニング娘。","夏川りみ","島谷ひとみ","大塚愛","ZARD","Every Little Thing","globe","乃木坂46","櫻坂46","日向坂46","TWICE"];
   var MIXED_ARTISTS = ["HY"];
   function artistGender(artist) {
     if (FEMALE_ARTISTS.indexOf(artist) !== -1) return "female";
