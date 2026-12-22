@@ -1,0 +1,54 @@
+# オトノート 計測（GA4）
+
+測定ID: `G-2JX14QF9G6`（プロパティ「オトノート」）。
+2026-12-23にGTM経由から直接タグ（gtag.js）に一本化した。GTMコンテナ（GTM-NF85H659）の中身はこのGA4だけだったためで、プロパティ・測定IDは同じなので過去データは連続している。
+
+## カスタムイベント（js/analytics.js）
+
+個人を特定できる情報（検索語・メモ・音域の数値）は送らない。
+
+| イベント | 意味 | 主なパラメータ |
+|---|---|---|
+| onboarding_start | 初回設定の開始 | entry: first / redo |
+| onboarding_complete | 初回設定の完了 | method: ratings / preset / skip, rated_count |
+| range_estimate | 曲評価から音域推定を実行 | rated_count |
+| piano_range_set | 鍵盤で音域を調整（項目ごとにセッション1回） | field |
+| song_search | 曲検索（入力停止後、同一語はセッション1回） | search_area, result_count, query_length |
+| search_no_results | 検索結果0件 | 同上 |
+| song_rating | 余裕／ギリギリ／無理の評価 | rating, area |
+| note_save | マイノート登録・解除 | action: add / remove, status |
+| note_status_change | 歌ってみたい／歌った／お気に入り変更 | status |
+| favorite_artist_add | お気に入り歌手の追加 | artist_name, method: heart / input |
+| manual_song_add | 曲の手動追加 | rating |
+| filter_apply | 絞り込み適用 | filter_type, filter_value |
+| tab_view | タブ切替 | tab_name |
+| more_songs_click | 「もっと見る」 | area |
+| contact_form_click | お問い合わせフォームを開く | - |
+| install_click | ホーム画面追加ボタン | - |
+| transfer_qr_create | 引き継ぎQR作成 | - |
+
+読み方: page_view → onboarding_start → onboarding_complete が新規ユーザーのファネル。
+song_rating / note_save が「使われている」証拠、search_no_results が曲追加の優先順位の材料になる。
+
+パラメータをGA4のレポートで軸として使うには、管理画面「カスタム定義」で
+イベントスコープのカスタムディメンション登録が必要（rating, search_area, artist_name など）。
+イベント数自体は登録なしで見える。
+
+## 投稿別UTM（TikTok）
+
+投稿ごとにQRコードと固定コメントのURLを変えて、どの投稿から来たか分ける。
+
+- utm_source: `tiktok`（固定）
+- utm_medium: `qr`（スライドのQR）/ `comment`（固定コメントのURL）/ `profile`（プロフィールリンク）
+- utm_campaign: `YYYYMM_テーマ`（例: `202612_higedan`）。投稿日が確定していれば `YYYYMMDD_テーマ`
+- utm_content: `slide7` / `pinned` など置き場所
+
+例:
+- QR: `https://otonote.vercel.app/?utm_source=tiktok&utm_medium=qr&utm_campaign=202612_higedan&utm_content=slide7`
+- 固定コメント: `https://otonote.vercel.app/?utm_source=tiktok&utm_medium=comment&utm_campaign=202612_higedan&utm_content=pinned`
+
+URL生成: `python3 tools/utm_url.py 202612_higedan`（QR用とコメント用を両方出す）。
+QR画像はそのURLから生成する（例: `npx qrcode -o qr.png "<URL>"`）。
+
+アプリ側は、GAがUTMを読み取った後にアドレスバーからUTMを消す（js/analytics.js）。
+ブックマークや共有で再訪までTikTok経由に数えられるのを防ぐため。

@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NF85H659"></script>
+<!-- GA4計測。以前はGTM（GTM-NF85H659）経由だったが、コンテナ内はこのGA4だけだったため、
+     カスタムイベント（js/analytics.js）を確実に送れる直接タグに一本化した。測定ID・プロパティは同じ。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2JX14QF9G6"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-2JX14QF9G6');
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -198,6 +201,7 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/analytics.js"></script>
 <script src="js/logic.js"></script>
 <script src="js/data.js"></script>
 <script src="js/data-researched.js"></script>

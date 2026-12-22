@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var L = window.OtoLogic;
+  var A = window.OtoAnalytics || { track: function () {}, trackOnce: function () {}, trackSearch: function () {} };
 
   // ---------- 状態（localStorageに保存） ----------
   var DEFAULT_PROFILE = { chestLow: 47, chestHigh: 67, chestLimit: 69, falsettoHigh: 72 };
@@ -515,6 +516,7 @@
     }
     state.profile = result.profile;
     saveState();
+    A.track("range_estimate", { rated_count: entries.length });
     box.hidden = false;
     box.innerHTML = "<b>推定結果を音域設定に反映しました</b><ul>" +
       result.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
@@ -623,6 +625,7 @@
       document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
       tab.classList.add("active");
       document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+      A.track("tab_view", { tab_name: tab.dataset.tab });
       if (tab.dataset.tab === "profile") renderCalibration();
       if (tab.dataset.tab === "mynote") renderSingable();
       if (tab.dataset.tab === "mynote") renderMyNote();
@@ -640,6 +643,7 @@
         chip.classList.add("active");
         recommendFilter = chip.dataset.filter;
       }
+      A.track("filter_apply", { filter_type: "judgement", filter_value: recommendFilter });
       recommendLimit = 30;
       renderRecommend();
     });
@@ -662,7 +666,12 @@
   });
 
   var recommendSearch = document.getElementById("recommend-search");
-  if (recommendSearch) recommendSearch.addEventListener("input", function () { recommendLimit = 30; renderRecommend(); });
+  if (recommendSearch) recommendSearch.addEventListener("input", function () {
+    recommendLimit = 30; renderRecommend();
+    var q = normalizeText(recommendSearch.value);
+    if (q) A.trackSearch("recommend", recommendSearch.value,
+      allSongs().filter(function (x) { return songMatches(x, q); }).length);
+  });
   var recommendHighMax = document.getElementById("recommend-high-max");
   if (recommendHighMax) {
     for (var hm = 60; hm <= 79; hm++) {
@@ -677,9 +686,19 @@
 
 
   var calSearch = document.getElementById("cal-search");
-  if (calSearch) calSearch.addEventListener("input", function () { calLimit = 10; renderCalibration(); });
+  if (calSearch) calSearch.addEventListener("input", function () {
+    calLimit = 10; renderCalibration();
+    var q = normalizeText(calSearch.value);
+    if (q) A.trackSearch("calibration", calSearch.value,
+      allSongs().filter(function (x) { return x.chestLow != null && songMatches(x, q); }).length);
+  });
   var singableSearch = document.getElementById("singable-search");
-  if (singableSearch) singableSearch.addEventListener("input", function () { searchLimit = 30; renderSingable(); });
+  if (singableSearch) singableSearch.addEventListener("input", function () {
+    searchLimit = 30; renderSingable();
+    var q = normalizeText(singableSearch.value);
+    if (q) A.trackSearch("mynote", singableSearch.value,
+      allSongs().filter(function (x) { return songMatches(x, q); }).length);
+  });
   var singableForm = document.getElementById("singable-add-form");
   if (singableForm) {
     fillNoteSelect(singableForm.elements.chestLow, true);
@@ -702,6 +721,7 @@
       };
       if (!song.title) return;
       state.manualSongs.push(song);
+      A.track("manual_song_add", { rating: f.rating.value });
       state.calibration[song.id] = f.rating.value;
       saveState();
       singableSearch.value = "";
@@ -723,6 +743,7 @@
     if (!isFavoriteArtist(name)) {
       state.favoriteArtists.push(name);
       saveState();
+      A.track("favorite_artist_add", { artist_name: name, method: "input" });
     }
     input.value = "";
     renderFavoriteArtists();
@@ -747,6 +768,7 @@
         state.favBoostOff = (state.favBoostOff || []).filter(function (x) { return x !== artistName; });
       } else {
         state.favoriteArtists.push(artistName);
+        A.track("favorite_artist_add", { artist_name: artistName, method: "heart" });
       }
       saveState();
       renderFavoriteArtists();
@@ -825,6 +847,7 @@
   document.addEventListener("click", function (ev) {
     var more = ev.target.closest("[data-more]");
     if (more) {
+      A.track("more_songs_click", { area: more.dataset.more });
       if (more.dataset.more === "recommend") { recommendLimit += 30; renderRecommend(); }
       else if (more.dataset.more === "calibration") { calLimit += 10; renderCalibration(); }
       else { searchLimit += 30; renderSingable(); }
@@ -834,6 +857,7 @@
     if (reg) {
       var id = reg.dataset.register;
       if (state.saved[id]) {
+        A.track("note_save", { action: "remove" });
         var removedSaved = state.saved[id];
         delete state.saved[id];
         saveState();
@@ -845,6 +869,7 @@
         });
       } else {
         state.saved[id] = { status: "want", sungKey: "", memo: "", savedAt: new Date().toISOString() };
+        A.track("note_save", { action: "add", status: "want" });
         saveState();
         renderRecommend(); renderSingable(); renderMyNote();
       }
@@ -868,6 +893,7 @@
       var midi = parseInt(key.dataset.midi, 10);
       playTone(midi);
       state.profile[selectedField] = midi;
+      A.trackOnce("piano:" + selectedField, "piano_range_set", { field: selectedField });
       // 整合性: 最低音 <= 余裕上限 <= 限界 を保つ
       var p = state.profile;
       if (p.chestHigh < p.chestLow) p.chestHigh = p.chestLow;
@@ -881,7 +907,11 @@
       var cid = cal.dataset.calSong;
       var prevRating = state.calibration[cid];
       if (prevRating === cal.dataset.rating) delete state.calibration[cid];
-      else state.calibration[cid] = cal.dataset.rating;
+      else {
+        state.calibration[cid] = cal.dataset.rating;
+        var panel = cal.closest(".tab-panel");
+        A.track("song_rating", { rating: cal.dataset.rating, area: panel ? panel.id.replace("tab-", "") : "unknown" });
+      }
       saveState();
       if (cal.dataset.rating === "muri" && prevRating !== "muri") {
         showUndoToast("「無理」にしたのでおすすめから隠しました", function () {
@@ -917,6 +947,7 @@
     var st = ev.target.closest("[data-note-status]");
     if (st && state.saved[st.dataset.noteStatus]) {
       state.saved[st.dataset.noteStatus].status = st.value;
+      A.track("note_status_change", { status: st.value });
       saveState(); renderMyNote();
     }
   });
@@ -1075,6 +1106,7 @@
   }
 
   function startOnboarding() {
+    A.track("onboarding_start", { entry: hasHistory() ? "redo" : "first" });
     var sheet = document.getElementById("settings-sheet");
     if (sheet) sheet.hidden = true;
     ob = { step: 1, gender: "other", aptitude: "normal", ratings: {} };
@@ -1103,6 +1135,10 @@
       }
     }
     state.profile = profile;
+    A.track("onboarding_complete", {
+      method: useRatings ? "ratings" : "preset",
+      rated_count: useRatings ? Object.keys(ob.ratings).filter(function (id) { return ob.ratings[id] !== "unknown"; }).length : 0
+    });
     markOnboarded();
     ob.step = 5;
     renderAll();
@@ -1129,6 +1165,7 @@
     if (kind === "start") { ob.step = 2; renderOnboarding(); }
     else if (kind === "back") { ob.step = Math.max(1, ob.step - 1); renderOnboarding(); }
     else if (kind === "skip") {
+      A.track("onboarding_complete", { method: "skip", rated_count: 0 });
       markOnboarded(); ob = null; renderOnboarding();
     } else if (kind === "finish") finishOnboarding(true);
     else if (kind === "finish-preset") finishOnboarding(false);
@@ -1144,6 +1181,7 @@
     if (tagChip) {
       var tag = tagChip.dataset.tag;
       recommendTags[tag] = !recommendTags[tag];
+      if (recommendTags[tag]) A.track("filter_apply", { filter_type: "tag", filter_value: tag });
       tagChip.classList.toggle("active", !!recommendTags[tag]);
       recommendLimit = 30; renderRecommend();
       return;
@@ -1152,6 +1190,7 @@
     if (eraChipEl) {
       var era = parseInt(eraChipEl.dataset.era, 10);
       recommendEra = recommendEra === era ? null : era;
+      if (recommendEra) A.track("filter_apply", { filter_type: "era", filter_value: String(era) });
       document.querySelectorAll("[data-era]").forEach(function (c) {
         c.classList.toggle("active", parseInt(c.dataset.era, 10) === recommendEra);
       });
@@ -1267,6 +1306,7 @@
   var installBtn = document.getElementById("install-btn");
   if (installBtn) installBtn.addEventListener("click", function () {
     if (!deferredInstall) return;
+    A.track("install_click", {});
     deferredInstall.prompt();
     deferredInstall = null;
     installBtn.hidden = true;
@@ -1307,6 +1347,7 @@
   if (qrMakeBtn) qrMakeBtn.addEventListener("click", function () {
     var area = document.getElementById("qr-area");
     area.innerHTML = '<p class="small">作成中…</p>';
+    A.track("transfer_qr_create", {});
     encodeTransfer().then(function (code) {
       var url = location.origin + location.pathname + "?import=" + code;
       area.innerHTML = "";
@@ -1357,6 +1398,10 @@
     });
   }
 
+
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest(".contact-link")) A.track("contact_form_click", {});
+  });
 
   renderAll();
   if (hasHistory()) { if (!state.onboarded) markOnboarded(); }
