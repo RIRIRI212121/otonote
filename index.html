@@ -75,6 +75,7 @@
     <div id="singable-results" class="song-list"></div>
     <div id="singable-empty" class="empty-box" hidden>
       <p>データベースに見つかりませんでした。手動で追加できます。</p>
+      <div id="singable-request"></div>
       <form id="singable-add-form">
         <label>曲名 <input name="title" required></label>
         <label>アーティスト名（任意） <input name="artist" placeholder="分からなければ空欄でOK"></label>
@@ -114,6 +115,13 @@
     </div>
     <div id="mynote-rated-list" class="song-list"></div>
     <p id="mynote-rated-empty" class="empty-box">まだ評価した曲がありません。上の検索や音域タブで評価してみてください。</p>
+
+    <div class="request-card">
+      <div class="request-card-title">入れてほしい曲・アーティストがある？</div>
+      <p>リクエストしてもらえると、音域を調べて追加します。スマホは下のボタンからどうぞ。QRは友達に見せたり、PCで開くときに使えます。</p>
+      <div id="mynote-request-qr" class="request-qr" aria-label="曲追加リクエストフォームのQRコード"></div>
+      <a class="primary-btn contact-link request-link" data-request-source="mynote" href="https://docs.google.com/forms/d/e/1FAIpQLSdd59ElUghr4DesI2_6y-gslE6srExTm-poaG42o_JAwEcrjA/viewform" target="_blank" rel="noopener">追加してほしい曲をリクエスト</a>
+    </div>
   </section>
 </main>
 
