@@ -8,11 +8,6 @@
     return '<a class="primary-btn contact-link request-link" data-request-source="' + esc(source) +
       '" href="' + REQUEST_FORM_URL + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
   }
-  function drawRequestQr(el, size) {
-    if (!el || !window.QRCode || el.dataset.drawn) return;
-    el.dataset.drawn = "1";
-    new QRCode(el, { text: REQUEST_FORM_URL, width: size, height: size, correctLevel: QRCode.CorrectLevel.M });
-  }
 
   // ---------- 状態（localStorageに保存） ----------
   var DEFAULT_PROFILE = { chestLow: 47, chestHigh: 67, chestLimit: 69, falsettoHigh: 72 };
@@ -1263,7 +1258,7 @@
     { target: "#filter-open-btn", text: "おすすめは①歌いやすい曲から出てるよ。判定の切り替えやタグは「絞り込み」から。" },
     { target: "#recommend-list .song-card", text: "好きな歌手は♡で登録すると、その曲が上に出るようになるよ。" },
     { target: '.tab[data-tab="mynote"]', text: "歌いたい曲は「登録」してマイノートへ。歌ったキーとメモも残せるよ。" },
-    { target: "#settings-btn", request: true, text: "最後に、⚙設定から「ホーム画面に追加」しておくと、アプリみたいにすぐ開けるよ。入れてほしい曲・アーティストがあれば、リクエストもできるよ。" }
+    { target: "#settings-btn", text: "最後に、⚙設定から「ホーム画面に追加」しておくと、アプリみたいにすぐ開けるよ。" }
   ];
   function showCoachMarks() {
     var step = 0;
@@ -1278,23 +1273,16 @@
         ? '<div class="coach-hole" style="left:' + (rect.left - 6) + "px;top:" + (rect.top - 6) +
           "px;width:" + (rect.width + 12) + "px;height:" + (rect.height + 12) + 'px"></div>'
         : "";
-      var cardTop = s.request ? Math.max(72, Math.min(rect ? rect.bottom + 18 : 120, window.innerHeight - 520))
-        : (rect && rect.top > window.innerHeight * 0.55
-          ? Math.max(16, rect.top - 190) : (rect ? rect.bottom + 18 : 120));
+      var cardTop = rect && rect.top > window.innerHeight * 0.55
+        ? Math.max(16, rect.top - 190) : (rect ? rect.bottom + 18 : 120);
       overlay.innerHTML = hole +
         '<div class="coach-card" style="top:' + cardTop + 'px">' +
         '<div class="coach-dots">' + COACH_STEPS.map(function (_, i) {
           return '<span class="' + (i === step ? "on" : "") + '"></span>';
         }).join("") + "</div>" +
         "<p>" + esc(s.text) + "</p>" +
-        (s.request
-          ? '<div class="coach-request"><div id="coach-request-qr" class="request-qr" aria-label="曲追加リクエストフォームのQRコード"></div>' +
-            requestLinkHtml("coach", "追加してほしい曲をリクエスト") +
-            '<p class="small">スマホはボタンから。QRは友達に見せたり、PCで開くときに使ってね。</p></div>'
-          : "") +
         '<div class="coach-btns"><button class="coach-skip">スキップ</button>' +
         '<button class="coach-next">' + (step === COACH_STEPS.length - 1 ? "はじめる" : "次へ") + "</button></div></div>";
-      if (s.request) drawRequestQr(overlay.querySelector("#coach-request-qr"), 132);
       overlay.querySelector(".coach-skip").addEventListener("click", finish);
       overlay.querySelector(".coach-next").addEventListener("click", function () {
         step++;
@@ -1429,7 +1417,6 @@
     if (contactLink) A.track("contact_form_click", { source: contactLink.dataset.requestSource || "settings" });
   });
 
-  drawRequestQr(document.getElementById("mynote-request-qr"), 148);
   renderAll();
   if (hasHistory()) { if (!state.onboarded) markOnboarded(); }
   else startOnboarding();

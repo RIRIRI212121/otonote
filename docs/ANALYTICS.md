@@ -23,7 +23,7 @@
 | filter_apply | 絞り込み適用 | filter_type, filter_value |
 | tab_view | タブ切替 | tab_name |
 | more_songs_click | 「もっと見る」 | area |
-| contact_form_click | お問い合わせ／曲追加リクエストフォームを開く | source: settings / coach / mynote / recommend_no_results / mynote_no_results |
+| contact_form_click | お問い合わせ／曲追加リクエストフォームを開く | source: settings / mynote / recommend_no_results / mynote_no_results |
 | install_click | ホーム画面追加ボタン | - |
 | transfer_qr_create | 引き継ぎQR作成 | - |
 
