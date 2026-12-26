@@ -4,9 +4,33 @@
   var L = window.OtoLogic;
   var A = window.OtoAnalytics || { track: function () {}, trackOnce: function () {}, trackSearch: function () {} };
   var REQUEST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdd59ElUghr4DesI2_6y-gslE6srExTm-poaG42o_JAwEcrjA/viewform";
-  function requestLinkHtml(source, label) {
+  // フォームの「追加してほしいアーティスト」欄のentry ID。検索語を入れた状態で開く
+  var REQUEST_FORM_ARTIST_ENTRY = "entry.2035839980";
+  function requestLinkHtml(source, label, term) {
+    var url = REQUEST_FORM_URL;
+    var t = String(term || "").trim();
+    if (t) url += "?usp=pp_url&" + REQUEST_FORM_ARTIST_ENTRY + "=" + encodeURIComponent(t);
     return '<a class="primary-btn contact-link request-link" data-request-source="' + esc(source) +
-      '" href="' + REQUEST_FORM_URL + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
+      '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
+  }
+  // 0件検索の「もしかして」候補: 検索語の先頭2文字を含むアーティスト名を出す
+  function suggestSimilarHtml(area, rawQuery) {
+    var q = normalizeText(rawQuery);
+    if (q.length < 2) return "";
+    var head = q.slice(0, 2);
+    var seen = {}, out = [];
+    allSongs().forEach(function (song) {
+      if (out.length >= 3 || seen[song.artist]) return;
+      if (normalizeText(song.artist).indexOf(head) !== -1) {
+        seen[song.artist] = true;
+        out.push(song.artist);
+      }
+    });
+    if (!out.length) return "";
+    return '<p class="suggest-row">もしかして：' + out.map(function (a) {
+      return '<button type="button" class="suggest-chip" data-suggest-area="' + esc(area) +
+        '" data-suggest="' + esc(a) + '">' + esc(a) + "</button>";
+    }).join("") + "</p>";
   }
 
   // ---------- 状態（localStorageに保存） ----------
@@ -372,7 +396,9 @@
         : (q && rawSearchCount === 0
           ? '<div class="empty-box"><p>「' + esc(searchEl.value.trim()) +
             '」はまだ入っていません。リクエストしてもらえると、音域を調べて追加します。</p>' +
-            requestLinkHtml("recommend_no_results", "この曲をリクエストする") + "</div>"
+            suggestSimilarHtml("recommend", searchEl.value) +
+            requestLinkHtml("recommend_no_results",
+              "「" + searchEl.value.trim() + "」をリクエストする", searchEl.value) + "</div>"
           : '<p class="empty-box">' + (recommendFilter === "fav"
             ? "好きなアーティストがまだ登録されていません。曲カードの歌手名の横の♡から登録してみてください。"
             : "この条件の曲はまだありません。音域設定を見直すか、曲検索から追加してみてください。") + "</p>");
@@ -604,7 +630,9 @@
       document.getElementById("singable-add-form").elements.title.value = input.value.trim();
       var req = document.getElementById("singable-request");
       if (req) req.innerHTML = "<p>みんなのデータベースにも入れてほしいときは、こちらからリクエストできます。</p>" +
-        requestLinkHtml("mynote_no_results", "この曲をリクエストする");
+        suggestSimilarHtml("mynote", input.value) +
+        requestLinkHtml("mynote_no_results",
+          "「" + input.value.trim() + "」をリクエストする", input.value);
     }
   }
 
@@ -871,6 +899,16 @@
   });
 
   document.addEventListener("click", function (ev) {
+    var sug = ev.target.closest("[data-suggest]");
+    if (sug) {
+      var sugInput = document.getElementById(
+        sug.dataset.suggestArea === "mynote" ? "singable-search" : "recommend-search");
+      if (sugInput) {
+        sugInput.value = sug.dataset.suggest;
+        sugInput.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      return;
+    }
     var more = ev.target.closest("[data-more]");
     if (more) {
       A.track("more_songs_click", { area: more.dataset.more });
@@ -898,6 +936,7 @@
         A.track("note_save", { action: "add", status: "want" });
         saveState();
         renderRecommend(); renderSingable(); renderMyNote();
+        maybeShowInstallPrompt();
       }
       return;
     }
@@ -1344,6 +1383,45 @@
     deferredInstall = null;
     installBtn.hidden = true;
   });
+
+  // マイノートに保存した直後に、ホーム画面追加を一度だけ促す（リピーター導線）
+  function maybeShowInstallPrompt() {
+    try {
+      if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) return;
+      if (Object.keys(state.saved).length < 3) return;
+      var dismissedAt = state.installPromptDismissedAt || 0;
+      if (Date.now() - dismissedAt < 30 * 24 * 60 * 60 * 1000) return;
+      if (document.getElementById("install-toast")) return;
+      var isIos = /iPhone|iPad|iPod/.test(navigator.userAgent);
+      var el = document.createElement("div");
+      el.id = "install-toast";
+      el.className = "install-toast";
+      el.innerHTML = "<span>マイノートを次回すぐ開けるように、ホーム画面に追加しませんか？" +
+        (isIos && !deferredInstall
+          ? "<br><small>Safariの下の共有ボタン（□に↑）→「ホーム画面に追加」</small>" : "") +
+        '</span><button type="button" class="install-toast-yes">追加する</button>' +
+        '<button type="button" class="install-toast-no">あとで</button>';
+      document.body.appendChild(el);
+      A.track("install_prompt_show", {});
+      el.querySelector(".install-toast-yes").addEventListener("click", function () {
+        A.track("install_click", {});
+        if (deferredInstall) {
+          deferredInstall.prompt();
+          deferredInstall = null;
+          if (installBtn) installBtn.hidden = true;
+        }
+        state.installPromptDismissedAt = Date.now();
+        saveState();
+        el.remove();
+      });
+      el.querySelector(".install-toast-no").addEventListener("click", function () {
+        state.installPromptDismissedAt = Date.now();
+        saveState();
+        el.remove();
+      });
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 15000);
+    } catch (e) { /* 促しが出なくても保存自体は成立する */ }
+  }
 
   // ---------- QRコードでデータ引き継ぎ（アカウント不要） ----------
   function bytesToB64url(bytes) {
