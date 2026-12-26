@@ -170,7 +170,10 @@ main {
   background: repeating-linear-gradient(45deg, #f2a65a, #f2a65a 4px, #f7c489 4px, #f7c489 8px);
   border-radius: 5px;
 }
-.range-scale { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+.range-scale { position: relative; height: 1.1em; font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+.range-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.range-scale span:first-child { transform: none; }
+.range-scale span:last-child { transform: translateX(-100%); }
 
 .detail-toggle {
   background: none; border: none; color: var(--accent);

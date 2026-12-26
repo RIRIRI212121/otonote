@@ -96,7 +96,12 @@
         Math.max(1.5, barPos(song.falsettoHigh) - barPos(song.chestHigh)) + '%"></div>';
     }
     html += "</div>";
-    html += '<div class="range-scale"><span>lowE</span><span>mid1C</span><span>mid2C</span><span>hiC</span><span>hihiC</span></div>';
+    // 目盛りラベルはバーと同じ線形位置（barPos）に置く。等間隔配置だと
+    // hiB(71)のバー端がhiC(72)ラベルより右に見えるずれが起きる。
+    html += '<div class="range-scale">' + [["lowE", 40], ["mid1C", 48], ["mid2C", 60], ["hiC", 72], ["hiG", 79]]
+      .map(function (t) {
+        return '<span style="left:' + barPos(t[1]) + '%">' + t[0] + "</span>";
+      }).join("") + "</div>";
     return html;
   }
 
