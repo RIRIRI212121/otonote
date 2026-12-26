@@ -14,14 +14,14 @@ A.trackOnce("piano:chestHigh", "piano_range_set", { field: "chestHigh" });
 A.trackOnce("piano:chestHigh", "piano_range_set", { field: "chestHigh" });
 assert.strictEqual(sent.filter((x) => x[1] === "piano_range_set").length, 1);
 
-// 検索はデバウンス後に1回だけ、0件なら search_no_results も送る。検索語は含めない
+// 検索はデバウンス後に1回だけ、0件なら search_no_results も送る。検索語も含める
 A.trackSearch("mynote", "存在しない曲名xyz", 0);
 A.trackSearch("mynote", "存在しない曲名xyz", 0);
 setTimeout(() => {
   const searches = sent.filter((x) => x[1] === "song_search");
   assert.strictEqual(searches.length, 1);
   assert.strictEqual(searches[0][2].result_count, 0);
-  assert.ok(!JSON.stringify(searches[0][2]).includes("存在しない"));
+  assert.strictEqual(searches[0][2].search_term, "存在しない曲名xyz");
   assert.strictEqual(sent.filter((x) => x[1] === "search_no_results").length, 1);
   console.log("all analytics tests passed");
 }, 1000);

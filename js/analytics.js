@@ -1,6 +1,7 @@
 // オトノート 計測（GA4カスタムイベント）
 // 方針:
-// - 個人を特定できる情報（検索語・メモ・音域の数値そのもの）は送らない
+// - 個人を特定できる情報（メモ・音域の数値そのもの）は送らない
+// - 検索語は曲名・アーティスト名の需要把握のため送る（2026-12-27に方針変更）
 // - イベント名だけでファネルが読めるようにし、詳細はパラメータに付ける
 // - 計測が失敗してもアプリ本体は止めない
 (function (global) {
@@ -25,7 +26,7 @@
     track(name, params);
   }
 
-  // 検索は入力が止まってから送る。検索語そのものは送らず、件数と文字数だけ
+  // 検索は入力が止まってから送る。検索語も送り、0件検索の需要を把握する
   function trackSearch(area, query, resultCount) {
     var q = String(query || "").trim();
     if (!q) return;
@@ -36,6 +37,7 @@
       searchSent[key] = true;
       var params = {
         search_area: area,
+        search_term: q.slice(0, 100),
         result_count: resultCount,
         query_length: q.length
       };

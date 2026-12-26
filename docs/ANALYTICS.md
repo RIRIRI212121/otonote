@@ -5,7 +5,7 @@
 
 ## カスタムイベント（js/analytics.js）
 
-個人を特定できる情報（検索語・メモ・音域の数値）は送らない。
+個人を特定できる情報（メモ・音域の数値）は送らない。検索語は曲名・アーティスト名の需要把握のため送る（2026-12-27に方針変更。0件検索が検索の23%に達し、中身が分からないと曲追加の優先順位が付けられなかったため）。
 
 | イベント | 意味 | 主なパラメータ |
 |---|---|---|
@@ -14,7 +14,7 @@
 | range_estimate | 曲評価から音域推定を実行 | rated_count |
 | piano_range_set | 鍵盤で音域を調整（項目ごとにセッション1回） | field |
 | piano_to_recommend | 鍵盤下「この音域でおすすめを見る」でおすすめへ移動 | - |
-| song_search | 曲検索（入力停止後、同一語はセッション1回） | search_area, result_count, query_length |
+| song_search | 曲検索（入力停止後、同一語はセッション1回） | search_area, search_term, result_count, query_length |
 | search_no_results | 検索結果0件 | 同上 |
 | song_rating | 余裕／ギリギリ／無理の評価 | rating, area |
 | note_save | マイノート登録・解除 | action: add / remove, status |
