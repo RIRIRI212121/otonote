@@ -213,6 +213,7 @@ main {
   margin-top: 14px;
 }
 .primary-btn:active { transform: scale(0.98); }
+.piano-to-recommend-btn { display: block; width: 100%; min-height: 48px; }
 
 /* 音域設定 */
 .profile-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }

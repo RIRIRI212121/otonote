@@ -857,6 +857,14 @@
 
   document.getElementById("estimate-btn").addEventListener("click", runEstimate);
 
+  document.getElementById("piano-to-recommend-btn").addEventListener("click", function () {
+    A.track("piano_to_recommend", {});
+    renderRecommend();
+    var t = document.querySelector('.tab[data-tab="recommend"]');
+    if (t) t.click();
+    window.scrollTo(0, 0);
+  });
+
   document.addEventListener("click", function (ev) {
     var more = ev.target.closest("[data-more]");
     if (more) {
