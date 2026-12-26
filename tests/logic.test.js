@@ -57,4 +57,28 @@ assert.strictEqual(est.profile.chestLimit, 69, "推定: 地声限界 hiA");
 assert.strictEqual(est.profile.falsettoHigh, 72, "推定: 裏声 hiC");
 assert.ok(est.notes.length >= 4, "推定の説明が付く");
 
+// コーチマーク吹き出し位置: どの画面サイズ・対象位置でも全体が画面内に収まる
+// （iPad横 1180x820 / 1024x768、iPhone縦 390x844 / 360x640）
+for (const vh of [820, 768, 844, 640]) {
+  for (const cardH of [150, 190, 230]) {
+    // 対象が上部（絞り込みボタン・設定ボタン想定）→ 下に出て収まる
+    let top = L.coachCardTop(60, 110, cardH, vh);
+    assert.ok(top >= 12 && top + cardH <= vh - 12, `上部対象 vh=${vh} cardH=${cardH} top=${top}`);
+    // 対象が中ほどで背が高い（1枚目の曲カード想定、iPad横で下にはみ出していたケース）
+    top = L.coachCardTop(vh * 0.35, vh * 0.75, cardH, vh);
+    assert.ok(top >= 12 && top + cardH <= vh - 12, `曲カード vh=${vh} cardH=${cardH} top=${top}`);
+    // 対象が画面最下部（マイノートタブ想定）→ 上に出て収まる
+    top = L.coachCardTop(vh - 64, vh, cardH, vh);
+    assert.ok(top >= 12 && top + cardH <= vh - 12, `下部タブ vh=${vh} cardH=${cardH} top=${top}`);
+    // 対象が画面全体を占める極端ケースでもクランプされる
+    top = L.coachCardTop(0, vh, cardH, vh);
+    assert.ok(top >= 12 && top + cardH <= vh - 12, `全面 vh=${vh} cardH=${cardH} top=${top}`);
+    // 対象なし → 中央で収まる
+    top = L.coachCardTop(null, null, cardH, vh);
+    assert.ok(top >= 12 && top + cardH <= vh - 12, `対象なし vh=${vh} cardH=${cardH} top=${top}`);
+  }
+}
+// 下に収まる場合は従来通り対象の下（スマホ縦の見た目を変えない）
+assert.strictEqual(L.coachCardTop(120, 170, 190, 844), 188);
+
 console.log("all tests passed");

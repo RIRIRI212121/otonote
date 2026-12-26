@@ -1281,16 +1281,20 @@
         ? '<div class="coach-hole" style="left:' + (rect.left - 6) + "px;top:" + (rect.top - 6) +
           "px;width:" + (rect.width + 12) + "px;height:" + (rect.height + 12) + 'px"></div>'
         : "";
-      var cardTop = rect && rect.top > window.innerHeight * 0.55
-        ? Math.max(16, rect.top - 190) : (rect ? rect.bottom + 18 : 120);
       overlay.innerHTML = hole +
-        '<div class="coach-card" style="top:' + cardTop + 'px">' +
+        '<div class="coach-card" style="top:0;visibility:hidden">' +
         '<div class="coach-dots">' + COACH_STEPS.map(function (_, i) {
           return '<span class="' + (i === step ? "on" : "") + '"></span>';
         }).join("") + "</div>" +
         "<p>" + esc(s.text) + "</p>" +
         '<div class="coach-btns"><button class="coach-skip">スキップ</button>' +
         '<button class="coach-next">' + (step === COACH_STEPS.length - 1 ? "はじめる" : "次へ") + "</button></div></div>";
+      // 実測したカード高さで位置を決める（下に収まらなければ上、必ず画面内）
+      var card = overlay.querySelector(".coach-card");
+      card.style.top = L.coachCardTop(
+        rect ? rect.top : null, rect ? rect.bottom : null,
+        card.offsetHeight, window.innerHeight) + "px";
+      card.style.visibility = "visible";
       overlay.querySelector(".coach-skip").addEventListener("click", finish);
       overlay.querySelector(".coach-next").addEventListener("click", function () {
         step++;
@@ -1299,10 +1303,13 @@
       });
     }
     function finish() {
+      window.removeEventListener("resize", render);
       overlay.remove();
       state.coachSeen = true;
       saveState();
     }
+    // 回転・リサイズで吹き出しが画面外に出ないよう再配置する
+    window.addEventListener("resize", render);
     render();
   }
   var coachReplayBtn = document.getElementById("coach-replay-btn");

@@ -212,7 +212,27 @@
     };
   }
 
+  // コーチマーク吹き出しの top 位置。対象の下に収まれば下、収まらなければ上、
+  // どちらも収まらなければ広い方に寄せてビューポート内にクランプする。
+  // rectTop/rectBottom が null の場合は画面中央。
+  function coachCardTop(rectTop, rectBottom, cardHeight, viewportHeight) {
+    var margin = 12, gap = 18;
+    var maxTop = Math.max(margin, viewportHeight - margin - cardHeight);
+    if (rectTop == null || rectBottom == null) {
+      return Math.min(Math.max(margin, (viewportHeight - cardHeight) / 2), maxTop);
+    }
+    var below = rectBottom + gap;
+    if (below <= maxTop) return below;
+    var above = rectTop - gap - cardHeight;
+    if (above >= margin) return above;
+    var spaceBelow = viewportHeight - rectBottom;
+    var spaceAbove = rectTop;
+    var top = spaceBelow >= spaceAbove ? below : above;
+    return Math.min(Math.max(margin, top), maxTop);
+  }
+
   var api = {
+    coachCardTop: coachCardTop,
     scientificName: scientificName,
     karaokeName: karaokeName,
     noteLabel: noteLabel,

@@ -526,6 +526,7 @@ main { border-radius: var(--radius); margin-top: 14px; }
 }
 .coach-card {
   position: fixed; left: 16px; right: 16px; max-width: 480px; margin: 0 auto;
+  max-height: calc(100dvh - 24px); overflow-y: auto;
   background: #fffdf9; border-radius: 16px; padding: 18px;
   box-shadow: 0 10px 32px rgba(0,0,0,0.3);
 }
