@@ -254,7 +254,7 @@
   }
 
   var FEMALE_ARTISTS = ["あいみょん","aiko","中島みゆき","倖田來未","AKB48","Ado","浜崎あゆみ","美空ひばり","西野カナ","＝LOVE","=LOVE","いきものがかり","DREAMS COME TRUE","石川さゆり","高橋洋子","中島美嘉","AI","BoA","太田裕美","一青 窈","MISIA","椎名林檎","Superfly","宇多田ヒカル","岩崎良美","アイナ･ジ･エンド","tuki.","ちゃんみな","広瀬香美","岡本真夜","安室奈美恵","SPEED","モーニング娘。","夏川りみ","島谷ひとみ","大塚愛","ZARD","Every Little Thing","globe","乃木坂46","櫻坂46","日向坂46","TWICE","YOASOBI","ヨルシカ","ずっと真夜中でいいのに。","FRUITS ZIPPER","CUTIE STREET","≠ME","NiziU","LE SSERAFIM","IVE","緑黄色社会","テレサ・テン","松田聖子","レベッカ","小林明子","八代亜紀","PRINCESS PRINCESS","松任谷由実","欧陽菲菲","久保田早紀","イルカ","中森明菜","井上あずみ","薬師丸ひろ子","渡辺真知子","ドリーミング","宇野ゆう子","杏里","松谷祐子","橋本潮","鈴木宏子","斉藤由貴","小柳ルミ子","ちあきなおみ","いしだあゆみ","都はるみ","ザ・ピーナッツ","西田佐知子","ペギー葉山","並木路子","笠置シヅ子","川田正子","神楽坂はん子","高峰三枝子","淡谷のり子","柳井はるみ","藤本二三吉","LiSA","miwa","シェネル","Foorin","絢香","Rihwa","松たか子","阿部真央","AKINO","HANA","CANDY TUNE","AiScReam","SHISHAMO","ストロベリー・フラワー","なこみく＆めるみお(HKT48)","加藤ミリヤ","May J.","手嶌葵","大山のぶ代","イディナ・メンゼル","MACO","Little Glee Monster","天野春子(小泉今日子)","やみの おねえさん","I WiSH","DALI","YUI","ano","相川七瀬","REBECCA","iLiFE!","丁"];
-  var MIXED_ARTISTS = ["HY","鈴木聖美 WITH RATS&STAR","石原裕次郎/牧村旬子","コロムビアゆりかご会","中島義実/ヤング・フレッシュ","藤山一郎/奈良光枝","霧島昇/ミス・コロムビア","唱歌","童謡","校歌・学生歌","HoneyWorks","Awesome City Club","童謡・唱歌","クリスマスソング","米津玄師, 宇多田ヒカル","加藤ミリヤ×清水翔太","青山テルマ feat.SoulJa","合唱","パジャマパーティーズ"];
+  var MIXED_ARTISTS = ["HY","鈴木聖美 WITH RATS&STAR","石原裕次郎/牧村旬子","コロムビアゆりかご会","中島義実/ヤング・フレッシュ","藤山一郎/奈良光枝","霧島昇/ミス・コロムビア","唱歌","童謡","校歌・学生歌","HoneyWorks","Awesome City Club","童謡・唱歌","クリスマスソング","米津玄師, 宇多田ヒカル","加藤ミリヤ×清水翔太","青山テルマ feat.SoulJa","合唱","パジャマパーティーズ","AAA"];
   function artistGender(artist) {
     if (FEMALE_ARTISTS.indexOf(artist) !== -1) return "female";
     if (MIXED_ARTISTS.indexOf(artist) !== -1) return "other";
