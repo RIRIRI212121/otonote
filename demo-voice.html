@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>歌声で音域を測る（デモ）｜オトノート</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#f7f5f0; --card:#fff; --ink:#2b2620; --muted:#7a7264;
+    --accent:#e2603f; --accent-soft:#fdeee8; --easy:#2e9e6b; --easy-soft:#e5f5ec;
+    --challenge:#e09a26; --border:#e6dfd2; --radius:14px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+    padding:16px 14px calc(24px + env(safe-area-inset-bottom));}
+  .wrap{max-width:520px; margin:0 auto;}
+  h1{font-size:1.25rem; margin:4px 0 2px;}
+  .sub{color:var(--muted); font-size:.88rem; margin:0 0 14px; line-height:1.6;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 16px; margin-bottom:14px;}
+  .phase{font-size:.85rem; font-weight:700; color:var(--accent); letter-spacing:.04em;}
+  .guide-label{color:var(--muted); font-size:.85rem; margin-top:10px;}
+  .guide-note{font-size:3.2rem; font-weight:800; line-height:1.15; margin:2px 0;}
+  .guide-note .sci{font-size:1.2rem; color:var(--muted); font-weight:600;}
+  .status{min-height:1.6em; font-size:1rem; margin:8px 0 2px;}
+  .status.ok{color:var(--easy); font-weight:800;}
+  .meter{height:12px; background:#efe9dc; border-radius:6px; overflow:hidden; margin:10px 0 4px;}
+  .meter>div{height:100%; width:0%; background:var(--easy); border-radius:6px; transition:width .08s linear;}
+  .detected{font-size:1.05rem; min-height:1.6em;}
+  .detected b{font-size:1.3rem;}
+  .cents{color:var(--muted); font-size:.9rem;}
+  button{font:inherit; cursor:pointer; border-radius:12px; border:1px solid var(--border);
+    background:#fff; color:var(--ink); min-height:48px; padding:10px 14px; font-size:1rem;}
+  button:active{transform:scale(.98);}
+  .primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:800; width:100%; font-size:1.1rem;}
+  .row{display:flex; gap:10px; margin-top:12px;}
+  .row button{flex:1;}
+  .ghost{color:var(--muted);}
+  .passed{color:var(--muted); font-size:.88rem; line-height:1.7; word-break:break-all;}
+  .passed b{color:var(--easy);}
+  .note{font-size:.85rem; color:var(--muted); line-height:1.7;}
+  .result-row{display:flex; justify-content:space-between; align-items:baseline;
+    padding:10px 2px; border-bottom:1px dashed var(--border); font-size:1rem;}
+  .result-row:last-child{border-bottom:none;}
+  .result-row b{font-size:1.35rem;}
+  .hidden{display:none !important;}
+  .warn{background:#fdf3e0; border:1px solid #f0dcb2; border-radius:var(--radius);
+    padding:12px 14px; font-size:.9rem; line-height:1.7; margin-bottom:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎤 歌声で音域を測る（デモ）</h1>
+  <p class="sub">ガイド音を鳴らすので、同じ高さで歌ってみて。出せたら次の音へ進むよ。
+  録音データはどこにも送らず、この端末の中だけで判定します。</p>
+
+  <!-- スタート -->
+  <section id="screen-start" class="card">
+    <p class="note" style="margin-top:0">
+      流れは3つ。<b>①地声で高い方</b> → <b>②地声で低い方</b> → <b>③裏声で高い方</b>。<br>
+      真ん中あたりの音から半音ずつ動いていくから、「一番高い声出して」みたいな無理はしなくて大丈夫。
+      出せへん音が2回続いたら、そこが限界として次へ進むよ。<br>
+      スピーカーのガイド音をマイクが拾わへんよう、<b>イヤホンがあると正確</b>。なくても、ガイド音が終わってから歌えば大丈夫。
+    </p>
+    <button id="btn-start" class="primary">マイクを許可して始める</button>
+    <p id="mic-error" class="note hidden" style="color:#b0552f"></p>
+  </section>
+
+  <!-- 測定 -->
+  <section id="screen-measure" class="card hidden">
+    <div class="phase" id="phase-label">① 地声・高い方</div>
+    <div class="guide-label">この音を歌ってみて</div>
+    <div class="guide-note"><span id="guide-name">mid2C</span> <span class="sci" id="guide-sci">C4</span></div>
+    <div class="status" id="status">ガイド音を聞いてね…</div>
+    <div class="meter"><div id="match-meter"></div></div>
+    <div class="detected" id="detected">あなたの声：—</div>
+    <div class="row">
+      <button id="btn-replay">🔊 もう一度聞く</button>
+      <button id="btn-cant">出せない</button>
+    </div>
+    <div class="row">
+      <button id="btn-stop" class="ghost">もう無理／ここまで</button>
+    </div>
+    <p class="passed" id="passed"></p>
+  </section>
+
+  <!-- 結果 -->
+  <section id="screen-result" class="card hidden">
+    <div class="phase">測定結果（デモ）</div>
+    <div id="result-rows"></div>
+    <p class="note">
+      「余裕の目安」は、最後に出せた音（限界）の2つ下として簡易に出してるよ。
+      本体に登録する時は、この結果をそのまま使うか、ピアノ鍵盤で微調整できる形を考えてる。
+    </p>
+    <button id="btn-again" class="primary">もう一度測る</button>
+  </section>
+
+  <p class="note">これは試作デモやから、結果は本体のオトノートには登録されへんよ。感想を教えてもらえると助かる。</p>
+</div>
+
+<script>
+"use strict";
+/* ---------- 音名 ---------- */
+var NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+function scientificName(midi){ return NOTE_NAMES[midi % 12] + (Math.floor(midi / 12) - 1); }
+function karaokeName(midi){
+  var name = NOTE_NAMES[midi % 12];
+  var octave = Math.floor(midi / 12) - 1;
+  if (octave <= 1) return "low" + name;
+  if (octave === 2) return (name === "A" || name === "A#" || name === "B") ? "mid1" + name : "low" + name;
+  if (octave === 3) return "mid1" + name;
+  if (octave === 4) return midi >= 69 ? "hi" + name : "mid2" + name;
+  if (octave === 5) return midi >= 81 ? "hihi" + name : "hi" + name;
+  return "hihi" + name;
+}
+function midiToFreq(midi){ return 440 * Math.pow(2, (midi - 69) / 12); }
+function freqToMidiFloat(freq){ return 69 + 12 * Math.log2(freq / 440); }
+
+/* PITCH-START */
+/* 自己相関によるピッチ検出。戻り値: 周波数(Hz) or -1（無音/不明） */
+function detectPitch(buf, sampleRate){
+  var SIZE = buf.length;
+  var rms = 0;
+  for (var i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / SIZE);
+  if (rms < 0.01) return -1; /* 無音 */
+
+  /* 前後の無音部分を削る */
+  var r1 = 0, r2 = SIZE - 1, thres = 0.2;
+  for (var i = 0; i < SIZE / 2; i++) if (Math.abs(buf[i]) < thres) { r1 = i; break; }
+  for (var i = 1; i < SIZE / 2; i++) if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; }
+  var b = buf.slice(r1, r2);
+  var N = b.length;
+  if (N < 512) return -1;
+
+  var corr = new Float32Array(N);
+  for (var lag = 0; lag < N; lag++){
+    var sum = 0;
+    for (var i = 0; i < N - lag; i++) sum += b[i] * b[i + lag];
+    corr[lag] = sum;
+  }
+  /* 最初の谷を過ぎてから最大のピークを探す */
+  var d = 0;
+  while (d < N - 1 && corr[d] > corr[d + 1]) d++;
+  var maxVal = -1, maxPos = -1;
+  for (var i = d; i < N; i++){
+    if (corr[i] > maxVal){ maxVal = corr[i]; maxPos = i; }
+  }
+  if (maxPos <= 0) return -1;
+  /* 明瞭さ: ピークが自己相関(0)の35%未満なら不明扱い */
+  if (corr[0] <= 0 || maxVal / corr[0] < 0.35) return -1;
+
+  /* オクターブ誤検出対策: 半分のラグにも十分強いピークがあればそちら（=1オクターブ上）を採る */
+  var half = Math.round(maxPos / 2);
+  if (half > d){
+    var halfBest = -1, halfPos = -1;
+    for (var i = Math.max(d, half - 2); i <= Math.min(N - 1, half + 2); i++){
+      if (corr[i] > halfBest){ halfBest = corr[i]; halfPos = i; }
+    }
+    if (halfBest > maxVal * 0.92) maxPos = halfPos;
+  }
+
+  /* 放物線補間で精度を上げる */
+  var x1 = corr[maxPos - 1] || 0, x2 = corr[maxPos], x3 = corr[maxPos + 1] || 0;
+  var a = (x1 + x3 - 2 * x2) / 2, bb = (x3 - x1) / 2;
+  var shift = a ? -bb / (2 * a) : 0;
+  if (Math.abs(shift) > 1) shift = 0;
+  return sampleRate / (maxPos + shift);
+}
+/* PITCH-END */
+
+/* ---------- ガイド音（本体と同じWAV blob方式: iPhoneサイレントスイッチ対策） ---------- */
+var toneCache = {};
+function toneUrl(midi){
+  if (toneCache[midi]) return toneCache[midi];
+  var freq = midiToFreq(midi);
+  var rate = 22050, seconds = 1.2, n = Math.floor(rate * seconds);
+  var buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  function wstr(off, str){ for (var i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); }
+  wstr(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); wstr(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  wstr(36, "data"); v.setUint32(40, n * 2, true);
+  for (var i = 0; i < n; i++){
+    var t = i / rate;
+    var env = Math.exp(-3 * t);
+    var sample = (Math.sin(2 * Math.PI * freq * t) * 0.75 +
+                  Math.sin(4 * Math.PI * freq * t) * 0.20 +
+                  Math.sin(6 * Math.PI * freq * t) * 0.05) * env;
+    v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
+  }
+  var url = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+  toneCache[midi] = url;
+  return url;
+}
+
+/* ---------- 測定フロー ---------- */
+var PHASES = [
+  { key: "chestHigh", label: "① 地声・高い方", hint: "地声で", start: 60, step: +1, limit: 84 },
+  { key: "chestLow",  label: "② 地声・低い方", hint: "地声で", start: 59, step: -1, limit: 36 },
+  { key: "falsetto",  label: "③ 裏声・高い方", hint: "裏声で", start: null, step: +1, limit: 88 }
+];
+var state = {
+  stream: null, audioCtx: null, analyser: null, raf: null,
+  phaseIdx: 0, current: 60, misses: 0, lastPassed: null,
+  results: {}, passedList: [],
+  listening: false, matchSince: null, busy: false
+};
+var $ = function(id){ return document.getElementById(id); };
+
+function show(id){
+  ["screen-start", "screen-measure", "screen-result"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+}
+function setStatus(text, ok){
+  var el = $("status");
+  el.textContent = text;
+  el.className = "status" + (ok ? " ok" : "");
+}
+
+function startPhase(idx){
+  state.phaseIdx = idx;
+  var ph = PHASES[idx];
+  if (ph.key === "falsetto"){
+    var base = state.results.chestHigh != null ? state.results.chestHigh + 1 : 65;
+    ph.start = Math.max(62, base);
+  }
+  state.current = ph.start;
+  state.misses = 0;
+  state.lastPassed = null;
+  state.passedList = [];
+  $("phase-label").textContent = ph.label + "（" + ph.hint + "歌ってね）";
+  renderPassed();
+  presentNote();
+}
+
+function presentNote(){
+  var midi = state.current;
+  $("guide-name").textContent = karaokeName(midi);
+  $("guide-sci").textContent = scientificName(midi);
+  $("match-meter").style.width = "0%";
+  $("detected").innerHTML = "あなたの声：—";
+  state.matchSince = null;
+  state.listening = false;
+  setStatus("ガイド音を聞いてね…");
+  playGuide(midi);
+}
+
+function playGuide(midi){
+  state.listening = false;
+  state.matchSince = null;
+  try {
+    var audio = new Audio(toneUrl(midi));
+    var done = function(){
+      /* スピーカーの残響を拾わないよう少し待ってから判定開始 */
+      setTimeout(function(){
+        if (state.current === midi && !$("screen-measure").classList.contains("hidden")){
+          state.listening = true;
+          setStatus("同じ高さで歌ってみて 🎤");
+        }
+      }, 350);
+    };
+    audio.onended = done;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){ done(); });
+    setTimeout(function(){ if (!state.listening) done(); }, 2200); /* 念のための保険 */
+  } catch (e) {
+    state.listening = true;
+    setStatus("同じ高さで歌ってみて 🎤");
+  }
+}
+
+function renderPassed(){
+  if (!state.passedList.length){ $("passed").textContent = ""; return; }
+  $("passed").innerHTML = "出せた音：<b>" +
+    state.passedList.map(karaokeName).join(" → ") + "</b>";
+}
+
+function onPass(){
+  if (state.busy) return;
+  state.busy = true;
+  state.listening = false;
+  state.lastPassed = state.current;
+  state.passedList.push(state.current);
+  state.misses = 0;
+  renderPassed();
+  setStatus("出せた！ " + karaokeName(state.current) + " ✓", true);
+  $("match-meter").style.width = "100%";
+  var ph = PHASES[state.phaseIdx];
+  var next = state.current + ph.step;
+  setTimeout(function(){
+    state.busy = false;
+    if ((ph.step > 0 && next > ph.limit) || (ph.step < 0 && next < ph.limit)){
+      endPhase();
+    } else {
+      state.current = next;
+      presentNote();
+    }
+  }, 900);
+}
+
+function onMiss(reason){
+  if (state.busy) return;
+  state.misses++;
+  state.listening = false;
+  state.matchSince = null;
+  $("match-meter").style.width = "0%";
+  if (state.misses >= 2){
+    setStatus(reason + " ここが限界みたい。次へ進むね。");
+    state.busy = true;
+    setTimeout(function(){ state.busy = false; endPhase(); }, 1200);
+  } else {
+    setStatus(reason + " もう一回だけ試してみよ。");
+    setTimeout(function(){ presentNote(); }, 1100);
+  }
+}
+
+function endPhase(){
+  var ph = PHASES[state.phaseIdx];
+  state.results[ph.key] = state.lastPassed;
+  if (state.phaseIdx + 1 < PHASES.length){
+    startPhase(state.phaseIdx + 1);
+  } else {
+    showResult();
+  }
+}
+
+function fmt(midi){
+  return midi == null ? "測れへんかった" : karaokeName(midi) + "（" + scientificName(midi) + "）";
+}
+function showResult(){
+  stopMic();
+  var r = state.results;
+  var comfort = r.chestHigh != null ? r.chestHigh - 2 : null;
+  var rows = [
+    ["地声・最低音", fmt(r.chestLow)],
+    ["地声・最高音（限界）", fmt(r.chestHigh)],
+    ["地声・余裕の目安", fmt(comfort)],
+    ["裏声・最高音", fmt(r.falsetto)]
+  ];
+  $("result-rows").innerHTML = rows.map(function(row){
+    return '<div class="result-row"><span>' + row[0] + '</span><b>' + row[1] + '</b></div>';
+  }).join("");
+  show("screen-result");
+}
+
+/* ---------- マイク＋判定ループ ---------- */
+function loop(){
+  state.raf = requestAnimationFrame(loop);
+  if (!state.analyser) return;
+  var buf = new Float32Array(state.analyser.fftSize);
+  state.analyser.getFloatTimeDomainData(buf);
+  var freq = detectPitch(buf, state.audioCtx.sampleRate);
+  if (!state.listening || state.busy) return;
+
+  if (freq <= 0){
+    $("detected").innerHTML = "あなたの声：—";
+    state.matchSince = null;
+    $("match-meter").style.width = "0%";
+    return;
+  }
+  var midiFloat = freqToMidiFloat(freq);
+  var nearest = Math.round(midiFloat);
+  var cents = Math.round((midiFloat - nearest) * 100);
+  var diffCents = Math.round((midiFloat - state.current) * 100);
+  var octaveOff = Math.abs(Math.abs(diffCents) - 1200) <= 50;
+  $("detected").innerHTML = "あなたの声：<b>" + karaokeName(nearest) + "</b> " +
+    '<span class="cents">' + scientificName(nearest) + " / " +
+    (cents >= 0 ? "+" : "") + cents + "セント" +
+    (octaveOff ? "（1オクターブずれてるよ）" : "") + "</span>";
+
+  if (Math.abs(diffCents) <= 50){
+    var now = performance.now();
+    if (state.matchSince == null) state.matchSince = now;
+    var held = now - state.matchSince;
+    $("match-meter").style.width = Math.min(100, held / 500 * 100) + "%";
+    if (held >= 500) onPass();
+  } else {
+    state.matchSince = null;
+    $("match-meter").style.width = "0%";
+  }
+}
+
+function stopMic(){
+  if (state.raf) cancelAnimationFrame(state.raf);
+  state.raf = null;
+  if (state.stream) state.stream.getTracks().forEach(function(t){ t.stop(); });
+  state.stream = null;
+  if (state.audioCtx) state.audioCtx.close().catch(function(){});
+  state.audioCtx = null;
+  state.analyser = null;
+}
+
+function start(){
+  var err = $("mic-error");
+  err.classList.add("hidden");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    err.textContent = "このブラウザではマイクが使えへんみたい。SafariかChromeの最新版で開いてみて。";
+    err.classList.remove("hidden");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+  }).then(function(stream){
+    state.stream = stream;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    state.audioCtx = new AC();
+    if (state.audioCtx.resume) state.audioCtx.resume();
+    var src = state.audioCtx.createMediaStreamSource(stream);
+    state.analyser = state.audioCtx.createAnalyser();
+    state.analyser.fftSize = 2048;
+    src.connect(state.analyser);
+    state.results = {};
+    show("screen-measure");
+    loop();
+    startPhase(0);
+  }).catch(function(){
+    err.textContent = "マイクの許可がもらえへんかった。ブラウザの設定でこのサイトのマイクを許可してから、もう一度押してみて。録音はどこにも送らへんよ。";
+    err.classList.remove("hidden");
+  });
+}
+
+$("btn-start").addEventListener("click", start);
+$("btn-again").addEventListener("click", function(){ show("screen-start"); });
+$("btn-replay").addEventListener("click", function(){
+  if (!state.busy) playGuide(state.current);
+});
+$("btn-cant").addEventListener("click", function(){ onMiss("出せへんかったね。"); });
+$("btn-stop").addEventListener("click", function(){
+  if (state.busy) return;
+  state.listening = false;
+  endPhase();
+});
+</script>
+</body>
+</html>
