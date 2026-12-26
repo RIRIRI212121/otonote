@@ -31,9 +31,10 @@
 読み方: page_view → onboarding_start → onboarding_complete が新規ユーザーのファネル。
 song_rating / note_save が「使われている」証拠、search_no_results が曲追加の優先順位の材料になる。
 
-パラメータをGA4のレポートで軸として使うには、管理画面「カスタム定義」で
-イベントスコープのカスタムディメンション登録が必要（rating, search_area, artist_name など）。
-イベント数自体は登録なしで見える。
+イベントスコープのカスタムディメンションは2026-12-27に登録済み（14件）:
+search_term, search_area, rating, artist_name, entry, method, action, status,
+tab_name, filter_type, filter_value, area, source, field。
+登録前のデータには遡って適用されないため、パラメータ別の内訳は2026-12-27以降分から読める。
 
 ## 投稿別UTM（TikTok）
 
