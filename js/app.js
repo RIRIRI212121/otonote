@@ -903,7 +903,9 @@
   document.getElementById("estimate-btn").addEventListener("click", runEstimate);
 
   // ---------- 音域の決め方（歌声で測る / 選んだ歌から推定） ----------
+  var currentRangeMethod = "estimate";
   function setRangeMethod(method) {
+    currentRangeMethod = method;
     document.querySelectorAll("[data-range-method]").forEach(function (card) {
       var selected = card.dataset.rangeMethod === method;
       card.classList.toggle("selected", selected);
@@ -929,11 +931,21 @@
       },
       getProfile: function () { return state.profile; },
       onRegister: function (profile) {
+        // オンボーディング内での測定なら、結果画面への遷移まで面倒を見る
+        if (ob && ob.method === "voice" && ob.step === 5) {
+          finishOnboardingVoice(profile);
+          return true;
+        }
         state.profile = profile;
         saveState();
         renderAll();
+        return false;
       },
-      track: function (name, params) { A.track(name, params); }
+      track: function (name, params) {
+        var p = Object.assign({}, params || {});
+        p.entry = (ob && ob.method === "voice") ? "onboarding" : "profile";
+        A.track(name, p);
+      }
     });
     voiceMeasure.init();
   }
@@ -1129,11 +1141,37 @@
     }).filter(Boolean);
   }
 
+  // 歌声測定の画面は音域タブのものをそのままオンボーディング内へ移して使う。
+  // 要素を移動するだけなので、測定ロジック・リスナー・マイク状態はそのまま生きる。
+  var voiceHome = null;
+  function parkVoiceMeasure() {
+    var el = document.getElementById("range-method-voice");
+    if (!el) return;
+    if (!voiceHome) voiceHome = { parent: el.parentNode, next: el.nextSibling };
+    el.classList.remove("ob-voice");
+    el.hidden = currentRangeMethod !== "voice";
+    if (el.parentNode !== voiceHome.parent) {
+      voiceHome.parent.insertBefore(el, voiceHome.next);
+    }
+  }
+  function mountVoiceMeasure() {
+    var slot = document.getElementById("ob-voice-slot");
+    var el = document.getElementById("range-method-voice");
+    if (!slot || !el) return;
+    if (!voiceHome) voiceHome = { parent: el.parentNode, next: el.nextSibling };
+    el.classList.add("ob-voice"); // 性別は選択済みなので性別選択欄は隠す（CSS）
+    el.hidden = false;
+    slot.appendChild(el);
+    if (voiceMeasure) voiceMeasure.refreshGender();
+  }
+
   function renderOnboarding(keepScroll) {
     var box = document.getElementById("onboarding");
+    // innerHTML差し替えで測定画面の要素が消えないよう、先に音域タブへ戻しておく
+    parkVoiceMeasure();
     if (!ob) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false;
-    var dots = [1, 2, 3, 4].map(function (i) {
+    var dots = [1, 2, 3, 4, 5].map(function (i) {
       return '<span class="ob-dot' + (ob.step >= i ? " active" : "") + '"></span>';
     }).join("");
     var body = "";
@@ -1162,6 +1200,19 @@
         '<button class="ob-choice' + (ob.aptitude === "weak" ? " selected" : "") + '" data-ob-apt="weak">苦手<small>高音はすぐ裏返る・出ない</small></button>' +
         '</div>';
     } else if (ob.step === 4) {
+      body = '<h2 class="ob-title">音域の決め方は？</h2>' +
+        '<p class="ob-text">好きな方を選んでください。あとから音域タブでやり直せます。</p>' +
+        '<div class="ob-choices">' +
+        '<button class="ob-choice' + (ob.method === "ratings" ? " selected" : "") + '" data-ob-method="ratings">🎵 曲から音域を推定する<small>知ってる曲を「余裕／ギリギリ／無理」で答えるだけ。声を出さなくてOK</small></button>' +
+        '<button class="ob-choice' + (ob.method === "voice" ? " selected" : "") + '" data-ob-method="voice">🎤 実際に歌声で測る<small>ガイド音に合わせて歌って、どこまで出るか実際に測る。マイクを使います（録音は送りません）</small></button>' +
+        '</div>' +
+        '<button class="ob-skip" data-ob="finish-preset">どちらもせず、目安だけで始める</button>';
+    } else if (ob.step === 5 && ob.method === "voice") {
+      body = '<h2 class="ob-title">実際に歌声で測ろう</h2>' +
+        '<p class="ob-text">ガイド音に合わせて歌うだけです。途中でやめたくなったら、下のボタンで曲からの推定に切り替えられます。</p>' +
+        '<div id="ob-voice-slot"></div>' +
+        '<button class="ob-skip" data-ob="voice-to-ratings">やめて曲から推定する</button>';
+    } else if (ob.step === 5) {
       var songs = obSongs();
       var rated = Object.keys(ob.ratings).filter(function (id) { return ob.ratings[id] !== "unknown"; }).length;
       body = '<h2 class="ob-title">この曲、原曲キーで歌えますか？</h2>' +
@@ -1180,7 +1231,7 @@
         '<button class="primary-btn ob-main-btn" data-ob="finish"' + (rated >= 3 ? "" : " disabled") +
         '>音域を決める（あと' + Math.max(0, 3 - rated) + '曲）</button>' +
         '<button class="ob-skip" data-ob="finish-preset">曲の回答をスキップする</button>';
-    } else if (ob.step === 5) {
+    } else if (ob.step === 6) {
       var p = state.profile;
       var counts = { easy: 0, challenge: 0 };
       allSongs().forEach(function (s) {
@@ -1195,10 +1246,11 @@
         '<p class="ob-text">音域は「音域設定」タブでいつでも微調整できます。</p>' +
         '<button class="primary-btn ob-main-btn" data-ob="done">では、見てみましょう</button>';
     }
-    var back = (ob.step >= 2 && ob.step <= 4)
+    var back = (ob.step >= 2 && ob.step <= 5)
       ? '<button class="ob-back" data-ob="back">← 戻る</button>' : "";
     var prevScroll = box.scrollTop;
     box.innerHTML = '<div class="ob-card">' + back + '<div class="ob-dots">' + dots + "</div>" + body + "</div>";
+    if (ob.step === 5 && ob.method === "voice") mountVoiceMeasure();
     box.scrollTop = keepScroll ? prevScroll : 0;
   }
 
@@ -1230,7 +1282,8 @@
     A.track("onboarding_start", { entry: FRESH ? "fresh" : (hasHistory() ? "redo" : "first") });
     var sheet = document.getElementById("settings-sheet");
     if (sheet) sheet.hidden = true;
-    ob = { step: 1, gender: "other", aptitude: "normal", ratings: {} };
+    if (voiceMeasure) voiceMeasure.stop();
+    ob = { step: 1, gender: "other", aptitude: "normal", ratings: {}, method: null };
     renderOnboarding();
   }
 
@@ -1261,7 +1314,17 @@
       rated_count: useRatings ? Object.keys(ob.ratings).filter(function (id) { return ob.ratings[id] !== "unknown"; }).length : 0
     });
     markOnboarded();
-    ob.step = 5;
+    ob.step = 6;
+    renderAll();
+    renderOnboarding();
+  }
+
+  function finishOnboardingVoice(profile) {
+    state.profile = profile;
+    A.track("onboarding_complete", { method: "voice", rated_count: 0 });
+    markOnboarded();
+    if (voiceMeasure) voiceMeasure.stop(); // 測定画面を初期状態に戻して音域タブへ返す
+    ob.step = 6;
     renderAll();
     renderOnboarding();
   }
@@ -1271,9 +1334,22 @@
     var action = ev.target.closest("[data-ob]");
     var gender = ev.target.closest("[data-ob-gender]");
     var apt = ev.target.closest("[data-ob-apt]");
+    var methodBtn = ev.target.closest("[data-ob-method]");
     var rate = ev.target.closest("[data-ob-song]");
     if (gender) { ob.gender = gender.dataset.obGender; ob.genderChosen = true; ob.step = 3; renderOnboarding(); return; }
     if (apt) { ob.aptitude = apt.dataset.obApt; ob.aptChosen = true; ob.step = 4; renderOnboarding(); return; }
+    if (methodBtn) {
+      ob.method = methodBtn.dataset.obMethod;
+      A.track("onboarding_method_select", { method: ob.method, entry: "choice" });
+      if (ob.method === "voice") {
+        // 性別は選択済みの値を使い、測れなかった項目は性別×得意度の目安を引き継ぐ
+        state.gender = ob.gender;
+        state.profile = Object.assign({}, OB_PRESETS[ob.gender][ob.aptitude]);
+      }
+      ob.step = 5;
+      renderOnboarding();
+      return;
+    }
     if (rate) {
       var id = rate.dataset.obSong;
       if (ob.ratings[id] === rate.dataset.obRating) delete ob.ratings[id];
@@ -1284,8 +1360,18 @@
     if (!action) return;
     var kind = action.dataset.ob;
     if (kind === "start") { ob.step = 2; renderOnboarding(); }
-    else if (kind === "back") { ob.step = Math.max(1, ob.step - 1); renderOnboarding(); }
+    else if (kind === "back") {
+      if (ob.step === 5 && ob.method === "voice" && voiceMeasure) voiceMeasure.stop();
+      ob.step = Math.max(1, ob.step - 1); renderOnboarding();
+    }
+    else if (kind === "voice-to-ratings") {
+      if (voiceMeasure) voiceMeasure.stop();
+      ob.method = "ratings";
+      A.track("onboarding_method_select", { method: "ratings", entry: "voice_switch" });
+      ob.step = 5; renderOnboarding();
+    }
     else if (kind === "skip") {
+      if (voiceMeasure) voiceMeasure.stop();
       A.track("onboarding_complete", { method: "skip", rated_count: 0 });
       markOnboarded(); ob = null; renderOnboarding();
     } else if (kind === "finish") finishOnboarding(true);

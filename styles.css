@@ -373,6 +373,13 @@ main {
 }
 .ob-choice.selected { border-color: var(--accent); background: var(--accent-soft); }
 .ob-choice.selected::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+/* オンボーディング内の歌声測定（音域タブの画面を移して使う。性別は選択済み） */
+.ob-voice .vm-gender-label, .ob-voice .vm-gender-row { display: none; }
+@media (max-width: 380px) {
+  .onboarding { padding: 20px 12px 36px; }
+  .ob-title { font-size: 1.35rem; }
+  .ob-choice { padding: 16px 12px; }
+}
 
 .range-legend { font-size: 0.78rem; color: var(--muted); margin: 4px 0 10px; }
 .legend-swatch {

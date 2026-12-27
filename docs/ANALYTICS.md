@@ -10,11 +10,12 @@
 | イベント | 意味 | 主なパラメータ |
 |---|---|---|
 | onboarding_start | 初回設定の開始 | entry: first / redo / fresh（?fresh=1お試しモード） |
-| onboarding_complete | 初回設定の完了 | method: ratings / preset / skip, rated_count |
+| onboarding_method_select | 初回設定で音域の決め方を選択 | method: ratings（曲から推定）/ voice（歌声で測る）, entry: choice / voice_switch（測定をやめて曲推定へ切替） |
+| onboarding_complete | 初回設定の完了 | method: ratings / voice / preset / skip, rated_count |
 | range_estimate | 曲評価から音域推定を実行 | rated_count |
-| voice_measure_start | 歌声測定を開始（マイク許可後） | - |
-| voice_measure_complete | 歌声測定が結果画面まで到達 | - |
-| voice_measure_register | 測定結果を音域に登録 | - |
+| voice_measure_start | 歌声測定を開始（マイク許可後） | entry: onboarding / profile（音域タブ） |
+| voice_measure_complete | 歌声測定が結果画面まで到達 | entry: onboarding / profile |
+| voice_measure_register | 測定結果を音域に登録 | entry: onboarding / profile |
 | piano_range_set | 鍵盤で音域を調整（項目ごとにセッション1回） | field |
 | piano_to_recommend | 鍵盤下「この音域でおすすめを見る」でおすすめへ移動 | - |
 | song_search | 曲検索（入力停止後、同一語はセッション1回） | search_area, search_term, result_count, query_length |

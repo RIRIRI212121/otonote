@@ -428,6 +428,9 @@
     function stop() {
       stopMic();
       st.busy = false;
+      st.registered = false;
+      $("vm-register-btn").hidden = false;
+      $("vm-register-done").hidden = true;
       show("vm-screen-start");
     }
 
@@ -435,8 +438,9 @@
       var err = $("vm-mic-error");
       err.hidden = true;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        err.textContent = "このブラウザではマイクが使えへんみたい。SafariかChromeの最新版で開いてみて。曲から推定する方法も使えるよ。";
+        err.textContent = "このブラウザではマイクが使えへんみたい。SafariかChromeの最新版で開いてみて。曲から推定する方法に切り替えても大丈夫やよ。";
         err.hidden = false;
+        if (opts.onMicError) opts.onMicError();
         return;
       }
       navigator.mediaDevices.getUserMedia({
@@ -457,8 +461,9 @@
         loop();
         startPhase(0);
       }).catch(function () {
-        err.textContent = "マイクの許可がもらえへんかった。ブラウザの設定でこのサイトのマイクを許可してから、もう一度押してみて。録音はどこにも送らへんよ。";
+        err.textContent = "マイクの許可がもらえへんかった。ブラウザの設定でこのサイトのマイクを許可してから、もう一度押してみて。録音はどこにも送らへんよ。許可が難しいときは、曲から推定する方法に切り替えても大丈夫やよ。";
         err.hidden = false;
+        if (opts.onMicError) opts.onMicError();
       });
     }
 
@@ -491,10 +496,14 @@
       });
       $("vm-register-btn").addEventListener("click", function () {
         if (!st.draft) return;
-        opts.onRegister(Object.assign({}, st.draft));
+        // onRegisterがtrueを返したら、登録後の画面遷移は呼び出し側
+        // （オンボーディングの結果画面など）に任せる
+        var handled = opts.onRegister(Object.assign({}, st.draft));
         st.registered = true;
-        $("vm-register-btn").hidden = true;
-        $("vm-register-done").hidden = false;
+        if (!handled) {
+          $("vm-register-btn").hidden = true;
+          $("vm-register-done").hidden = false;
+        }
         if (opts.track) opts.track("voice_measure_register", {});
       });
     }
