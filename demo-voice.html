@@ -59,6 +59,12 @@
   .hidden{display:none !important;}
   .warn{background:#fdf3e0; border:1px solid #f0dcb2; border-radius:var(--radius);
     padding:12px 14px; font-size:.9rem; line-height:1.7; margin-bottom:14px;}
+  .gender-label{font-weight:700; margin:14px 0 8px;}
+  .gender-row{display:flex; gap:8px;}
+  .gender-row button{flex:1;}
+  .gender-row button.selected{background:var(--accent-soft); border-color:var(--accent);
+    color:var(--accent); font-weight:800; box-shadow:inset 0 0 0 1px var(--accent);}
+  .start-note{font-size:.88rem; color:var(--muted); margin:8px 0 14px;}
 </style>
 </head>
 <body>
@@ -75,6 +81,13 @@
       出せへん音が2回続いたら、そこが限界として次へ進むよ。<br>
       スピーカーのガイド音をマイクが拾わへんよう、<b>イヤホンがあると正確</b>。なくても、ガイド音が終わってから歌えば大丈夫。
     </p>
+    <div class="gender-label">性別（開始音の目安に使うよ）</div>
+    <div class="gender-row" id="gender-row">
+      <button type="button" data-gender="male">男性</button>
+      <button type="button" data-gender="female">女性</button>
+      <button type="button" data-gender="unspecified">答えない</button>
+    </div>
+    <p class="start-note" id="start-note"></p>
     <button id="btn-start" class="primary">マイクを許可して始める</button>
     <p id="mic-error" class="note hidden" style="color:#b0552f"></p>
   </section>
@@ -223,11 +236,29 @@ function toneUrl(midi){
 }
 
 /* ---------- 測定フロー ---------- */
+/* 性別ごとの開始音: 男性は低め、女性は真ん中、答えないはその中間から始める */
+var START_NOTES = { male: 55, female: 60, unspecified: 57 };
+var GENDER_LABELS = { male: "男性", female: "女性", unspecified: "答えない" };
+var selectedGender = "unspecified";
 var PHASES = [
-  { key: "chestHigh", label: "① 地声・高い方", hint: "地声で", start: 60, step: +1, limit: 84 },
-  { key: "chestLow",  label: "② 地声・低い方", hint: "地声で", start: 59, step: -1, limit: 36 },
+  { key: "chestHigh", label: "① 地声・高い方", hint: "地声で", start: 57, step: +1, limit: 84 },
+  { key: "chestLow",  label: "② 地声・低い方", hint: "地声で", start: 56, step: -1, limit: 36 },
   { key: "falsetto",  label: "③ 裏声・高い方", hint: "裏声で", start: null, step: +1, limit: 88 }
 ];
+function applyGenderStart(){
+  var start = START_NOTES[selectedGender];
+  PHASES[0].start = start;
+  PHASES[1].start = start - 1; /* 低い方は開始音の1つ下から */
+}
+function renderGender(){
+  var buttons = $("gender-row").querySelectorAll("button");
+  buttons.forEach(function(b){
+    b.classList.toggle("selected", b.dataset.gender === selectedGender);
+  });
+  var start = START_NOTES[selectedGender];
+  $("start-note").textContent = GENDER_LABELS[selectedGender] +
+    "は" + karaokeName(start) + "（" + scientificName(start) + "）から始めます。";
+}
 var state = {
   stream: null, audioCtx: null, analyser: null, raf: null,
   phaseIdx: 0, current: 60, misses: 0, lastPassed: null,
@@ -468,6 +499,7 @@ function start(){
     state.analyser.fftSize = 2048;
     src.connect(state.analyser);
     state.results = {};
+    applyGenderStart();
     show("screen-measure");
     loop();
     startPhase(0);
@@ -477,6 +509,13 @@ function start(){
   });
 }
 
+$("gender-row").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-gender]");
+  if (!btn) return;
+  selectedGender = btn.dataset.gender;
+  renderGender();
+});
+renderGender();
 $("btn-start").addEventListener("click", start);
 $("btn-again").addEventListener("click", function(){ show("screen-start"); });
 $("btn-replay").addEventListener("click", function(){
