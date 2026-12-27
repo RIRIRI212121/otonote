@@ -1,0 +1,22 @@
+{
+ "artist": "なとり",
+ "source": "JOYSOUNDなとりアーティストページの人気曲ランキング（1位セレナーデ・2位プロポーズ・3位Overdose）および同ページ曲一覧の上位順（サビカラ等の重複を除く上位15曲）を採用。既存data-research.jsonになとりは0曲であることを確認済み。",
+ "sourceUrl": "https://www.joysound.com/web/search/artist/425268",
+ "songs": [
+  "プロポーズ",
+  "セレナーデ",
+  "Overdose",
+  "絶対零度",
+  "フライデー・ナイト",
+  "Puppet",
+  "pupa",
+  "IN_MY_HEAD",
+  "金木犀",
+  "メーベル",
+  "猿芝居",
+  "ポルターガイスト",
+  "糸電話",
+  "Sleepwalk",
+  "エウレカ"
+ ]
+}

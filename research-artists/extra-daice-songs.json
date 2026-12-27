@@ -1,0 +1,22 @@
+{
+ "artist": "Da-iCE",
+ "source": "JOYSOUNDアーティストページ曲一覧（人気順）上位から選曲：CITRUS/I wonder/スターマイン/うららか/ノンフィクションズ/ダンデライオン（必須）/DREAMIN' ON/Promise/ナイモノネダリ/I still love you/Love Song/わるぐち/恋ごころ。サビカラ・カバー（大阪LOVER）・最新曲アンリミテッドは除外し、代わりに代表曲FAKE ME FAKE ME OUTと君色を追加。既存data-research.jsonにDa-iCEは0曲であることを確認済み",
+ "sourceUrl": "https://www.joysound.com/web/search/artist/237878",
+ "songs": [
+  "CITRUS",
+  "I wonder",
+  "スターマイン",
+  "うららか",
+  "ノンフィクションズ",
+  "ダンデライオン",
+  "DREAMIN' ON",
+  "Promise",
+  "ナイモノネダリ",
+  "I still love you",
+  "Love Song",
+  "わるぐち",
+  "恋ごころ",
+  "FAKE ME FAKE ME OUT",
+  "君色"
+ ]
+}

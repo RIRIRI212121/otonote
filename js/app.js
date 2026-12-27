@@ -215,7 +215,8 @@
     "KAN": "カン かん",
     "KAT-TUN": "カトゥーン かとぅーん",
     "DOMOTO": "ドウモト どうもと",
-    "SKRYU": "スクリュ すくりゅ"
+    "SKRYU": "スクリュ すくりゅ",
+    "Da-iCE": "ダイス だいす"
   };
   function songMatches(song, normalizedQuery) {
     if (!normalizedQuery) return true;
