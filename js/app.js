@@ -665,6 +665,7 @@
   }
 
   // ---------- イベント ----------
+  var voiceMeasure = null;
   document.querySelectorAll(".tab").forEach(function (tab) {
     tab.addEventListener("click", function () {
       document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
@@ -672,6 +673,7 @@
       tab.classList.add("active");
       document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
       A.track("tab_view", { tab_name: tab.dataset.tab });
+      if (tab.dataset.tab !== "profile" && voiceMeasure) voiceMeasure.stop();
       if (tab.dataset.tab === "profile") renderCalibration();
       if (tab.dataset.tab === "mynote") renderSingable();
       if (tab.dataset.tab === "mynote") renderMyNote();
@@ -889,6 +891,48 @@
   renderGenderChips();
 
   document.getElementById("estimate-btn").addEventListener("click", runEstimate);
+
+  // ---------- 音域の決め方（歌声で測る / 選んだ歌から推定） ----------
+  function setRangeMethod(method) {
+    document.querySelectorAll("[data-range-method]").forEach(function (card) {
+      var selected = card.dataset.rangeMethod === method;
+      card.classList.toggle("selected", selected);
+      card.setAttribute("aria-selected", selected ? "true" : "false");
+    });
+    document.getElementById("range-method-voice").hidden = method !== "voice";
+    document.getElementById("range-method-estimate").hidden = method !== "estimate";
+    if (method !== "voice" && voiceMeasure) voiceMeasure.stop();
+    if (method === "voice" && voiceMeasure) voiceMeasure.refreshGender();
+    if (method === "estimate") renderCalibration();
+  }
+  document.querySelectorAll("[data-range-method]").forEach(function (card) {
+    card.addEventListener("click", function () { setRangeMethod(card.dataset.rangeMethod); });
+  });
+  if (window.OtoVoice) {
+    voiceMeasure = window.OtoVoice.createController({
+      getGender: function () { return state.gender; },
+      onGenderChange: function (gender) {
+        state.gender = gender;
+        saveState();
+        renderGenderChips();
+        renderRecommend();
+      },
+      getProfile: function () { return state.profile; },
+      onRegister: function (profile) {
+        state.profile = profile;
+        saveState();
+        renderAll();
+      },
+      track: function (name, params) { A.track(name, params); }
+    });
+    voiceMeasure.init();
+  }
+  document.getElementById("vm-to-recommend-btn").addEventListener("click", function () {
+    renderRecommend();
+    var t = document.querySelector('.tab[data-tab="recommend"]');
+    if (t) t.click();
+    window.scrollTo(0, 0);
+  });
 
   document.getElementById("piano-to-recommend-btn").addEventListener("click", function () {
     A.track("piano_to_recommend", {});

@@ -12,6 +12,9 @@
 | onboarding_start | 初回設定の開始 | entry: first / redo |
 | onboarding_complete | 初回設定の完了 | method: ratings / preset / skip, rated_count |
 | range_estimate | 曲評価から音域推定を実行 | rated_count |
+| voice_measure_start | 歌声測定を開始（マイク許可後） | - |
+| voice_measure_complete | 歌声測定が結果画面まで到達 | - |
+| voice_measure_register | 測定結果を音域に登録 | - |
 | piano_range_set | 鍵盤で音域を調整（項目ごとにセッション1回） | field |
 | piano_to_recommend | 鍵盤下「この音域でおすすめを見る」でおすすめへ移動 | - |
 | song_search | 曲検索（入力停止後、同一語はセッション1回） | search_area, search_term, result_count, query_length |

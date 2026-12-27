@@ -54,18 +54,93 @@
 
   <!-- 音域設定 -->
   <section id="tab-profile" class="tab-panel">
-    <h2>ピアノ鍵盤で登録</h2>
+    <h2>音域の決め方</h2>
+    <div class="range-method-row" role="tablist" aria-label="音域の決め方">
+      <button class="range-method-card" data-range-method="voice" role="tab" aria-selected="false">
+        <span class="range-method-title">🎤 歌声で測る</span>
+        <span class="range-method-desc">ガイド音に合わせて歌うだけ。実際にどこまで出るか測れます</span>
+      </button>
+      <button class="range-method-card selected" data-range-method="estimate" role="tab" aria-selected="true">
+        <span class="range-method-title">🎵 選んだ歌から推定</span>
+        <span class="range-method-desc">歌える曲・無理な曲を選ぶと、音域を推定します</span>
+      </button>
+    </div>
+
+    <!-- 歌声で測る -->
+    <div id="range-method-voice" hidden>
+      <div id="vm-screen-start" class="vm-card">
+        <p class="small" style="margin-top:0">
+          流れは3つ。<b>①地声で高い方</b> → <b>②地声で低い方</b> → <b>③裏声で高い方</b>。
+          真ん中あたりの音から1音ずつ動いていくから、「一番高い声出して」みたいな無理はしなくて大丈夫。
+          出せへん音があったら、その半音手前だけ確認して限界を決めるよ。<br>
+          スピーカーのガイド音をマイクが拾わへんよう、<b>イヤホンがあると正確</b>。なくても、ガイド音が終わってから歌えば大丈夫。
+          録音データはどこにも送らず、この端末の中だけで判定します。
+        </p>
+        <div class="vm-gender-label">性別（開始音の目安に使うよ）</div>
+        <div class="vm-gender-row">
+          <button type="button" data-voice-gender="male">男性</button>
+          <button type="button" data-voice-gender="female">女性</button>
+          <button type="button" data-voice-gender="other">答えない</button>
+        </div>
+        <p class="small" id="vm-start-note"></p>
+        <div class="vm-preview-notes" id="vm-preview-notes"></div>
+        <button id="vm-preview-btn" class="vm-sub-btn">🔊 最初に1音ずつ聞く</button>
+        <button id="vm-start-btn" class="primary-btn vm-wide-btn">マイクを許可して始める</button>
+        <p id="vm-mic-error" class="small vm-error" hidden></p>
+      </div>
+
+      <div id="vm-screen-measure" class="vm-card" hidden>
+        <div class="vm-phase" id="vm-phase-label">① 地声・高い方</div>
+        <div class="small" id="vm-stage-label">1音ずつ進んでるよ</div>
+        <div class="vm-guide-label">この音を歌ってみて</div>
+        <div class="vm-guide-note"><span id="vm-guide-name">mid1G</span> <span class="vm-guide-sci" id="vm-guide-sci">G3・ソ</span></div>
+        <div class="vm-status" id="vm-status">ガイド音を聞いてね…</div>
+        <div class="vm-level-wrap">
+          <div class="vm-level-label"><span>🎤 マイクの音量（声を出すと動くよ）</span><span id="vm-level-text"></span></div>
+          <div class="vm-level"><div id="vm-level-meter"></div></div>
+        </div>
+        <div class="vm-detected" id="vm-detected">あなたの声：—</div>
+        <div class="vm-hint" id="vm-voice-hint"></div>
+        <div class="vm-pass-pop" id="vm-pass-pop"></div>
+        <div class="vm-meter"><div id="vm-match-meter"></div></div>
+        <div class="vm-vol"><span>🔈 ガイド音の音量</span><input type="range" id="vm-vol" min="10" max="100" value="100"><span>🔊</span></div>
+        <div class="vm-row">
+          <button id="vm-replay-btn">🔊 もう一度聞く</button>
+          <button id="vm-cant-btn">出せない</button>
+        </div>
+        <div class="vm-row">
+          <button id="vm-stop-btn" class="vm-ghost">もう無理／ここまで</button>
+        </div>
+        <p class="vm-passed" id="vm-passed"></p>
+      </div>
+
+      <div id="vm-screen-result" class="vm-card" hidden>
+        <div class="vm-phase">測定結果</div>
+        <div id="vm-result-rows"></div>
+        <p class="small">「余裕の目安」は最後に出せた音（限界）の2つ下として出してるよ。−／＋で半音ずつ微調整もできるし、登録後に下のピアノ鍵盤でも直せるよ。</p>
+        <button id="vm-register-btn" class="primary-btn vm-wide-btn">この音域で登録する</button>
+        <div id="vm-register-done" hidden>
+          <p class="vm-registered">✓ 登録したよ。おすすめの判定が更新されてるはず。</p>
+          <button id="vm-to-recommend-btn" class="primary-btn vm-wide-btn">おすすめを見る</button>
+        </div>
+        <button id="vm-again-btn" class="vm-sub-btn">もう一度測る</button>
+      </div>
+    </div>
+
+    <!-- 選んだ歌から推定 -->
+    <div id="range-method-estimate">
+      <p class="small">原曲キーで歌ったときの感覚で選んでください。「無理」な曲があると推定が正確になります。曲名・アーティスト名で検索もできます。評価した曲はマイノートにまとまります。</p>
+      <input type="search" id="cal-search" class="search-input" placeholder="曲名・アーティスト名で検索">
+      <div id="calibration-list"></div>
+      <button id="estimate-btn" class="primary-btn">この評価から音域を推定する</button>
+      <div id="estimate-result" class="estimate-result" hidden></div>
+    </div>
+
+    <h2>ピアノ鍵盤で登録・微調整</h2>
     <p class="small">設定したい項目（地声最高音など）を選んでから鍵盤を押すと、その音にそのまま変わります。</p>
     <div class="profile-fields" id="profile-fields"></div>
     <div id="piano" class="piano" aria-label="ピアノ鍵盤"></div>
     <button id="piano-to-recommend-btn" class="primary-btn piano-to-recommend-btn">この音域でおすすめを見る</button>
-
-    <h2>歌える曲から推定</h2>
-    <p class="small">原曲キーで歌ったときの感覚で選んでください。「無理」な曲があると推定が正確になります。曲名・アーティスト名で検索もできます。評価した曲はマイノートにまとまります。</p>
-    <input type="search" id="cal-search" class="search-input" placeholder="曲名・アーティスト名で検索">
-    <div id="calibration-list"></div>
-    <button id="estimate-btn" class="primary-btn">この評価から音域を推定する</button>
-    <div id="estimate-result" class="estimate-result" hidden></div>
   </section>
 
   <!-- マイノート -->
@@ -213,6 +288,7 @@
 <script src="js/logic.js"></script>
 <script src="js/data.js"></script>
 <script src="js/data-researched.js"></script>
+<script src="js/voice-measure.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
