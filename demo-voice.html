@@ -146,6 +146,8 @@ function karaokeName(midi){
   if (octave === 5) return midi >= 81 ? "hihi" + name : "hi" + name;
   return "hihi" + name;
 }
+var SOLFEGE = ["ド","ド#","レ","レ#","ミ","ファ","ファ#","ソ","ソ#","ラ","ラ#","シ"];
+function solfegeName(midi){ return SOLFEGE[midi % 12]; }
 function midiToFreq(midi){ return 440 * Math.pow(2, (midi - 69) / 12); }
 function freqToMidiFloat(freq){ return 69 + 12 * Math.log2(freq / 440); }
 
@@ -257,7 +259,7 @@ function renderGender(){
   });
   var start = START_NOTES[selectedGender];
   $("start-note").textContent = GENDER_LABELS[selectedGender] +
-    "は" + karaokeName(start) + "（" + scientificName(start) + "）から始めます。";
+    "は" + karaokeName(start) + "（" + scientificName(start) + "・" + solfegeName(start) + "）から始めます。";
 }
 var state = {
   stream: null, audioCtx: null, analyser: null, raf: null,
@@ -297,7 +299,7 @@ function startPhase(idx){
 function presentNote(){
   var midi = state.current;
   $("guide-name").textContent = karaokeName(midi);
-  $("guide-sci").textContent = scientificName(midi);
+  $("guide-sci").textContent = scientificName(midi) + "・" + solfegeName(midi);
   $("match-meter").style.width = "0%";
   $("detected").innerHTML = "あなたの声：—";
   $("detected").className = "detected";
@@ -396,7 +398,7 @@ function endPhase(){
 }
 
 function fmt(midi){
-  return midi == null ? "測れへんかった" : karaokeName(midi) + "（" + scientificName(midi) + "）";
+  return midi == null ? "測れへんかった" : karaokeName(midi) + "（" + scientificName(midi) + "・" + solfegeName(midi) + "）";
 }
 function showResult(){
   stopMic();
@@ -452,8 +454,8 @@ function loop(){
   else if (diffCents < 0){ cls += " low"; arrow = " ⬆ もっと高く"; }
   else { cls += " high"; arrow = " ⬇ もっと低く"; }
   $("detected").className = cls;
-  $("detected").innerHTML = "あなたの声：<b>" + karaokeName(nearest) + "</b>" + arrow +
-    '<div class="cents">' + scientificName(nearest) + " / ガイド音とのずれ " +
+  $("detected").innerHTML = "あなたの声：<b>" + karaokeName(nearest) + "（" + solfegeName(nearest) + "）</b>" + arrow +
+    '<div class="cents">' + scientificName(nearest) + "・" + solfegeName(nearest) + " / ガイド音とのずれ " +
     (diffCents >= 0 ? "+" : "") + diffCents + "セント" +
     (octaveOff ? "（1オクターブずれてるよ）" : "") + "</div>";
 
