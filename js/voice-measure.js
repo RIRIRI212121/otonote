@@ -1,7 +1,9 @@
 // オトノート 歌声測定（ガイド音に合わせて歌い、音域を測る）
 // デモ（demo-voice.html）で確定した方式を本体用に移植したもの:
 // - 性別で開始音を変える（男性mid1G=55 / 女性mid2C=60 / 答えないmid1A=57）
-// - 1音（全音）ずつ進み、出せなかったら半音手前を1回だけ確認して限界を確定
+// - 出す音は自然音（ド・レ・ミ・ファ・ソ・ラ・シ、白鍵）だけ。
+//   自然音を1つずつ進み、出せなかったら直前に出せた自然音が限界
+//   （シャープの音は馴染みがなく出しにくいため、半音確認はしない）
 // - ガイド音はWAV blob方式（iPhoneの消音スイッチでも鳴る）
 // - 判定は±50セント以内を0.5秒安定。録音は端末内だけで処理し、どこにも送らない
 (function (global) {
@@ -63,16 +65,30 @@
   var START_NOTES = { male: 55, female: 60, other: 57 };
   var GENDER_LABELS = { male: "男性", female: "女性", other: "答えない" };
 
-  // 最初に聞くプレビュー: 開始音から1音（全音）ずつ5音
+  // 自然音（白鍵）かどうか。測定で出す音は自然音だけにする
+  var NATURAL_PCS = { 0: 1, 2: 1, 4: 1, 5: 1, 7: 1, 9: 1, 11: 1 };
+  function isNatural(midi) { return !!NATURAL_PCS[((midi % 12) + 12) % 12]; }
+  // dir方向の次の自然音（midi自身が自然音でも、必ず1つ進んだ音を返す）
+  function nextNatural(midi, dir) {
+    var m = midi + (dir > 0 ? 1 : -1);
+    while (!isNatural(m)) m += (dir > 0 ? 1 : -1);
+    return m;
+  }
+  // その音以下で一番近い自然音（余裕の目安を自然音に寄せる用）
+  function floorNatural(midi) { return isNatural(midi) ? midi : nextNatural(midi, -1); }
+
+  // 最初に聞くプレビュー: 開始音から自然音を1つずつ5音
   function previewNotes(gender) {
-    var start = START_NOTES[gender] || START_NOTES.other;
-    return [start, start + 2, start + 4, start + 6, start + 8];
+    var notes = [START_NOTES[gender] || START_NOTES.other];
+    while (notes.length < 5) notes.push(nextNatural(notes[notes.length - 1], 1));
+    return notes;
   }
 
   // 測定結果 -> 登録用プロフィール。測れなかった項目は今の設定を引き継ぐ
   function resultToProfile(results, current) {
     var limit = results.chestHigh != null ? results.chestHigh : current.chestLimit;
-    var comfort = results.chestHigh != null ? limit - 2 : current.chestHigh;
+    // 余裕の目安は限界の2半音下を基準に、自然音へ寄せて表示する
+    var comfort = results.chestHigh != null ? floorNatural(limit - 2) : current.chestHigh;
     var low = results.chestLow != null ? results.chestLow : current.chestLow;
     if (comfort < low) comfort = low;
     if (limit < comfort) limit = comfort;
@@ -96,7 +112,7 @@
     var phases = [];
     var st = {
       stream: null, audioCtx: null, analyser: null, raf: null,
-      phaseIdx: 0, current: 57, confirming: false, lastPassed: null,
+      phaseIdx: 0, current: 57, lastPassed: null,
       results: {}, passedList: [], draft: null, registered: false,
       listening: false, matchSince: null, busy: false,
       listenSince: null, lastVoiceAt: null, previewing: false
@@ -253,7 +269,7 @@
       var start = START_NOTES[gender];
       phases = [
         { key: "chestHigh", label: "① 地声・高い方", hint: "地声で", start: start, dir: 1, limit: 84 },
-        { key: "chestLow", label: "② 地声・低い方", hint: "地声で", start: start - 1, dir: -1, limit: 36 },
+        { key: "chestLow", label: "② 地声・低い方", hint: "地声で", start: nextNatural(start, -1), dir: -1, limit: 36 },
         { key: "falsetto", label: "③ 裏声・高い方", hint: "裏声で", start: null, dir: 1, limit: 88 }
       ];
     }
@@ -261,11 +277,10 @@
       st.phaseIdx = idx;
       var ph = phases[idx];
       if (ph.key === "falsetto") {
-        var base = st.results.chestHigh != null ? st.results.chestHigh + 1 : 65;
-        ph.start = Math.max(62, base);
+        // 地声限界の次の自然音から（測れなかったらファ=65から）
+        ph.start = st.results.chestHigh != null ? nextNatural(st.results.chestHigh, 1) : 65;
       }
       st.current = ph.start;
-      st.confirming = false;
       st.lastPassed = null;
       st.passedList = [];
       $("vm-phase-label").textContent = ph.label + "（" + ph.hint + "歌ってね）";
@@ -274,8 +289,7 @@
     }
     function presentNote() {
       var midi = st.current;
-      $("vm-stage-label").textContent = st.confirming ?
-        "限界を確認中（半音手前を1回だけ確認するよ）" : "1音ずつ進んでるよ";
+      $("vm-stage-label").textContent = "ド・レ・ミの音だけ、1つずつ進んでるよ";
       $("vm-guide-name").textContent = L.karaokeName(midi);
       $("vm-guide-sci").textContent = L.scientificName(midi) + "・" + solfegeName(midi);
       $("vm-match-meter").style.width = "0%";
@@ -322,12 +336,11 @@
       $("vm-voice-hint").textContent = "";
       $("vm-match-meter").style.width = "100%";
       var ph = phases[st.phaseIdx];
-      var wasConfirming = st.confirming;
-      var next = st.current + ph.dir * 2; // 1音（全音）ずつ進む
+      var next = nextNatural(st.current, ph.dir); // 自然音を1つずつ進む
       setTimeout(function () {
         st.busy = false;
         if (!st.stream) return;
-        if (wasConfirming || (ph.dir > 0 && next > ph.limit) || (ph.dir < 0 && next < ph.limit)) {
+        if ((ph.dir > 0 && next > ph.limit) || (ph.dir < 0 && next < ph.limit)) {
           endPhase();
         } else {
           st.current = next;
@@ -340,19 +353,12 @@
       st.listening = false;
       st.matchSince = null;
       $("vm-match-meter").style.width = "0%";
-      var ph = phases[st.phaseIdx];
       st.busy = true;
-      if (st.confirming) {
-        setStatus(reason + " 限界は" +
-          (st.lastPassed != null ? L.karaokeName(st.lastPassed) : "測れへんかった") +
-          "みたい。次へ進むね。");
-        setTimeout(function () { st.busy = false; if (st.stream) endPhase(); }, 1200);
-      } else {
-        st.confirming = true;
-        st.current = st.current - ph.dir;
-        setStatus(reason + " 半音手前だけ確認してみよ。");
-        setTimeout(function () { st.busy = false; if (st.stream) presentNote(); }, 1100);
-      }
+      // 半音確認はしない（シャープが出るため）。直前に出せた自然音が限界
+      setStatus(reason + " 限界は" +
+        (st.lastPassed != null ? L.karaokeName(st.lastPassed) + "（" + solfegeName(st.lastPassed) + "）" : "測れへんかった") +
+        "みたい。次へ進むね。");
+      setTimeout(function () { st.busy = false; if (st.stream) endPhase(); }, 1200);
     }
     function endPhase() {
       var ph = phases[st.phaseIdx];
@@ -364,7 +370,7 @@
     // ---------- 結果・登録 ----------
     var RESULT_FIELDS = [
       { key: "chestLow", label: "地声・最低音" },
-      { key: "chestHigh", label: "地声・余裕の目安（限界の2つ下）" },
+      { key: "chestHigh", label: "地声・余裕の目安（限界より少し下）" },
       { key: "chestLimit", label: "地声・最高音（限界）" },
       { key: "falsettoHigh", label: "裏声・最高音" }
     ];
@@ -564,6 +570,8 @@
     detectPitch: detectPitch,
     solfegeName: solfegeName,
     START_NOTES: START_NOTES,
+    isNatural: isNatural,
+    nextNatural: nextNatural,
     previewNotes: previewNotes,
     resultToProfile: resultToProfile,
     createController: createController

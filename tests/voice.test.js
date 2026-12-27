@@ -2,24 +2,44 @@
 const assert = require("assert");
 const V = require("../js/voice-measure.js");
 
-// 性別ごとの開始音と、最初に聞くプレビュー（1音ずつ5音）
-assert.strictEqual(V.START_NOTES.male, 55); // mid1G
-assert.strictEqual(V.START_NOTES.female, 60); // mid2C
-assert.strictEqual(V.START_NOTES.other, 57); // mid1A
-assert.deepStrictEqual(V.previewNotes("male"), [55, 57, 59, 61, 63]);
-assert.deepStrictEqual(V.previewNotes("female"), [60, 62, 64, 66, 68]);
-assert.deepStrictEqual(V.previewNotes("other"), [57, 59, 61, 63, 65]);
+// 性別ごとの開始音と、最初に聞くプレビュー（自然音を1つずつ5音）
+assert.strictEqual(V.START_NOTES.male, 55); // mid1G・ソ
+assert.strictEqual(V.START_NOTES.female, 60); // mid2C・ド
+assert.strictEqual(V.START_NOTES.other, 57); // mid1A・ラ
+assert.deepStrictEqual(V.previewNotes("male"), [55, 57, 59, 60, 62]); // ソ→ラ→シ→ド→レ
+assert.deepStrictEqual(V.previewNotes("female"), [60, 62, 64, 65, 67]); // ド→レ→ミ→ファ→ソ
+assert.deepStrictEqual(V.previewNotes("other"), [57, 59, 60, 62, 64]); // ラ→シ→ド→レ→ミ
+
+// 自然音だけ進む（シャープ/フラットは出さない）
+assert.strictEqual(V.isNatural(55), true);
+assert.strictEqual(V.isNatural(56), false); // ソ#
+assert.strictEqual(V.nextNatural(59, 1), 60); // シ→ド
+assert.strictEqual(V.nextNatural(64, 1), 65); // ミ→ファ
+assert.strictEqual(V.nextNatural(60, -1), 59); // ド→シ
+assert.strictEqual(V.nextNatural(55, -1), 53); // ソ→ファ（低い方の開始音）
+assert.strictEqual(V.nextNatural(57, -1), 55); // ラ→ソ
+// 開始音から上下にたどっても自然音しか出ない
+["male", "female", "other"].forEach((g) => {
+  let m = V.START_NOTES[g];
+  for (let i = 0; i < 20; i++) { m = V.nextNatural(m, 1); assert.ok(V.isNatural(m), `up ${m}`); }
+  m = V.START_NOTES[g];
+  for (let i = 0; i < 20; i++) { m = V.nextNatural(m, -1); assert.ok(V.isNatural(m), `down ${m}`); }
+});
 
 // 音階名
 assert.strictEqual(V.solfegeName(55), "ソ");
 assert.strictEqual(V.solfegeName(60), "ド");
 assert.strictEqual(V.solfegeName(61), "ド#");
 
-// 測定結果 -> プロフィール（余裕上限は限界-2、測れなかった項目は今の設定を引き継ぐ）
+// 測定結果 -> プロフィール（余裕上限は限界-2を自然音に寄せる、測れなかった項目は今の設定を引き継ぐ）
 const current = { chestLow: 47, chestHigh: 67, chestLimit: 69, falsettoHigh: 72 };
 assert.deepStrictEqual(
-  V.resultToProfile({ chestLow: 46, chestHigh: 69, falsetto: 74 }, current),
-  { chestLow: 46, chestHigh: 67, chestLimit: 69, falsettoHigh: 74 }
+  V.resultToProfile({ chestLow: 47, chestHigh: 69, falsetto: 74 }, current),
+  { chestLow: 47, chestHigh: 67, chestLimit: 69, falsettoHigh: 74 }
+);
+// 限界がド(72)なら余裕の目安はラ#(70)ではなくラ(69)
+assert.strictEqual(
+  V.resultToProfile({ chestLow: 47, chestHigh: 72, falsetto: 76 }, current).chestHigh, 69
 );
 assert.deepStrictEqual(
   V.resultToProfile({ chestLow: null, chestHigh: null, falsetto: null }, current),
