@@ -26,7 +26,18 @@
   .guide-note .sci{font-size:1.2rem; color:var(--muted); font-weight:600;}
   .status{min-height:1.6em; font-size:1rem; margin:8px 0 2px;}
   .status.ok{color:var(--easy); font-weight:800;}
-  .meter{height:12px; background:#efe9dc; border-radius:6px; overflow:hidden; margin:10px 0 4px;}
+  .level-wrap{margin:12px 0 2px;}
+  .level-label{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;}
+  .level{height:18px;background:#efe9dc;border-radius:9px;overflow:hidden;}
+  .level>div{height:100%;width:0%;background:linear-gradient(90deg,#2e9e6b 60%,#e09a26 85%,#e2603f);border-radius:9px;transition:width .05s linear;}
+  .detected{font-size:1.4rem !important;font-weight:700;min-height:2em;}
+  .detected b{font-size:2.2rem !important;}
+  .detected.low{color:#2b6cb0;} .detected.high{color:#c53030;} .detected.match{color:var(--easy);}
+  .hint{font-size:.95rem;color:#b0552f;min-height:1.5em;font-weight:700;}
+  .pass-pop{font-size:2rem;font-weight:800;color:var(--easy);text-align:center;min-height:1.4em;}
+  .vol{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.9rem;color:var(--muted);}
+  .vol input{flex:1;height:32px;}
+  .meter{height:24px; background:#efe9dc; border-radius:6px; overflow:hidden; margin:10px 0 4px;}
   .meter>div{height:100%; width:0%; background:var(--easy); border-radius:6px; transition:width .08s linear;}
   .detected{font-size:1.05rem; min-height:1.6em;}
   .detected b{font-size:1.3rem;}
@@ -74,8 +85,15 @@
     <div class="guide-label">この音を歌ってみて</div>
     <div class="guide-note"><span id="guide-name">mid2C</span> <span class="sci" id="guide-sci">C4</span></div>
     <div class="status" id="status">ガイド音を聞いてね…</div>
-    <div class="meter"><div id="match-meter"></div></div>
+    <div class="level-wrap">
+      <div class="level-label"><span>🎤 マイクの音量（声を出すと動くよ）</span><span id="level-text"></span></div>
+      <div class="level"><div id="level-meter"></div></div>
+    </div>
     <div class="detected" id="detected">あなたの声：—</div>
+    <div class="hint" id="voice-hint"></div>
+    <div class="pass-pop" id="pass-pop"></div>
+    <div class="meter"><div id="match-meter"></div></div>
+    <div class="vol"><span>🔈 ガイド音の音量</span><input type="range" id="vol" min="10" max="100" value="100"><span>🔊</span></div>
     <div class="row">
       <button id="btn-replay">🔊 もう一度聞く</button>
       <button id="btn-cant">出せない</button>
@@ -176,7 +194,7 @@ var toneCache = {};
 function toneUrl(midi){
   if (toneCache[midi]) return toneCache[midi];
   var freq = midiToFreq(midi);
-  var rate = 22050, seconds = 1.2, n = Math.floor(rate * seconds);
+  var rate = 22050, seconds = 1.5, n = Math.floor(rate * seconds);
   var buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
   function wstr(off, str){ for (var i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); }
   wstr(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); wstr(8, "WAVEfmt ");
@@ -184,13 +202,20 @@ function toneUrl(midi){
   v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
   v.setUint16(32, 2, true); v.setUint16(34, 16, true);
   wstr(36, "data"); v.setUint32(40, n * 2, true);
+  var samples = new Float32Array(n), peak = 0;
   for (var i = 0; i < n; i++){
     var t = i / rate;
-    var env = Math.exp(-3 * t);
-    var sample = (Math.sin(2 * Math.PI * freq * t) * 0.75 +
-                  Math.sin(4 * Math.PI * freq * t) * 0.20 +
-                  Math.sin(6 * Math.PI * freq * t) * 0.05) * env;
-    v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
+    var attack = Math.min(1, t / 0.01);
+    var env = attack * (0.55 + 0.45 * Math.exp(-1.2 * t));
+    samples[i] = (Math.sin(2 * Math.PI * freq * t) * 0.62 +
+                  Math.sin(4 * Math.PI * freq * t) * 0.24 +
+                  Math.sin(6 * Math.PI * freq * t) * 0.09 +
+                  Math.sin(8 * Math.PI * freq * t) * 0.05) * env;
+    if (Math.abs(samples[i]) > peak) peak = Math.abs(samples[i]);
+  }
+  var gain = peak > 0 ? 0.95 / peak : 1; /* クリッピングしない範囲で最大音量に正規化 */
+  for (var i = 0; i < n; i++){
+    v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i] * gain)) * 32767, true);
   }
   var url = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
   toneCache[midi] = url;
@@ -207,7 +232,7 @@ var state = {
   stream: null, audioCtx: null, analyser: null, raf: null,
   phaseIdx: 0, current: 60, misses: 0, lastPassed: null,
   results: {}, passedList: [],
-  listening: false, matchSince: null, busy: false
+  listening: false, matchSince: null, busy: false, listenSince: null, lastVoiceAt: null
 };
 var $ = function(id){ return document.getElementById(id); };
 
@@ -244,6 +269,9 @@ function presentNote(){
   $("guide-sci").textContent = scientificName(midi);
   $("match-meter").style.width = "0%";
   $("detected").innerHTML = "あなたの声：—";
+  $("detected").className = "detected";
+  $("pass-pop").textContent = "";
+  $("voice-hint").textContent = "";
   state.matchSince = null;
   state.listening = false;
   setStatus("ガイド音を聞いてね…");
@@ -255,11 +283,14 @@ function playGuide(midi){
   state.matchSince = null;
   try {
     var audio = new Audio(toneUrl(midi));
+    audio.volume = Math.max(0.1, Math.min(1, ($("vol").value || 100) / 100));
     var done = function(){
       /* スピーカーの残響を拾わないよう少し待ってから判定開始 */
       setTimeout(function(){
         if (state.current === midi && !$("screen-measure").classList.contains("hidden")){
           state.listening = true;
+          state.listenSince = performance.now();
+          state.lastVoiceAt = null;
           setStatus("同じ高さで歌ってみて 🎤");
         }
       }, 350);
@@ -267,9 +298,11 @@ function playGuide(midi){
     audio.onended = done;
     var p = audio.play();
     if (p && p.catch) p.catch(function(){ done(); });
-    setTimeout(function(){ if (!state.listening) done(); }, 2200); /* 念のための保険 */
+    setTimeout(function(){ if (!state.listening) done(); }, 2600); /* 念のための保険 */
   } catch (e) {
     state.listening = true;
+    state.listenSince = performance.now();
+    state.lastVoiceAt = null;
     setStatus("同じ高さで歌ってみて 🎤");
   }
 }
@@ -289,6 +322,8 @@ function onPass(){
   state.misses = 0;
   renderPassed();
   setStatus("出せた！ " + karaokeName(state.current) + " ✓", true);
+  $("pass-pop").textContent = "🎉 出せた！";
+  $("voice-hint").textContent = "";
   $("match-meter").style.width = "100%";
   var ph = PHASES[state.phaseIdx];
   var next = state.current + ph.step;
@@ -354,24 +389,42 @@ function loop(){
   if (!state.analyser) return;
   var buf = new Float32Array(state.analyser.fftSize);
   state.analyser.getFloatTimeDomainData(buf);
+  var rms = 0;
+  for (var i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / buf.length);
+  var levelPct = Math.min(100, Math.round(rms * 400));
+  $("level-meter").style.width = levelPct + "%";
+  $("level-text").textContent = rms < 0.01 ? "聞こえてへん" : rms < 0.04 ? "小さい" : "拾えてる！";
   var freq = detectPitch(buf, state.audioCtx.sampleRate);
   if (!state.listening || state.busy) return;
 
   if (freq <= 0){
     $("detected").innerHTML = "あなたの声：—";
+    $("detected").className = "detected";
     state.matchSince = null;
     $("match-meter").style.width = "0%";
+    if (state.listenSince && performance.now() - state.listenSince > 1800 &&
+        (!state.lastVoiceAt || performance.now() - state.lastVoiceAt > 1800)){
+      $("voice-hint").textContent = "声が聞こえていません。もう少し大きく歌ってみて 🎤";
+    }
     return;
   }
+  state.lastVoiceAt = performance.now();
+  $("voice-hint").textContent = "";
   var midiFloat = freqToMidiFloat(freq);
   var nearest = Math.round(midiFloat);
   var cents = Math.round((midiFloat - nearest) * 100);
   var diffCents = Math.round((midiFloat - state.current) * 100);
   var octaveOff = Math.abs(Math.abs(diffCents) - 1200) <= 50;
-  $("detected").innerHTML = "あなたの声：<b>" + karaokeName(nearest) + "</b> " +
-    '<span class="cents">' + scientificName(nearest) + " / " +
-    (cents >= 0 ? "+" : "") + cents + "セント" +
-    (octaveOff ? "（1オクターブずれてるよ）" : "") + "</span>";
+  var cls = "detected", arrow = "";
+  if (Math.abs(diffCents) <= 50){ cls += " match"; arrow = " ✓ 合ってる！そのまま"; }
+  else if (diffCents < 0){ cls += " low"; arrow = " ⬆ もっと高く"; }
+  else { cls += " high"; arrow = " ⬇ もっと低く"; }
+  $("detected").className = cls;
+  $("detected").innerHTML = "あなたの声：<b>" + karaokeName(nearest) + "</b>" + arrow +
+    '<div class="cents">' + scientificName(nearest) + " / ガイド音とのずれ " +
+    (diffCents >= 0 ? "+" : "") + diffCents + "セント" +
+    (octaveOff ? "（1オクターブずれてるよ）" : "") + "</div>";
 
   if (Math.abs(diffCents) <= 50){
     var now = performance.now();
