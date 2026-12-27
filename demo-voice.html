@@ -77,8 +77,8 @@
   <section id="screen-start" class="card">
     <p class="note" style="margin-top:0">
       流れは3つ。<b>①地声で高い方</b> → <b>②地声で低い方</b> → <b>③裏声で高い方</b>。<br>
-      真ん中あたりの音から半音ずつ動いていくから、「一番高い声出して」みたいな無理はしなくて大丈夫。
-      出せへん音が2回続いたら、そこが限界として次へ進むよ。<br>
+      真ん中あたりの音から1音ずつ動いていくから、「一番高い声出して」みたいな無理はしなくて大丈夫。
+      出せへん音があったら、その半音手前だけ確認して限界を決めるよ。<br>
       スピーカーのガイド音をマイクが拾わへんよう、<b>イヤホンがあると正確</b>。なくても、ガイド音が終わってから歌えば大丈夫。
     </p>
     <div class="gender-label">性別（開始音の目安に使うよ）</div>
@@ -95,6 +95,7 @@
   <!-- 測定 -->
   <section id="screen-measure" class="card hidden">
     <div class="phase" id="phase-label">① 地声・高い方</div>
+    <div class="note" id="stage-label">1音ずつ進んでるよ</div>
     <div class="guide-label">この音を歌ってみて</div>
     <div class="guide-note"><span id="guide-name">mid2C</span> <span class="sci" id="guide-sci">C4</span></div>
     <div class="status" id="status">ガイド音を聞いてね…</div>
@@ -243,9 +244,9 @@ var START_NOTES = { male: 55, female: 60, unspecified: 57 };
 var GENDER_LABELS = { male: "男性", female: "女性", unspecified: "答えない" };
 var selectedGender = "unspecified";
 var PHASES = [
-  { key: "chestHigh", label: "① 地声・高い方", hint: "地声で", start: 57, step: +1, limit: 84 },
-  { key: "chestLow",  label: "② 地声・低い方", hint: "地声で", start: 56, step: -1, limit: 36 },
-  { key: "falsetto",  label: "③ 裏声・高い方", hint: "裏声で", start: null, step: +1, limit: 88 }
+  { key: "chestHigh", label: "① 地声・高い方", hint: "地声で", start: 57, dir: +1, limit: 84 },
+  { key: "chestLow",  label: "② 地声・低い方", hint: "地声で", start: 56, dir: -1, limit: 36 },
+  { key: "falsetto",  label: "③ 裏声・高い方", hint: "裏声で", start: null, dir: +1, limit: 88 }
 ];
 function applyGenderStart(){
   var start = START_NOTES[selectedGender];
@@ -263,7 +264,7 @@ function renderGender(){
 }
 var state = {
   stream: null, audioCtx: null, analyser: null, raf: null,
-  phaseIdx: 0, current: 60, misses: 0, lastPassed: null,
+  phaseIdx: 0, current: 60, confirming: false, lastPassed: null,
   results: {}, passedList: [],
   listening: false, matchSince: null, busy: false, listenSince: null, lastVoiceAt: null
 };
@@ -288,7 +289,7 @@ function startPhase(idx){
     ph.start = Math.max(62, base);
   }
   state.current = ph.start;
-  state.misses = 0;
+  state.confirming = false;
   state.lastPassed = null;
   state.passedList = [];
   $("phase-label").textContent = ph.label + "（" + ph.hint + "歌ってね）";
@@ -298,6 +299,8 @@ function startPhase(idx){
 
 function presentNote(){
   var midi = state.current;
+  $("stage-label").textContent = state.confirming ?
+    "限界を確認中（半音手前を1回だけ確認するよ）" : "1音ずつ進んでるよ";
   $("guide-name").textContent = karaokeName(midi);
   $("guide-sci").textContent = scientificName(midi) + "・" + solfegeName(midi);
   $("match-meter").style.width = "0%";
@@ -352,17 +355,17 @@ function onPass(){
   state.listening = false;
   state.lastPassed = state.current;
   state.passedList.push(state.current);
-  state.misses = 0;
   renderPassed();
   setStatus("出せた！ " + karaokeName(state.current) + " ✓", true);
   $("pass-pop").textContent = "🎉 出せた！";
   $("voice-hint").textContent = "";
   $("match-meter").style.width = "100%";
   var ph = PHASES[state.phaseIdx];
-  var next = state.current + ph.step;
+  var wasConfirming = state.confirming;
+  var next = state.current + ph.dir * 2; /* 1音（全音）ずつ進む */
   setTimeout(function(){
     state.busy = false;
-    if ((ph.step > 0 && next > ph.limit) || (ph.step < 0 && next < ph.limit)){
+    if (wasConfirming || (ph.dir > 0 && next > ph.limit) || (ph.dir < 0 && next < ph.limit)){
       endPhase();
     } else {
       state.current = next;
@@ -373,17 +376,23 @@ function onPass(){
 
 function onMiss(reason){
   if (state.busy) return;
-  state.misses++;
   state.listening = false;
   state.matchSince = null;
   $("match-meter").style.width = "0%";
-  if (state.misses >= 2){
-    setStatus(reason + " ここが限界みたい。次へ進むね。");
-    state.busy = true;
+  var ph = PHASES[state.phaseIdx];
+  state.busy = true;
+  if (state.confirming){
+    /* 半音手前も出せなかった → 直前に出せた音が限界 */
+    setStatus(reason + " 限界は" +
+      (state.lastPassed != null ? karaokeName(state.lastPassed) : "測れへんかった") +
+      "みたい。次へ進むね。");
     setTimeout(function(){ state.busy = false; endPhase(); }, 1200);
   } else {
-    setStatus(reason + " もう一回だけ試してみよ。");
-    setTimeout(function(){ presentNote(); }, 1100);
+    /* 1音ステップで出せなかった → 半音手前（直前に出せた音の半音先）を1回だけ確認 */
+    state.confirming = true;
+    state.current = state.current - ph.dir;
+    setStatus(reason + " 半音手前だけ確認してみよ。");
+    setTimeout(function(){ state.busy = false; presentNote(); }, 1100);
   }
 }
 
@@ -430,6 +439,10 @@ function loop(){
   $("level-text").textContent = rms < 0.01 ? "聞こえてへん" : rms < 0.04 ? "小さい" : "拾えてる！";
   var freq = detectPitch(buf, state.audioCtx.sampleRate);
   if (!state.listening || state.busy) return;
+  if (state.listenSince && performance.now() - state.listenSince > 15000){
+    onMiss("なかなか合わへんかったね。");
+    return;
+  }
 
   if (freq <= 0){
     $("detected").innerHTML = "あなたの声：—";
