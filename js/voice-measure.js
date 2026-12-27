@@ -139,17 +139,58 @@
       var el = $("vm-vol");
       return Math.max(0.1, Math.min(1, ((el && el.value) || 100) / 100));
     }
-    function playTone(midi, seconds, onDone) {
+    // iPhone Safariは、ユーザー操作の流れで一度再生できたaudio要素なら
+    // その後の自動再生（音が進んだ時のガイド音）も許可する。逆に毎回
+    // new Audio()すると操作起点でない再生として弾かれることがある。
+    // そのため要素は1つだけ作って使い回し、操作のタイミングで解錠する。
+    var sharedAudio = null;
+    var playSeq = 0;
+    function getAudio() {
+      if (!sharedAudio) {
+        sharedAudio = new Audio();
+        sharedAudio.preload = "auto";
+      }
+      return sharedAudio;
+    }
+    // ボタン操作（測定開始・プレビュー・もう一度聞く）の最中に呼ぶ。
+    // 無音を一瞬鳴らして要素を解錠し、以降の自動再生を通す。
+    function unlockAudio() {
       try {
-        var audio = new Audio(toneUrl(midi, seconds));
+        var audio = getAudio();
+        if (audio.dataset.unlocked) return;
+        audio.src = toneUrl(69, 0.05);
+        audio.volume = 0;
+        var p = audio.play();
+        function mark() {
+          audio.dataset.unlocked = "1";
+          try { audio.pause(); } catch (e) {}
+        }
+        if (p && p.then) p.then(mark).catch(function () {});
+        else mark();
+      } catch (e) {}
+    }
+    function playTone(midi, seconds, onDone, onFail) {
+      var seq = ++playSeq;
+      try {
+        var audio = getAudio();
+        try { audio.pause(); } catch (e) {}
+        audio.src = toneUrl(midi, seconds);
         audio.volume = volume();
         var fired = false;
-        function done() { if (!fired) { fired = true; if (onDone) onDone(); } }
+        function done() {
+          if (!fired && seq === playSeq) { fired = true; if (onDone) onDone(); }
+        }
         audio.onended = done;
         var p = audio.play();
-        if (p && p.catch) p.catch(done);
+        if (p && p.then) {
+          p.then(function () { audio.dataset.unlocked = "1"; })
+           .catch(function () { if (onFail) onFail(); done(); });
+        } else if (p && p.catch) {
+          p.catch(function () { if (onFail) onFail(); done(); });
+        }
         setTimeout(done, seconds * 1000 + 1100); // 保険
       } catch (e) {
+        if (onFail) onFail();
         if (onDone) onDone();
       }
     }
@@ -184,6 +225,7 @@
 
     // 最初に1音ずつ音を出すプレビュー
     function playPreview() {
+      unlockAudio();
       if (st.previewing) return;
       st.previewing = true;
       var notes = previewNotes(gender);
@@ -259,6 +301,9 @@
             setStatus("同じ高さで歌ってみて 🎤");
           }
         }, 350);
+      }, function () {
+        // 自動再生が弾かれたら手動導線を案内（判定自体はそのまま始まる）
+        setStatus("ガイド音を自動で鳴らせへんかった。「🔊 もう一度聞く」を押してみて");
       });
     }
     function renderPassed() {
@@ -426,6 +471,8 @@
     }
     // タブ/方式を離れたらマイクを止めてスタート画面に戻す
     function stop() {
+      playSeq++; // 鳴りかけのガイド音の完了コールバックを無効化
+      if (sharedAudio) { try { sharedAudio.pause(); } catch (e) {} }
       stopMic();
       st.busy = false;
       st.registered = false;
@@ -435,6 +482,7 @@
     }
 
     function start() {
+      unlockAudio(); // ボタン操作の流れで解錠し、以降の自動ガイド音を通す
       var err = $("vm-mic-error");
       err.hidden = true;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -480,6 +528,7 @@
       $("vm-start-btn").addEventListener("click", start);
       $("vm-again-btn").addEventListener("click", function () { show("vm-screen-start"); });
       $("vm-replay-btn").addEventListener("click", function () {
+        unlockAudio();
         if (!st.busy) playGuide(st.current);
       });
       $("vm-cant-btn").addEventListener("click", function () { onMiss("出せへんかったね。"); });
