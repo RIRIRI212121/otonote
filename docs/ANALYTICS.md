@@ -9,7 +9,7 @@
 
 | イベント | 意味 | 主なパラメータ |
 |---|---|---|
-| onboarding_start | 初回設定の開始 | entry: first / redo |
+| onboarding_start | 初回設定の開始 | entry: first / redo / fresh（?fresh=1お試しモード） |
 | onboarding_complete | 初回設定の完了 | method: ratings / preset / skip, rated_count |
 | range_estimate | 曲評価から音域推定を実行 | rated_count |
 | voice_measure_start | 歌声測定を開始（マイク許可後） | - |
@@ -30,6 +30,8 @@
 | contact_form_click | お問い合わせ／曲追加リクエストフォームを開く | source: settings / mynote / recommend_no_results / mynote_no_results |
 | install_click | ホーム画面追加ボタン | - |
 | transfer_qr_create | 引き継ぎQR作成 | - |
+
+`?fresh=1`（初期状態で試せるお試しモード、保存されない）で開いた場合、全カスタムイベントに `fresh_mode: 1` が付く。通常利用の集計からは除外して読む。
 
 読み方: page_view → onboarding_start → onboarding_complete が新規ユーザーのファネル。
 song_rating / note_save が「使われている」証拠、search_no_results が曲追加の優先順位の材料になる。

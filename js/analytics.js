@@ -11,10 +11,19 @@
   var searchSent = {};
   var onceSent = {};
 
+  // ?fresh=1（お試しモード）の計測を通常利用と分けられるようにする
+  var freshMode = false;
+  try {
+    freshMode = !!global.location &&
+      new URLSearchParams(global.location.search).get("fresh") === "1";
+  } catch (e) {}
+
   function track(name, params) {
     try {
       if (typeof global.gtag === "function") {
-        global.gtag("event", name, params || {});
+        var p = params || {};
+        if (freshMode) p = Object.assign({}, p, { fresh_mode: 1 });
+        global.gtag("event", name, p);
       }
     } catch (e) { /* 計測失敗でアプリを止めない */ }
   }

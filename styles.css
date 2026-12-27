@@ -760,3 +760,13 @@ main { border-radius: var(--radius); margin-top: 14px; }
   .vm-result-row { flex-direction: column; align-items: flex-start; }
   .vm-guide-note { font-size: 2.5rem; }
 }
+
+/* ?fresh=1 お試しモードの表示（下部タブの上に小さく固定） */
+.fresh-badge {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 110; pointer-events: none;
+  background: rgba(60, 48, 32, 0.88); color: #fff;
+  font-size: 0.78rem; font-weight: 700;
+  padding: 5px 14px; border-radius: 999px; white-space: nowrap;
+}

@@ -34,10 +34,19 @@
   }
 
   // ---------- 状態（localStorageに保存） ----------
+  // ?fresh=1 はお試しモード: 初期状態で開き、保存は一切しない。
+  // 既存データ（otonote-v1 / otonote-onboarded / Cookie）には触らないので、
+  // 通常URLで開き直せば元のデータに戻る。
+  var FRESH = false;
+  try { FRESH = new URLSearchParams(location.search).get("fresh") === "1"; } catch (e) {}
   var DEFAULT_PROFILE = { chestLow: 47, chestHigh: 67, chestLimit: 69, falsettoHigh: 72 };
   var state = loadState();
 
+  function freshState() {
+    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], friends: [], gender: null, onboarded: false };
+  }
   function loadState() {
+    if (FRESH) return freshState();
     try {
       var raw = localStorage.getItem("otonote-v1");
       if (raw) {
@@ -53,9 +62,10 @@
         return s;
       }
     } catch (e) { /* 破損時は初期化 */ }
-    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], friends: [], gender: null, onboarded: false };
+    return freshState();
   }
   function saveState() {
+    if (FRESH) return; // お試しモードでは保存しない（既存データを壊さない）
     try { localStorage.setItem("otonote-v1", JSON.stringify(state)); } catch (e) {}
   }
 
@@ -1199,12 +1209,14 @@
     if (ob && ob.gender) state.gender = ob.gender;
     state.onboarded = true;
     saveState();
+    if (FRESH) return; // お試しモードでは完了フラグも残さない
     try { localStorage.setItem("otonote-onboarded", "1"); } catch (e) {}
     try {
       document.cookie = "otonote-onboarded=1; max-age=" + (60 * 60 * 24 * 365) + "; path=/; SameSite=Lax";
     } catch (e) {}
   }
   function hasHistory() {
+    if (FRESH) return !!state.onboarded; // お試しモードは常に初期状態から
     if (state.onboarded) return true;
     try { if (localStorage.getItem("otonote-onboarded")) return true; } catch (e) {}
     try { if (document.cookie.indexOf("otonote-onboarded=1") !== -1) return true; } catch (e) {}
@@ -1215,7 +1227,7 @@
   }
 
   function startOnboarding() {
-    A.track("onboarding_start", { entry: hasHistory() ? "redo" : "first" });
+    A.track("onboarding_start", { entry: FRESH ? "fresh" : (hasHistory() ? "redo" : "first") });
     var sheet = document.getElementById("settings-sheet");
     if (sheet) sheet.hidden = true;
     ob = { step: 1, gender: "other", aptitude: "normal", ratings: {} };
@@ -1528,7 +1540,7 @@
     });
   });
   // 引き継ぎリンクを開いたとき
-  var importCode = new URLSearchParams(location.search).get("import");
+  var importCode = FRESH ? null : new URLSearchParams(location.search).get("import");
   if (importCode) {
     decodeTransfer(importCode).then(function (json) {
       var incoming = JSON.parse(json);
@@ -1558,6 +1570,13 @@
     var contactLink = ev.target.closest(".contact-link");
     if (contactLink) A.track("contact_form_click", { source: contactLink.dataset.requestSource || "settings" });
   });
+
+  if (FRESH) {
+    var freshBadge = document.createElement("div");
+    freshBadge.className = "fresh-badge";
+    freshBadge.textContent = "お試しモード（保存されません）";
+    document.body.appendChild(freshBadge);
+  }
 
   renderAll();
   if (hasHistory()) { if (!state.onboarded) markOnboarded(); }
