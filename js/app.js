@@ -216,12 +216,15 @@
     "KAT-TUN": "カトゥーン かとぅーん",
     "DOMOTO": "ドウモト どうもと",
     "SKRYU": "スクリュ すくりゅ",
-    "Da-iCE": "ダイス だいす"
+    "Da-iCE": "ダイス だいす",
+    "SPYAIR": "スパイエアー すぱいえあー"
   };
   function songMatches(song, normalizedQuery) {
     if (!normalizedQuery) return true;
     var alias = ARTIST_ALIASES[song.artist] || "";
-    return normalizeText(song.title + song.artist + alias).indexOf(normalizedQuery) !== -1;
+    // 曲名のひらがな読みでも当たるようにする（追加条件のみ、既存検索は減らない）
+    var reading = (window.OTO_TITLE_READINGS || {})[song.title] || "";
+    return normalizeText(song.title + song.artist + alias + reading).indexOf(normalizedQuery) !== -1;
   }
 
   function rangeBarHtml(song) {
