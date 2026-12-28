@@ -2297,35 +2297,116 @@
       input.value = url;
       input.addEventListener("click", function () { input.select(); });
       area.appendChild(input);
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "primary-btn";
+      copyBtn.textContent = "引き継ぎリンクをコピー";
+      copyBtn.addEventListener("click", function () {
+        function done() { copyBtn.textContent = "コピーしました"; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, function () { input.select(); });
+        } else { input.select(); try { document.execCommand("copy"); done(); } catch (e) {} }
+      });
+      area.appendChild(copyBtn);
+      area.insertAdjacentHTML("beforeend",
+        '<p class="small">ホーム画面版へ引き継ぐ場合は、このリンクをコピーして、ホーム画面版の案内画面に貼り付けてください（QRをカメラで読むとSafariで開いてしまいます）。</p>');
     }).catch(function () {
       area.innerHTML = '<p class="small">作成に失敗しました。もう一度お試しください。</p>';
     });
   });
+  // 引き継ぎデータを取り込む（リンク経由・貼り付け経由共通）
+  function applyImport(code) {
+    return decodeTransfer(code).then(function (json) {
+      var incoming = JSON.parse(json);
+      if (!incoming || !incoming.profile) throw new Error("invalid");
+      if (!confirm("引き継ぎデータが見つかりました。この端末のデータを上書きして引き継ぎますか？")) return false;
+      state = incoming;
+      state.profile = Object.assign({}, DEFAULT_PROFILE, state.profile);
+      state.saved = state.saved || {};
+      state.calibration = state.calibration || {};
+      state.manualSongs = state.manualSongs || [];
+      state.favoriteArtists = state.favoriteArtists || [];
+      state.favBoostOff = state.favBoostOff || [];
+      state.profileTuneCooldown = state.profileTuneCooldown || {};
+      normalizeToday();
+      saveState();
+      markOnboarded();
+      renderAll();
+      alert("引き継ぎが完了しました。");
+      return true;
+    });
+  }
   // 引き継ぎリンクを開いたとき
   var importCode = FRESH ? null : new URLSearchParams(location.search).get("import");
   if (importCode) {
-    decodeTransfer(importCode).then(function (json) {
-      var incoming = JSON.parse(json);
-      if (!incoming || !incoming.profile) throw new Error("invalid");
-      if (confirm("引き継ぎデータが見つかりました。この端末のデータを上書きして引き継ぎますか？")) {
-        state = incoming;
-        state.profile = Object.assign({}, DEFAULT_PROFILE, state.profile);
-        state.saved = state.saved || {};
-        state.calibration = state.calibration || {};
-        state.manualSongs = state.manualSongs || [];
-        state.favoriteArtists = state.favoriteArtists || [];
-        state.favBoostOff = state.favBoostOff || [];
-        state.profileTuneCooldown = state.profileTuneCooldown || {};
-        normalizeToday();
-        saveState();
-        markOnboarded();
-        renderAll();
-        alert("引き継ぎが完了しました。");
-      }
-      history.replaceState(null, "", location.pathname);
-    }).catch(function () {
+    applyImport(importCode).catch(function () {
       alert("引き継ぎデータを読み取れませんでした。");
+    }).then(function () {
       history.replaceState(null, "", location.pathname);
+    });
+  }
+
+  // ---------- ホーム画面版で初めて開いた時のデータ引き継ぎ案内 ----------
+  // iOSではSafariとホーム画面版（standalone）でlocalStorageが別になるため、
+  // ホーム画面版の初回はデータが空に見える。その時に引き継ぎ方法を案内する。
+  function isStandalone() {
+    try {
+      return window.matchMedia("(display-mode: standalone)").matches || !!navigator.standalone;
+    } catch (e) { return false; }
+  }
+  function shouldShowTransferGuide() {
+    if (FRESH || importCode) return false;
+    if (!isStandalone()) return false;
+    if (hasHistory()) return false; // データがあるユーザーには出さない
+    try { if (localStorage.getItem("otonote-transfer-guide-dismissed")) return false; } catch (e) {}
+    return true;
+  }
+  function showTransferGuide() {
+    var box = document.getElementById("onboarding");
+    if (!box) { startOnboarding(); return; }
+    A.track("transfer_guide_show", {});
+    box.hidden = false;
+    box.innerHTML = '<div class="ob-card">' +
+      '<div class="ob-emoji">🏠</div>' +
+      '<h2 class="ob-title">ホーム画面版へようこそ</h2>' +
+      '<p class="ob-text">Safariでオトノートを使っていた人は、登録した曲や音域をここに引き継げます（ホーム画面版はSafariとデータの保存場所が別なため、最初は空に見えます）。</p>' +
+      '<p class="ob-text"><b>引き継ぎ方</b><br>' +
+      '1. Safariでオトノートを開く<br>' +
+      '2. 設定の「引き継ぎQRコードを作る」を押す<br>' +
+      '3. 「引き継ぎリンクをコピー」を押す<br>' +
+      '4. この画面に戻って、下にリンクを貼り付ける</p>' +
+      '<p class="ob-text"><small>※QRコードをカメラで読み取るとSafariで開いてしまうため、リンクの貼り付けが確実です。</small></p>' +
+      '<input id="transfer-paste" class="qr-link" type="text" placeholder="引き継ぎリンクをここに貼り付け" autocomplete="off">' +
+      '<button class="primary-btn ob-main-btn" id="transfer-paste-btn">引き継ぐ</button>' +
+      '<p class="ob-text" id="transfer-paste-msg" hidden></p>' +
+      '<button class="ob-skip" id="transfer-guide-new">引き継がず、新しく始める</button>' +
+      '</div>';
+    box.scrollTop = 0;
+    document.getElementById("transfer-guide-new").addEventListener("click", function () {
+      try { localStorage.setItem("otonote-transfer-guide-dismissed", "1"); } catch (e) {}
+      A.track("transfer_guide_dismiss", {});
+      startOnboarding();
+    });
+    document.getElementById("transfer-paste-btn").addEventListener("click", function () {
+      var raw = document.getElementById("transfer-paste").value.trim();
+      var msg = document.getElementById("transfer-paste-msg");
+      var m = raw.match(/[?&]import=([^&\s]+)/);
+      var code = m ? decodeURIComponent(m[1]) : raw;
+      if (!code) {
+        msg.hidden = false;
+        msg.textContent = "リンクが空です。Safari側でコピーしたリンクを貼り付けてください。";
+        return;
+      }
+      applyImport(code).then(function (done) {
+        if (done) {
+          A.track("transfer_guide_import", {});
+          box.hidden = true;
+          box.innerHTML = "";
+        }
+      }).catch(function () {
+        msg.hidden = false;
+        msg.textContent = "引き継ぎデータを読み取れませんでした。リンク全体が貼り付けられているか確認してください。";
+      });
     });
   }
 
@@ -2344,5 +2425,6 @@
 
   renderAll();
   if (hasHistory()) { if (!state.onboarded) markOnboarded(); }
+  else if (shouldShowTransferGuide()) showTransferGuide();
   else startOnboarding();
 })();
