@@ -16,6 +16,8 @@
 | voice_measure_start | 歌声測定を開始（マイク許可後） | entry: onboarding / profile（音域タブ） |
 | voice_measure_complete | 歌声測定が結果画面まで到達 | entry: onboarding / profile |
 | voice_measure_register | 測定結果を音域に登録 | entry: onboarding / profile |
+| share_image_create | 音域シェア画像を生成（シート表示） | area: profile（音域タブ）/ voice_result（測定結果）/ onboarding（初回設定内の測定結果） |
+| share_image_save | シェア画像を保存・共有 | area: 同上, method: download / share |
 | piano_range_set | 鍵盤で音域を調整（項目ごとにセッション1回） | field |
 | piano_to_recommend | 鍵盤下「この音域でおすすめを見る」でおすすめへ移動 | - |
 | song_search | 曲検索（入力停止後、同一語はセッション1回） | search_area, search_term, result_count, query_length |

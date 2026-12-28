@@ -54,6 +54,13 @@
 
   <!-- 音域設定 -->
   <section id="tab-profile" class="tab-panel">
+    <div class="share-range-card">
+      <div class="share-range-text">
+        <div class="share-range-title">あなたの音域</div>
+        <div class="share-range-value" id="share-range-value"></div>
+      </div>
+      <button id="share-image-btn" class="primary-btn share-image-btn">📷 画像でシェア</button>
+    </div>
     <h2>音域の決め方</h2>
     <div class="range-method-row" role="tablist" aria-label="音域の決め方">
       <button class="range-method-card" data-range-method="voice" role="tab" aria-selected="false">
@@ -124,6 +131,7 @@
           <p class="vm-registered">✓ 登録したよ。おすすめの判定が更新されてるはず。</p>
           <button id="vm-to-recommend-btn" class="primary-btn vm-wide-btn">おすすめを見る</button>
         </div>
+        <button id="vm-share-btn" class="vm-sub-btn">📷 この結果を画像でシェア</button>
         <button id="vm-again-btn" class="vm-sub-btn">もう一度測る</button>
       </div>
     </div>
@@ -293,6 +301,18 @@
   </div>
 </div>
 
+<!-- 音域シェア画像シート -->
+<div id="share-sheet" class="sheet-overlay" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><button class="sheet-back" data-close-sheet="share-sheet">← 戻る</button><h2>音域をシェア</h2><button class="sheet-close" data-close-sheet="share-sheet" aria-label="閉じる">×</button></div>
+    <img id="share-image-preview" class="share-image-preview" alt="音域結果のシェア画像">
+    <p class="small">画像に入るのは音域と歌いやすい曲だけ。性別などの個人情報は入ってへんよ。</p>
+    <button id="share-image-share-btn" class="primary-btn sheet-apply" hidden>共有する</button>
+    <a id="share-image-download" class="primary-btn sheet-apply share-download-btn" download="otonote-range.png">画像を保存する</a>
+    <p class="small" id="share-image-note"></p>
+  </div>
+</div>
+
 <footer class="app-footer">
   <p>音域データは出典・自信度付きで1曲ずつ確認して登録しています。間違いを見つけたら教えてください。</p>
   <p><a href="https://www.clubdam.com/ranking/" target="_blank" rel="noopener">CLUB DAM ランキング</a> を参考にしています。</p>
@@ -305,6 +325,7 @@
 <script src="js/data-researched.js"></script>
 <script src="js/title-readings.js"></script>
 <script src="js/voice-measure.js"></script>
+<script src="js/share-image.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

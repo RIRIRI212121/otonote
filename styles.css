@@ -842,6 +842,25 @@ main { border-radius: var(--radius); margin-top: 14px; }
   .vm-guide-note { font-size: 2.5rem; }
 }
 
+/* 音域シェア画像 */
+.share-range-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--easy-soft); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 6px;
+}
+.share-range-title { font-size: 0.82rem; font-weight: 800; color: var(--muted); }
+.share-range-value { font-weight: 800; font-size: 1.02rem; }
+.share-image-btn { flex: none; min-height: 48px; padding: 10px 16px; }
+.share-image-preview {
+  display: block; width: 100%; max-width: 420px; margin: 12px auto;
+  border: 1px solid var(--border); border-radius: 12px;
+}
+.share-download-btn { display: block; text-align: center; text-decoration: none; box-sizing: border-box; }
+@media (max-width: 380px) {
+  .share-range-card { flex-direction: column; align-items: stretch; text-align: center; }
+  .share-image-btn { width: 100%; }
+}
+
 /* ?fresh=1 お試しモードの表示（下部タブの上に小さく固定） */
 .fresh-badge {
   position: fixed; left: 50%; transform: translateX(-50%);

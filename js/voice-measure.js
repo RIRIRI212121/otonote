@@ -533,6 +533,10 @@
       $("vm-preview-btn").addEventListener("click", playPreview);
       $("vm-start-btn").addEventListener("click", start);
       $("vm-again-btn").addEventListener("click", function () { show("vm-screen-start"); });
+      var shareBtn = $("vm-share-btn");
+      if (shareBtn) shareBtn.addEventListener("click", function () {
+        if (st.draft && opts.onShareImage) opts.onShareImage(Object.assign({}, st.draft));
+      });
       $("vm-replay-btn").addEventListener("click", function () {
         unlockAudio();
         if (!st.busy) playGuide(st.current);

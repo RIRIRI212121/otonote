@@ -603,6 +603,12 @@
       "地声 <b>" + L.karaokeName(p.chestLow) + "〜" + L.karaokeName(p.chestHigh) + "</b>" +
       "（限界 " + L.karaokeName(p.chestLimit) + "）" +
       (p.falsettoHigh != null ? " / 裏声 <b>" + L.karaokeName(p.falsettoHigh) + "</b>まで" : "");
+    var shareValue = document.getElementById("share-range-value");
+    if (shareValue) {
+      shareValue.textContent = "地声 " + L.karaokeName(p.chestLow) + "〜" + L.karaokeName(p.chestHigh) +
+        "（限界 " + L.karaokeName(p.chestLimit) + "）" +
+        (p.falsettoHigh != null ? " / 裏声 " + L.karaokeName(p.falsettoHigh) + "まで" : "");
+    }
   }
 
   function renderPiano() {
@@ -1185,6 +1191,63 @@
 
   document.getElementById("estimate-btn").addEventListener("click", runEstimate);
 
+  // ---------- 音域結果のシェア画像 ----------
+  var shareImageState = { blob: null, url: null, area: "profile" };
+  function shareScoreFor(profile, song) {
+    if (song.chestLow == null || song.chestHigh == null) return -999;
+    var overlap = Math.max(0, Math.min(song.chestHigh, profile.chestLimit) - Math.max(song.chestLow, profile.chestLow));
+    var protrude = Math.max(0, profile.chestLow - song.chestLow) + Math.max(0, song.chestHigh - profile.chestLimit);
+    return overlap - protrude * 2;
+  }
+  function openShareImage(profile, area) {
+    if (!window.OtoShare) return;
+    var judged = allSongs().map(function (s) {
+      return { song: s, level: L.judgeSong(profile, s).original.level, score: shareScoreFor(profile, s), fav: isFavoriteArtist(s.artist) };
+    });
+    var songs = window.OtoShare.pickEasySongs(judged, 3);
+    var canvas = window.OtoShare.renderCanvas(profile, songs);
+    shareImageState.area = area;
+    A.track("share_image_create", { area: area });
+    var finish = function (blob) {
+      if (shareImageState.url) URL.revokeObjectURL(shareImageState.url);
+      shareImageState.blob = blob;
+      shareImageState.url = blob ? URL.createObjectURL(blob) : canvas.toDataURL("image/png");
+      document.getElementById("share-image-preview").src = shareImageState.url;
+      var dl = document.getElementById("share-image-download");
+      dl.href = shareImageState.url;
+      var shareBtn = document.getElementById("share-image-share-btn");
+      var canShareFile = false;
+      try {
+        canShareFile = !!(blob && navigator.share && navigator.canShare &&
+          navigator.canShare({ files: [new File([blob], "otonote-range.png", { type: "image/png" })] }));
+      } catch (e) {}
+      shareBtn.hidden = !canShareFile;
+      document.getElementById("share-image-note").textContent = canShareFile
+        ? "「共有する」からSNSなどに送れるよ。保存だけしたいときは下のボタンで。"
+        : "「画像を保存する」でダウンロードできるよ。保存できない端末では、上の画像を長押しして保存してみて。";
+      document.getElementById("share-sheet").hidden = false;
+    };
+    if (canvas.toBlob) canvas.toBlob(finish, "image/png");
+    else finish(null);
+  }
+  document.getElementById("share-image-btn").addEventListener("click", function () {
+    openShareImage(state.profile, "profile");
+  });
+  document.getElementById("share-image-download").addEventListener("click", function () {
+    A.track("share_image_save", { area: shareImageState.area, method: "download" });
+  });
+  document.getElementById("share-image-share-btn").addEventListener("click", function () {
+    if (!shareImageState.blob || !navigator.share) return;
+    var file = new File([shareImageState.blob], "otonote-range.png", { type: "image/png" });
+    navigator.share({
+      files: [file],
+      title: "オトノート 音域結果",
+      text: "わたしの音域を測ってみた🎤 https://otonote.vercel.app/"
+    }).then(function () {
+      A.track("share_image_save", { area: shareImageState.area, method: "share" });
+    }).catch(function () { /* キャンセル時は何もしない */ });
+  });
+
   // ---------- 音域の決め方（歌声で測る / 選んだ歌から推定） ----------
   var currentRangeMethod = "estimate";
   function setRangeMethod(method) {
@@ -1213,6 +1276,9 @@
         renderRecommend();
       },
       getProfile: function () { return state.profile; },
+      onShareImage: function (profile) {
+        openShareImage(profile, (ob && ob.method === "voice") ? "onboarding" : "voice_result");
+      },
       onRegister: function (profile) {
         // オンボーディング内での測定なら、結果画面への遷移まで面倒を見る
         if (ob && ob.method === "voice" && ob.step === 4) {
