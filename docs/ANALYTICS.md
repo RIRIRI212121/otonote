@@ -23,6 +23,10 @@
 | song_rating | 余裕／ギリギリ／無理の評価 | rating, area |
 | note_save | マイノート登録・解除 | action: add / remove, status |
 | note_status_change | 歌ってみたい／歌った／お気に入り変更 | status |
+| today_mode_open | マイノート上部「今日歌う曲」を開く | count（リストの曲数） |
+| today_list_add | 今日歌う曲リストに追加 | area: recommend / profile / mynote / today（当日パネル内の追加）, count |
+| today_list_remove | 今日歌う曲リストから外す | area: recommend / profile / mynote / today |
+| today_song_done | 当日モードで歌ったチェック／解除 | action: done / undone |
 | favorite_artist_add | お気に入り歌手の追加 | artist_name, method: heart / input |
 | manual_song_add | 曲の手動追加 | rating |
 | filter_apply | 絞り込み適用 | filter_type, filter_value |

@@ -43,7 +43,39 @@
   var state = loadState();
 
   function freshState() {
-    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], friends: [], gender: null, onboarded: false };
+    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], friends: [], gender: null, onboarded: false, today: { date: todayStr(), items: [] } };
+  }
+  // ---------- 今日歌う曲（カラオケ当日モード） ----------
+  // state.today = { date: "YYYY-MM-DD", items: [{ id, done }] }
+  // 日付が変わったらリストは残し、チェックだけリセットする
+  // （前日に準備したリストが当日そのまま使えるように）。
+  function todayStr() {
+    var d = new Date();
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function normalizeToday() {
+    if (!state.today || !Array.isArray(state.today.items)) {
+      state.today = { date: todayStr(), items: [] };
+      return true;
+    }
+    var changed = false;
+    var seen = {};
+    state.today.items = state.today.items.filter(function (it) {
+      if (!it || !it.id || seen[it.id]) { changed = true; return false; }
+      seen[it.id] = true;
+      it.done = !!it.done;
+      return true;
+    });
+    if (state.today.date !== todayStr()) {
+      state.today.date = todayStr();
+      state.today.items.forEach(function (it) { it.done = false; });
+      changed = true;
+    }
+    return changed;
+  }
+  function isInToday(id) {
+    return !!(state.today && state.today.items.some(function (it) { return it.id === id; }));
   }
   function loadState() {
     if (FRESH) return freshState();
@@ -68,6 +100,7 @@
     if (FRESH) return; // お試しモードでは保存しない（既存データを壊さない）
     try { localStorage.setItem("otonote-v1", JSON.stringify(state)); } catch (e) {}
   }
+  if (normalizeToday()) saveState(); // 日付が変わっていたらチェックをリセットして保存
 
   function allSongs() {
     var seen = {};
@@ -254,6 +287,13 @@
     return html;
   }
 
+  function todayToggleHtml(song) {
+    var inToday = isInToday(song.id);
+    return '<button class="today-toggle-btn' + (inToday ? " active" : "") +
+      '" data-today-toggle="' + esc(song.id) + '" aria-pressed="' + inToday + '">' +
+      (inToday ? "✓ 今日のリスト入り" : "🎤 今日歌う曲に入れる") + "</button>";
+  }
+
   function songCardHtml(song, opts) {
     opts = opts || {};
     var judged = L.judgeSong(state.profile, song);
@@ -308,6 +348,8 @@
         return '<button class="rating-btn' + (myRating === pair[0] ? " active" : "") +
           '" data-cal-song="' + esc(song.id) + '" data-rating="' + pair[0] + '">' + pair[1] + "</button>";
       }).join("") + "</div>";
+    // 当日リストへの追加。登録曲カードでは下のコントロール側に出すので二重にしない
+    if (!opts.noteControls) html += '<div class="today-toggle-row">' + todayToggleHtml(song) + "</div>";
     html += detailHtml(song) + "</div>";
 
     if (opts.noteControls) html += noteControlsHtml(song);
@@ -351,6 +393,7 @@
       '<input class="key-input" data-note-key="' + esc(song.id) + '" placeholder="歌ったキー（例: -2）" value="' + esc(entry.sungKey || "") + '">' +
       '<input class="memo-input" data-note-memo="' + esc(song.id) + '" placeholder="感想メモ" value="' + esc(entry.memo || "") + '">' +
       '<button class="delete-btn" data-note-delete="' + esc(song.id) + '">削除</button>' +
+      todayToggleHtml(song) +
       "</div>";
   }
 
@@ -693,7 +736,110 @@
   // ---------- マイノート ----------
   var noteFilter = "all";
   var ratingFilter = "all";
+  var todayOpen = false;
+
+  // 当日モードで大きく出すキー表示。マイノートに保存したキーを優先し、
+  // 無ければ判定のおすすめキー、それも無ければ原曲キー。
+  function todayKeyHtml(song) {
+    var entry = state.saved[song.id] || {};
+    var savedKey = String(entry.sungKey || "").trim();
+    if (savedKey) {
+      var label = /^[+\-]?\d+$/.test(savedKey)
+        ? "キー" + (savedKey.charAt(0) === "+" || savedKey.charAt(0) === "-" ? savedKey : "+" + savedKey)
+        : savedKey;
+      if (label === "キー+0" || label === "キー-0") label = "原曲キー";
+      return '<div class="today-key"><span class="today-key-main">' + esc(label) +
+        '</span><span class="today-key-sub">マイノートのキー</span></div>';
+    }
+    var judged = L.judgeSong(state.profile, song);
+    if (judged.recommended) {
+      var sh = judged.recommended.shift;
+      return '<div class="today-key"><span class="today-key-main">キー' + (sh > 0 ? "+" + sh : sh) +
+        '</span><span class="today-key-sub">おすすめキー</span></div>';
+    }
+    var sub = { easy: "① 歌いやすい", challenge: "② 挑戦圏", hard: "原曲はきつめ", unknown: "音域データなし" }[judged.original.level];
+    return '<div class="today-key"><span class="today-key-main">原曲キー</span>' +
+      '<span class="today-key-sub">' + esc(sub) + "</span></div>";
+  }
+
+  function renderToday() {
+    if (normalizeToday()) saveState();
+    var entryBtn = document.getElementById("today-open-btn");
+    var panel = document.getElementById("today-panel");
+    if (!entryBtn || !panel) return;
+    var items = state.today.items
+      .map(function (it) { return { it: it, song: songById(it.id) }; })
+      .filter(function (x) { return x.song; });
+    var doneCount = items.filter(function (x) { return x.it.done; }).length;
+    var rest = items.length - doneCount;
+    entryBtn.textContent = "🎤 今日歌う曲" +
+      (items.length ? "（全" + items.length + "曲・残り" + rest + "曲）" : "") +
+      (todayOpen ? "　閉じる▴" : "　開く▾");
+    entryBtn.setAttribute("aria-expanded", String(todayOpen));
+    panel.hidden = !todayOpen;
+    if (!todayOpen) return;
+
+    document.getElementById("today-summary").textContent = items.length
+      ? "残り " + rest + " 曲（歌った " + doneCount + " / 全 " + items.length + "）" : "";
+    var nextId = null;
+    items.forEach(function (x) { if (nextId === null && !x.it.done) nextId = x.it.id; });
+    var list = document.getElementById("today-list");
+    if (!items.length) {
+      list.innerHTML = '<p class="empty-box">まだ入ってないよ。下の登録した曲から選ぶか、' +
+        '各曲の「🎤 今日歌う曲に入れる」（おすすめでは詳細・評価の中）で追加してね。</p>';
+    } else {
+      list.innerHTML = items.map(function (x, idx) {
+        var s = x.song, done = x.it.done;
+        return '<div class="today-row' + (done ? " done" : "") + (x.it.id === nextId ? " next" : "") + '">' +
+          '<button class="today-check" data-today-done="' + esc(s.id) + '" aria-pressed="' + done +
+          '" aria-label="' + esc(s.title) + (done ? "のチェックを外す" : "を歌ったことにする") + '">' +
+          (done ? "✓" : "") + "</button>" +
+          '<div class="today-main">' +
+            (x.it.id === nextId ? '<span class="today-next-badge">次はこれ</span>' : "") +
+            '<div class="today-title">' + esc(s.title) + "</div>" +
+            '<div class="today-artist">' + esc(s.artist) + "</div>" +
+          "</div>" +
+          todayKeyHtml(s) +
+          '<div class="today-row-controls">' +
+            '<button data-today-move="-1" data-today-id="' + esc(s.id) + '" aria-label="上へ"' + (idx === 0 ? " disabled" : "") + ">↑</button>" +
+            '<button data-today-move="1" data-today-id="' + esc(s.id) + '" aria-label="下へ"' + (idx === items.length - 1 ? " disabled" : "") + ">↓</button>" +
+            '<button data-today-remove="' + esc(s.id) + '" aria-label="今日のリストから外す">×</button>' +
+          "</div></div>";
+      }).join("");
+    }
+    // 登録した曲から追加（まだ入っていないものだけ）
+    var candidates = Object.keys(state.saved).map(songById).filter(Boolean)
+      .filter(function (s) { return !isInToday(s.id); });
+    var select = document.getElementById("today-add-select");
+    var addRow = document.getElementById("today-add-row");
+    var addNote = document.getElementById("today-add-note");
+    if (candidates.length) {
+      addRow.hidden = false;
+      select.innerHTML = candidates.map(function (s) {
+        return '<option value="' + esc(s.id) + '">' + esc(s.title) + " — " + esc(s.artist) + "</option>";
+      }).join("");
+      addNote.textContent = "";
+    } else {
+      addRow.hidden = true;
+      addNote.textContent = Object.keys(state.saved).length
+        ? "登録した曲は全部入ってるよ。"
+        : "マイノートに登録した曲がまだないよ。おすすめや検索から「登録」すると、ここから選べるようになる。";
+    }
+  }
+
+  // カード側の「今日歌う曲に入れる」ボタンの見た目だけをその場で更新する
+  // （リスト全体を再描画すると開いている詳細が閉じてしまうため）
+  function refreshTodayToggleButtons() {
+    document.querySelectorAll("[data-today-toggle]").forEach(function (btn) {
+      var inToday = isInToday(btn.dataset.todayToggle);
+      btn.classList.toggle("active", inToday);
+      btn.setAttribute("aria-pressed", String(inToday));
+      btn.textContent = inToday ? "✓ 今日のリスト入り" : "🎤 今日歌う曲に入れる";
+    });
+  }
+
   function renderMyNote() {
+    renderToday();
     var ids = Object.keys(state.saved);
     var songs = ids.map(songById).filter(Boolean).filter(function (s) {
       return noteFilter === "all" || (state.saved[s.id].status || "want") === noteFilter;
@@ -836,6 +982,28 @@
       ratingFilter = chip.dataset.ratingFilter;
       renderMyNote();
     });
+  });
+
+  var todayOpenBtn = document.getElementById("today-open-btn");
+  if (todayOpenBtn) todayOpenBtn.addEventListener("click", function () {
+    todayOpen = !todayOpen;
+    if (todayOpen) A.track("today_mode_open", { count: state.today.items.length });
+    renderToday();
+    if (todayOpen) {
+      var panel = document.getElementById("today-panel");
+      if (panel) panel.scrollIntoView({ block: "nearest" });
+    }
+  });
+  var todayAddBtn = document.getElementById("today-add-btn");
+  if (todayAddBtn) todayAddBtn.addEventListener("click", function () {
+    var select = document.getElementById("today-add-select");
+    var id = select && select.value;
+    if (!id || isInToday(id)) return;
+    state.today.items.push({ id: id, done: false });
+    A.track("today_list_add", { area: "today", count: state.today.items.length });
+    saveState();
+    refreshTodayToggleButtons();
+    renderToday();
   });
 
   var recommendSearch = document.getElementById("recommend-search");
@@ -1174,6 +1342,55 @@
       renderRecommend();
       return;
     }
+    var todayToggle = ev.target.closest("[data-today-toggle]");
+    if (todayToggle) {
+      var tid = todayToggle.dataset.todayToggle;
+      var panelEl = todayToggle.closest(".tab-panel");
+      var area = panelEl ? panelEl.id.replace("tab-", "") : "unknown";
+      if (isInToday(tid)) {
+        state.today.items = state.today.items.filter(function (it) { return it.id !== tid; });
+        A.track("today_list_remove", { area: area });
+      } else {
+        state.today.items.push({ id: tid, done: false });
+        A.track("today_list_add", { area: area, count: state.today.items.length });
+      }
+      saveState();
+      refreshTodayToggleButtons();
+      renderToday();
+      return;
+    }
+    var todayDone = ev.target.closest("[data-today-done]");
+    if (todayDone) {
+      var doneItem = state.today.items.filter(function (it) { return it.id === todayDone.dataset.todayDone; })[0];
+      if (doneItem) {
+        doneItem.done = !doneItem.done;
+        A.track("today_song_done", { action: doneItem.done ? "done" : "undone" });
+        saveState();
+        renderToday();
+      }
+      return;
+    }
+    var todayMove = ev.target.closest("[data-today-move]");
+    if (todayMove) {
+      var items = state.today.items;
+      var idx = items.findIndex(function (it) { return it.id === todayMove.dataset.todayId; });
+      var swap = idx + parseInt(todayMove.dataset.todayMove, 10);
+      if (idx >= 0 && swap >= 0 && swap < items.length) {
+        var tmp = items[idx]; items[idx] = items[swap]; items[swap] = tmp;
+        saveState();
+        renderToday();
+      }
+      return;
+    }
+    var todayRemove = ev.target.closest("[data-today-remove]");
+    if (todayRemove) {
+      state.today.items = state.today.items.filter(function (it) { return it.id !== todayRemove.dataset.todayRemove; });
+      A.track("today_list_remove", { area: "today" });
+      saveState();
+      refreshTodayToggleButtons();
+      renderToday();
+      return;
+    }
     var del = ev.target.closest("[data-note-delete]");
     if (del) {
       var delId = del.dataset.noteDelete;
@@ -1202,6 +1419,7 @@
     if (k && state.saved[k.dataset.noteKey]) {
       state.saved[k.dataset.noteKey].sungKey = k.value;
       saveState();
+      if (todayOpen) renderToday(); // 当日モードのキー表示に即反映
     }
     var m = ev.target.closest("[data-note-memo]");
     if (m && state.saved[m.dataset.noteMemo]) {
@@ -1759,6 +1977,7 @@
         state.manualSongs = state.manualSongs || [];
         state.favoriteArtists = state.favoriteArtists || [];
         state.favBoostOff = state.favBoostOff || [];
+        normalizeToday();
         saveState();
         markOnboarded();
         renderAll();

@@ -146,6 +146,20 @@
 
   <!-- マイノート -->
   <section id="tab-mynote" class="tab-panel">
+    <button id="today-open-btn" class="today-entry-btn" aria-expanded="false">🎤 今日歌う曲</button>
+    <div id="today-panel" class="today-panel" hidden>
+      <div class="today-head">
+        <span class="today-head-title">🎤 今日歌う曲</span>
+        <span class="today-summary" id="today-summary"></span>
+      </div>
+      <p class="small today-note">カラオケ当日に開く画面。歌ったら左の○を押してチェック。リストは次の日も残るけど、チェックは日付が変わるとリセットされるよ。</p>
+      <div id="today-list" class="today-list"></div>
+      <div class="today-add-row" id="today-add-row">
+        <select id="today-add-select" aria-label="登録した曲から今日歌う曲に追加"></select>
+        <button id="today-add-btn" class="primary-btn">追加</button>
+      </div>
+      <p class="small" id="today-add-note"></p>
+    </div>
     <h2>曲を検索・追加</h2>
     <p class="small">曲を検索すると詳細・判定が見られます。カードの「原曲キーで 余裕／ギリギリ／無理」で評価でき、評価した曲は下の「評価した曲」に残ります。</p>
     <input type="search" id="singable-search" class="search-input" placeholder="曲名・アーティスト名で検索">
