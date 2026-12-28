@@ -54,6 +54,46 @@
     return karaokeName(midi) + "（" + scientificName(midi) + "・" + solfegeName(midi) + "）";
   }
 
+  // カラオケ表記＋音階名 (例: 72 -> "hiC（ド）", 46 -> "mid1A#（ラ#）")
+  function shortNoteLabel(midi) {
+    if (midi == null) return "—";
+    return karaokeName(midi) + "（" + solfegeName(midi) + "）";
+  }
+
+  // 収録曲からアーティストの音域サマリーを集計する。
+  // 地声最低音の最小・地声最高音の最大・裏声最高音の最大（それぞれ曲名付き）。
+  // 音域データが無い曲・項目は除外する。これは収録曲の中での最高/最低であり、
+  // アーティストの実際の音域そのものではない。
+  // 戻り値: { artist, totalSongs, rangedSongs, falsettoSongs,
+  //           chestLow: {midi,title,titles}|null, chestHigh: 同, falsettoHigh: 同 }
+  function artistRangeSummary(songs, artist) {
+    var mine = (songs || []).filter(function (s) { return s && s.artist === artist; });
+    function extreme(field, isMax) {
+      var best = null;
+      mine.forEach(function (s) {
+        var v = s[field];
+        if (v == null) return;
+        if (best === null || (isMax ? v > best.midi : v < best.midi)) {
+          best = { midi: v, title: s.title, titles: [s.title] };
+        } else if (v === best.midi && best.titles.indexOf(s.title) === -1) {
+          best.titles.push(s.title);
+        }
+      });
+      return best;
+    }
+    return {
+      artist: artist,
+      totalSongs: mine.length,
+      rangedSongs: mine.filter(function (s) {
+        return s.chestLow != null || s.chestHigh != null || s.falsettoHigh != null;
+      }).length,
+      falsettoSongs: mine.filter(function (s) { return s.falsettoHigh != null; }).length,
+      chestLow: extreme("chestLow", false),
+      chestHigh: extreme("chestHigh", true),
+      falsettoHigh: extreme("falsettoHigh", true)
+    };
+  }
+
   // 曲を shift 半音ずらしたときの最高音・最低音・裏声最高音。
   // データが無い項目は null のまま。shift=0 なら原曲キーの値。
   function shiftedRange(song, shift) {
@@ -426,6 +466,8 @@
     noteLabel: noteLabel,
     solfegeName: solfegeName,
     fullNoteLabel: fullNoteLabel,
+    shortNoteLabel: shortNoteLabel,
+    artistRangeSummary: artistRangeSummary,
     shiftedRange: shiftedRange,
     judgeAtShift: judgeAtShift,
     judgeSong: judgeSong,

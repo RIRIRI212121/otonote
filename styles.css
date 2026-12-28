@@ -901,3 +901,21 @@ main { border-radius: var(--radius); margin-top: 14px; }
   font-size: 0.78rem; font-weight: 700;
   padding: 5px 14px; border-radius: 999px; white-space: nowrap;
 }
+
+/* アーティスト音域サマリー（アーティスト絞り込み時、おすすめ一覧の上部） */
+.artist-range-summary {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 14px; margin: 0 0 12px;
+}
+.artist-range-title { font-weight: 800; margin-bottom: 4px; overflow-wrap: anywhere; }
+.artist-range-main { font-size: 1.02rem; margin-bottom: 6px; overflow-wrap: anywhere; }
+.artist-range-main b { color: var(--accent); }
+.artist-range-row { font-size: 0.9rem; line-height: 1.55; overflow-wrap: anywhere; }
+.artist-range-row span {
+  display: inline-block; min-width: 6.5em; color: var(--muted); font-weight: 700;
+}
+.artist-range-note { font-size: 0.78rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+@media (max-width: 380px) {
+  .artist-range-summary { padding: 10px 12px; }
+  .artist-range-row span { min-width: 5.8em; }
+}

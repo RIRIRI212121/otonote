@@ -16,7 +16,7 @@
 <meta name="description" content="自分の音域（地声・裏声）を登録・測定すると、2,600曲以上の中から歌いやすい曲と挑戦すれば歌える曲、おすすめキーを提案する無料カラオケアプリ。声が低くて歌える曲が少ない人、高音が苦手な人の選曲に。登録不要。">
 <link rel="canonical" href="https://otonote.vercel.app/">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
-<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/api/icon?size=180">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#e07a2f">
 <meta property="og:type" content="website">
@@ -24,12 +24,15 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="オトノート｜自分の音域で歌えるカラオケ曲が見つかる無料アプリ">
 <meta property="og:description" content="自分の音域を登録・測定すると、歌いやすい曲と挑戦すれば歌える曲、おすすめキーを提案。声が低くて歌える曲が少ない人のカラオケ選曲に。無料・登録不要。">
-<meta property="og:image" content="https://otonote.vercel.app/icon.svg">
+<meta property="og:image" content="https://otonote.vercel.app/api/icon?size=512">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta property="og:url" content="https://otonote.vercel.app/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="オトノート｜自分の音域で歌えるカラオケ曲が見つかる無料アプリ">
 <meta name="twitter:description" content="自分の音域を登録・測定すると、歌いやすい曲と挑戦すれば歌える曲、おすすめキーを提案。無料・登録不要。">
-<meta name="twitter:image" content="https://otonote.vercel.app/icon.svg">
+<meta name="twitter:image" content="https://otonote.vercel.app/api/icon?size=512">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,6 +82,7 @@
     </div>
     <div id="active-filter-chips" class="active-filter-chips"></div>
     <p class="section-note"><span id="recommend-note"></span></p>
+    <div id="artist-range-summary" class="artist-range-summary" hidden></div>
     <div id="recommend-list" class="song-list"></div>
   </section>
 

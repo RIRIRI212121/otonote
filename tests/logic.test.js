@@ -197,4 +197,36 @@ assert.deepStrictEqual(L.shiftedRange(seishun, sj.recommended.shift),
 // 原曲キーで①の曲はおすすめキーなし（重複表示しない前提）
 assert.strictEqual(L.judgeSong(profile, lemon).recommended, null, "①の曲はおすすめキーなし");
 
+// アーティスト音域サマリー（収録曲からの集計）
+assert.strictEqual(L.shortNoteLabel(72), "hiC（ド）");
+assert.strictEqual(L.shortNoteLabel(46), "mid1A#（ラ#）");
+assert.strictEqual(L.shortNoteLabel(null), "—");
+const artistSongs = [
+  { artist: "A", title: "曲1", chestLow: 47, chestHigh: 69, falsettoHigh: 72 },
+  { artist: "A", title: "曲2", chestLow: 45, chestHigh: 71, falsettoHigh: null },
+  { artist: "A", title: "曲3", chestLow: 50, chestHigh: 71, falsettoHigh: 76 },
+  { artist: "A", title: "曲4（音域不明）", chestLow: null, chestHigh: null, falsettoHigh: null },
+  { artist: "A", title: "曲5（部分データ）", chestLow: 43, chestHigh: null, falsettoHigh: null },
+  { artist: "B", title: "別アーティスト", chestLow: 40, chestHigh: 80, falsettoHigh: 84 }
+];
+const asum = L.artistRangeSummary(artistSongs, "A");
+assert.strictEqual(asum.totalSongs, 5, "サマリー: 収録曲数");
+assert.strictEqual(asum.rangedSongs, 4, "サマリー: 音域データあり曲数（不明曲を除外）");
+assert.strictEqual(asum.falsettoSongs, 2, "サマリー: 裏声データあり曲数");
+assert.strictEqual(asum.chestLow.midi, 43, "サマリー: 最低音は部分データも含めた最小");
+assert.strictEqual(asum.chestLow.title, "曲5（部分データ）");
+assert.strictEqual(asum.chestHigh.midi, 71, "サマリー: 地声最高音の最大");
+assert.deepStrictEqual(asum.chestHigh.titles, ["曲2", "曲3"], "サマリー: 同点の曲は全部保持");
+assert.strictEqual(asum.falsettoHigh.midi, 76, "サマリー: 裏声最高音の最大");
+assert.strictEqual(asum.falsettoHigh.title, "曲3");
+const noRange = L.artistRangeSummary(artistSongs, "いないアーティスト");
+assert.strictEqual(noRange.totalSongs, 0);
+assert.strictEqual(noRange.chestLow, null);
+assert.strictEqual(noRange.chestHigh, null);
+assert.strictEqual(noRange.falsettoHigh, null);
+const unknownOnly = L.artistRangeSummary(
+  [{ artist: "C", title: "不明曲", chestLow: null, chestHigh: null, falsettoHigh: null }], "C");
+assert.strictEqual(unknownOnly.rangedSongs, 0, "サマリー: 全曲不明なら対象0曲");
+assert.strictEqual(unknownOnly.chestHigh, null);
+
 console.log("all tests passed");

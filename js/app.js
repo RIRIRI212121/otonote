@@ -103,10 +103,23 @@
   }
   if (normalizeToday()) saveState(); // 日付が変わっていたらチェックをリセットして保存
 
+  // アプリ収録曲（シード＋調査済み。手動追加曲は含めない）
+  function dbSongs() {
+    var seen = {};
+    var list = [];
+    (window.OTO_SONGS || []).concat(window.OTO_SONGS_RESEARCHED || [])
+      .forEach(function (s) {
+        var key = s.title + "|" + s.artist;
+        if (seen[key]) return;
+        seen[key] = true;
+        list.push(s);
+      });
+    return list;
+  }
   function allSongs() {
     var seen = {};
     var list = [];
-    (window.OTO_SONGS || []).concat(window.OTO_SONGS_RESEARCHED || []).concat(state.manualSongs)
+    dbSongs().concat(state.manualSongs)
       .forEach(function (s) {
         var key = s.title + "|" + s.artist;
         if (seen[key]) return;
@@ -516,6 +529,47 @@
     return out.concat(neutral);
   }
 
+  // アーティストで絞り込んだ時に、収録曲から集計した音域サマリーを小さく表示する。
+  // 収録曲の中での最高/最低であり、アーティストの実際の音域そのものではない。
+  function renderArtistRangeSummary() {
+    var box = document.getElementById("artist-range-summary");
+    if (!box) return;
+    if (!selectedFavArtist) { box.hidden = true; box.innerHTML = ""; return; }
+    var sum = L.artistRangeSummary(dbSongs(), selectedFavArtist);
+    function titleText(extreme) {
+      var extra = extreme.titles.length > 1 ? " ほか" + (extreme.titles.length - 1) + "曲" : "";
+      return "「" + esc(extreme.title) + "」" + extra;
+    }
+    var rows = [];
+    if (sum.chestLow && sum.chestHigh) {
+      rows.push('<div class="artist-range-main">地声 <b>' + L.shortNoteLabel(sum.chestLow.midi) +
+        "〜" + L.shortNoteLabel(sum.chestHigh.midi) + "</b>" +
+        (sum.falsettoHigh ? " / 裏声 <b>" + L.shortNoteLabel(sum.falsettoHigh.midi) + "</b>まで" : "") +
+        "</div>");
+    }
+    if (sum.chestLow) {
+      rows.push('<div class="artist-range-row"><span>最低音</span>' +
+        L.shortNoteLabel(sum.chestLow.midi) + " " + titleText(sum.chestLow) + "</div>");
+    }
+    if (sum.chestHigh) {
+      rows.push('<div class="artist-range-row"><span>地声最高音</span>' +
+        L.shortNoteLabel(sum.chestHigh.midi) + " " + titleText(sum.chestHigh) + "</div>");
+    }
+    if (sum.falsettoHigh) {
+      rows.push('<div class="artist-range-row"><span>裏声最高音</span>' +
+        L.shortNoteLabel(sum.falsettoHigh.midi) + " " + titleText(sum.falsettoHigh) + "</div>");
+    }
+    if (!rows.length) {
+      rows.push('<div class="artist-range-row">音域データのある収録曲がまだありません</div>');
+    }
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="artist-range-title">🎤 ' + esc(selectedFavArtist) + "の音域（収録曲から）</div>" +
+      rows.join("") +
+      '<div class="artist-range-note">収録' + sum.totalSongs + "曲中、音域データのある" +
+      sum.rangedSongs + "曲から集計。収録曲の中での最高・最低で、実際の音域そのものではありません。</div>";
+  }
+
   function renderRecommend() {
     var songs = allSongs().slice().sort(function (a, b) {
       var fa = isFavBoostOn(a.artist) ? 0 : 1;
@@ -594,6 +648,7 @@
       var restPart = filtered.filter(function (x) { return !isFavBoostOn(x.song.artist); });
       filtered = favPart.concat(interleaveByGender(restPart));
     }
+    renderArtistRangeSummary();
     var shown = filtered.slice(0, recommendLimit);
     var rawSearchCount = q ? songs.filter(function (x) { return songMatches(x, q); }).length : null;
     document.getElementById("recommend-list").innerHTML =
