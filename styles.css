@@ -152,6 +152,8 @@ main {
 .mood-calm { background: #e3ecf7; color: #3c5a80; }
 .range-text { font-size: 0.88rem; color: var(--muted); }
 .reasons { font-size: 0.84rem; color: var(--muted); margin: 6px 0 0; padding-left: 18px; }
+.reasons-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-top: 6px; }
+.reasons-label + .reasons { margin-top: 2px; }
 
 /* 音域バー */
 .range-bar {

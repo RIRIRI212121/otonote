@@ -165,4 +165,36 @@ assert.strictEqual(L.suggestProfileTune(profile, [
   rated(ballad, "muri"), rated(happy, "muri"), rated(seishun, "muri"), rated(dandan, "muri")
 ]), null, "微調整: 実評価で誤提案しない");
 
+// 音階名・フルラベル（カラオケ表記＋科学的表記＋音階名）
+assert.strictEqual(L.solfegeName(72), "ド");
+assert.strictEqual(L.solfegeName(69), "ラ");
+assert.strictEqual(L.solfegeName(53), "ファ");
+assert.strictEqual(L.solfegeName(61), "ド#");
+assert.strictEqual(L.solfegeName(null), "—");
+assert.strictEqual(L.fullNoteLabel(72), "hiC（C5・ド）");
+assert.strictEqual(L.fullNoteLabel(69), "hiA（A4・ラ）");
+assert.strictEqual(L.fullNoteLabel(50), "mid1D（D3・レ）");
+assert.strictEqual(L.fullNoteLabel(null), "—");
+
+// キー変更後の最高音・最低音・裏声最高音
+const keySong = { chestLow: 53, chestHigh: 72, falsettoHigh: 76 };
+assert.deepStrictEqual(L.shiftedRange(keySong, 0),
+  { chestLow: 53, chestHigh: 72, falsettoHigh: 76 }, "原曲キーはそのまま");
+assert.deepStrictEqual(L.shiftedRange(keySong, -3),
+  { chestLow: 50, chestHigh: 69, falsettoHigh: 73 }, "キー-3で全部3半音下がる");
+assert.strictEqual(L.fullNoteLabel(L.shiftedRange(keySong, -3).chestHigh), "hiA（A4・ラ）");
+assert.strictEqual(L.fullNoteLabel(L.shiftedRange(keySong, -3).chestLow), "mid1D（D3・レ）");
+assert.deepStrictEqual(L.shiftedRange({ chestLow: null, chestHigh: null, falsettoHigh: null }, -2),
+  { chestLow: null, chestHigh: null, falsettoHigh: null }, "音域不明曲はnullのまま");
+assert.deepStrictEqual(L.shiftedRange({ chestLow: 50, chestHigh: 67 }, 2),
+  { chestLow: 52, chestHigh: 69, falsettoHigh: null }, "裏声データなしはnull");
+
+// おすすめキーと表示値の整合: 青春と一瞬（55〜71、裏声73）はキー-2で①
+const sj = L.judgeSong(profile, seishun);
+assert.ok(sj.recommended && sj.recommended.shift === -2, "青春と一瞬のおすすめキーは-2");
+assert.deepStrictEqual(L.shiftedRange(seishun, sj.recommended.shift),
+  { chestLow: 53, chestHigh: 69, falsettoHigh: 71 }, "キー-2後の音域");
+// 原曲キーで①の曲はおすすめキーなし（重複表示しない前提）
+assert.strictEqual(L.judgeSong(profile, lemon).recommended, null, "①の曲はおすすめキーなし");
+
 console.log("all tests passed");

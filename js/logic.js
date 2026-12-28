@@ -40,6 +40,31 @@
     return karaokeName(midi) + "（" + scientificName(midi) + "）";
   }
 
+  var SOLFEGE = ["ド", "ド#", "レ", "レ#", "ミ", "ファ", "ファ#", "ソ", "ソ#", "ラ", "ラ#", "シ"];
+
+  // MIDI -> 音階名 (例: 72 -> "ド", 69 -> "ラ")
+  function solfegeName(midi) {
+    if (midi == null) return "—";
+    return SOLFEGE[((midi % 12) + 12) % 12];
+  }
+
+  // カラオケ表記＋科学的表記＋音階名 (例: 72 -> "hiC（C5・ド）")
+  function fullNoteLabel(midi) {
+    if (midi == null) return "—";
+    return karaokeName(midi) + "（" + scientificName(midi) + "・" + solfegeName(midi) + "）";
+  }
+
+  // 曲を shift 半音ずらしたときの最高音・最低音・裏声最高音。
+  // データが無い項目は null のまま。shift=0 なら原曲キーの値。
+  function shiftedRange(song, shift) {
+    function add(v) { return v == null ? null : v + shift; }
+    return {
+      chestLow: add(song.chestLow),
+      chestHigh: add(song.chestHigh),
+      falsettoHigh: add(song.falsettoHigh)
+    };
+  }
+
   // 曲を shift 半音ずらしたときの判定。
   // profile: { chestLow, chestHigh(余裕), chestLimit(単発の限界), falsettoHigh }
   // song:    { chestLow, chestHigh, falsettoHigh, highFreq, centerLow, centerHigh }
@@ -399,6 +424,9 @@
     scientificName: scientificName,
     karaokeName: karaokeName,
     noteLabel: noteLabel,
+    solfegeName: solfegeName,
+    fullNoteLabel: fullNoteLabel,
+    shiftedRange: shiftedRange,
     judgeAtShift: judgeAtShift,
     judgeSong: judgeSong,
     estimateProfile: estimateProfile,

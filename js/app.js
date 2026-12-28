@@ -343,6 +343,8 @@
     html += '<button class="detail-toggle" data-detail="' + esc(song.id) + '">詳細・評価</button>';
     html += '<div class="song-detail" hidden>';
     if (judged.original.reasons.length) {
+      // 理由は原曲キーでの判定。キー変更の表示と混ざらないよう見出しを付ける
+      if (judged.recommended) html += '<div class="reasons-label">原曲キーでは</div>';
       html += '<ul class="reasons">' + judged.original.reasons.map(function (r) {
         return "<li>" + esc(r) + "</li>";
       }).join("") + "</ul>";
@@ -355,20 +357,44 @@
       }).join("") + "</div>";
     // 当日リストへの追加。登録曲カードでは下のコントロール側に出すので二重にしない
     if (!opts.noteControls) html += '<div class="today-toggle-row">' + todayToggleHtml(song) + "</div>";
-    html += detailHtml(song) + "</div>";
+    html += detailHtml(song, judged) + "</div>";
 
     if (opts.noteControls) html += noteControlsHtml(song);
     html += "</article>";
     return html;
   }
 
-  function detailHtml(song) {
+  // 最高音・最低音・裏声最高音を1行にまとめる（カラオケ表記＋音階名）
+  function rangeLineHtml(range, song, withPosition) {
+    var parts = [];
+    if (range.chestHigh != null) {
+      parts.push("最高 " + L.fullNoteLabel(range.chestHigh) +
+        (withPosition && song.highPosition ? "（" + esc(song.highPosition) + "）" : ""));
+    }
+    if (range.chestLow != null) {
+      parts.push("最低 " + L.fullNoteLabel(range.chestLow) +
+        (withPosition && song.lowPosition ? "（" + esc(song.lowPosition) + "）" : ""));
+    }
+    if (range.falsettoHigh != null) {
+      parts.push("裏声最高 " + L.fullNoteLabel(range.falsettoHigh));
+    }
+    return parts.join("／");
+  }
+
+  function detailHtml(song, judged) {
     var rows = [];
-    if (song.chestLow != null) rows.push(["地声最低音", L.noteLabel(song.chestLow) + (song.lowPosition ? "（" + esc(song.lowPosition) + "）" : "")]);
-    if (song.chestHigh != null) rows.push(["地声最高音", L.noteLabel(song.chestHigh) + (song.highPosition ? "（" + esc(song.highPosition) + "）" : "")]);
-    if (song.falsettoHigh != null) rows.push(["裏声最高音", L.noteLabel(song.falsettoHigh)]);
+    var originalLine = rangeLineHtml(L.shiftedRange(song, 0), song, true);
+    if (originalLine) rows.push(["原曲キー", originalLine]);
+    // おすすめキーで歌った場合の最高音・最低音（原曲キーと同じなら出さない）
+    var rec = judged && judged.recommended;
+    if (rec && rec.shift !== 0) {
+      var shiftedLine = rangeLineHtml(L.shiftedRange(song, rec.shift), song, false);
+      if (shiftedLine) {
+        rows.push(["キー" + (rec.shift > 0 ? "+" + rec.shift : rec.shift) + "なら", shiftedLine]);
+      }
+    }
     if (song.centerLow != null && song.centerHigh != null) {
-      rows.push(["中心音域", L.karaokeName(song.centerLow) + "〜" + L.karaokeName(song.centerHigh)]);
+      rows.push(["中心音域", L.karaokeName(song.centerLow) + "〜" + L.karaokeName(song.centerHigh) + "（原曲キー）"]);
     }
     if (song.highFreq) {
       rows.push(["高音の頻度", { rare: "単発", some: "そこそこ", frequent: "頻出" }[song.highFreq] || song.highFreq]);
