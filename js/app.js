@@ -1047,7 +1047,7 @@
       getProfile: function () { return state.profile; },
       onRegister: function (profile) {
         // オンボーディング内での測定なら、結果画面への遷移まで面倒を見る
-        if (ob && ob.method === "voice" && ob.step === 5) {
+        if (ob && ob.method === "voice" && ob.step === 4) {
           finishOnboardingVoice(profile);
           return true;
         }
@@ -1286,9 +1286,14 @@
     parkVoiceMeasure();
     if (!ob) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false;
-    var dots = [1, 2, 3, 4, 5].map(function (i) {
-      return '<span class="ob-dot' + (ob.step >= i ? " active" : "") + '"></span>';
-    }).join("");
+    // 歌声で測る人は得意度質問を飛ばすので全5ステップ、曲から推定は全6ステップ
+    var obTotal = ob.method === "ratings" ? 6 : 5;
+    var obCurrent = ob.step === 6 ? obTotal : ob.step;
+    var dots = [];
+    for (var di = 1; di <= obTotal; di++) {
+      dots.push('<span class="ob-dot' + (obCurrent >= di ? " active" : "") + '"></span>');
+    }
+    dots = dots.join("");
     var body = "";
     if (ob.step === 1) {
       body = '<div class="ob-emoji">🎵</div>' +
@@ -1306,7 +1311,7 @@
         '<button class="ob-choice' + (ob.gender === "female" ? " selected" : "") + '" data-ob-gender="female">女性</button>' +
         '<button class="ob-choice' + (ob.gender === "other" && ob.genderChosen ? " selected" : "") + '" data-ob-gender="other">答えない</button>' +
         '</div>';
-    } else if (ob.step === 3) {
+    } else if (ob.step === 4 && ob.method === "ratings") {
       body = '<h2 class="ob-title">高い音は得意ですか？</h2>' +
         '<p class="ob-text">カラオケでサビの高音を歌うときの感覚で選んでください。</p>' +
         '<div class="ob-choices">' +
@@ -1314,7 +1319,7 @@
         '<button class="ob-choice' + (ob.aptitude === "normal" && ob.aptChosen ? " selected" : "") + '" data-ob-apt="normal">普通<small>曲によってはきつい</small></button>' +
         '<button class="ob-choice' + (ob.aptitude === "weak" ? " selected" : "") + '" data-ob-apt="weak">苦手<small>高音はすぐ裏返る・出ない</small></button>' +
         '</div>';
-    } else if (ob.step === 4) {
+    } else if (ob.step === 3) {
       body = '<h2 class="ob-title">音域の決め方は？</h2>' +
         '<p class="ob-text">好きな方を選んでください。あとから音域タブでやり直せます。</p>' +
         '<div class="ob-choices">' +
@@ -1322,7 +1327,7 @@
         '<button class="ob-choice' + (ob.method === "voice" ? " selected" : "") + '" data-ob-method="voice">🎤 実際に歌声で測る<small>ガイド音に合わせて歌って、どこまで出るか実際に測る。マイクを使います（録音は送りません）。かなり声を出すので、家でやるのがおすすめ</small></button>' +
         '</div>' +
         '<button class="ob-skip" data-ob="finish-preset">どちらもせず、目安だけで始める</button>';
-    } else if (ob.step === 5 && ob.method === "voice") {
+    } else if (ob.step === 4 && ob.method === "voice") {
       body = '<h2 class="ob-title">実際に歌声で測ろう</h2>' +
         '<p class="ob-text">ガイド音に合わせて歌うだけです。途中でやめたくなったら、下のボタンで曲からの推定に切り替えられます。</p>' +
         '<div id="ob-voice-slot"></div>' +
@@ -1365,7 +1370,7 @@
       ? '<button class="ob-back" data-ob="back">← 戻る</button>' : "";
     var prevScroll = box.scrollTop;
     box.innerHTML = '<div class="ob-card">' + back + '<div class="ob-dots">' + dots + "</div>" + body + "</div>";
-    if (ob.step === 5 && ob.method === "voice") mountVoiceMeasure();
+    if (ob.step === 4 && ob.method === "voice") mountVoiceMeasure();
     box.scrollTop = keepScroll ? prevScroll : 0;
   }
 
@@ -1452,16 +1457,16 @@
     var methodBtn = ev.target.closest("[data-ob-method]");
     var rate = ev.target.closest("[data-ob-song]");
     if (gender) { ob.gender = gender.dataset.obGender; ob.genderChosen = true; ob.step = 3; renderOnboarding(); return; }
-    if (apt) { ob.aptitude = apt.dataset.obApt; ob.aptChosen = true; ob.step = 4; renderOnboarding(); return; }
+    if (apt) { ob.aptitude = apt.dataset.obApt; ob.aptChosen = true; ob.step = 5; renderOnboarding(); return; }
     if (methodBtn) {
       ob.method = methodBtn.dataset.obMethod;
       A.track("onboarding_method_select", { method: ob.method, entry: "choice" });
       if (ob.method === "voice") {
-        // 性別は選択済みの値を使い、測れなかった項目は性別×得意度の目安を引き継ぐ
+        // 性別は選択済みの値を使い、測れなかった項目は性別プリセット（得意度は普通扱い）で補う
         state.gender = ob.gender;
-        state.profile = Object.assign({}, OB_PRESETS[ob.gender][ob.aptitude]);
+        state.profile = Object.assign({}, OB_PRESETS[ob.gender].normal);
       }
-      ob.step = 5;
+      ob.step = 4; // 歌声で測る→測定へ直接、曲から推定→得意度質問へ
       renderOnboarding();
       return;
     }
@@ -1476,14 +1481,14 @@
     var kind = action.dataset.ob;
     if (kind === "start") { ob.step = 2; renderOnboarding(); }
     else if (kind === "back") {
-      if (ob.step === 5 && ob.method === "voice" && voiceMeasure) voiceMeasure.stop();
+      if (ob.step === 4 && ob.method === "voice" && voiceMeasure) voiceMeasure.stop();
       ob.step = Math.max(1, ob.step - 1); renderOnboarding();
     }
     else if (kind === "voice-to-ratings") {
       if (voiceMeasure) voiceMeasure.stop();
       ob.method = "ratings";
       A.track("onboarding_method_select", { method: "ratings", entry: "voice_switch" });
-      ob.step = 5; renderOnboarding();
+      ob.step = ob.aptChosen ? 5 : 4; renderOnboarding(); // 得意度が未回答なら質問から
     }
     else if (kind === "skip") {
       if (voiceMeasure) voiceMeasure.stop();
