@@ -919,3 +919,40 @@ main { border-radius: var(--radius); margin-top: 14px; }
   .artist-range-summary { padding: 10px 12px; }
   .artist-range-row span { min-width: 5.8em; }
 }
+
+/* 最近追加された曲（おすすめタブ上部、折りたたみ） */
+.changelog-box { margin: 0 0 12px; }
+.changelog-toggle {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  min-height: 44px; padding: 8px 12px; text-align: left;
+  background: var(--accent-soft); border: 1px solid var(--border);
+  border-radius: var(--radius); color: var(--ink);
+  font-size: 0.88rem; cursor: pointer;
+}
+.changelog-head { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.changelog-new {
+  flex: none; background: var(--accent); color: #fff;
+  font-size: 0.72rem; font-weight: 800;
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.changelog-arrow { flex: none; color: var(--accent); font-weight: 700; white-space: nowrap; }
+.changelog-panel {
+  border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 4px 12px 12px; background: #fffdf9;
+  max-height: 50vh; overflow-y: auto;
+}
+.changelog-date { color: var(--muted); font-size: 0.8rem; font-weight: 700; margin: 12px 0 2px; }
+.changelog-artist { font-weight: 800; margin: 8px 0 4px; overflow-wrap: anywhere; }
+.changelog-artist span { color: var(--accent); font-size: 0.82rem; margin-left: 6px; }
+.changelog-songs { display: flex; flex-wrap: wrap; gap: 6px; }
+.changelog-song {
+  border: 1px solid var(--border); background: var(--card);
+  border-radius: 999px; padding: 5px 11px;
+  font-size: 0.84rem; color: var(--ink); cursor: pointer;
+  max-width: 100%; overflow-wrap: anywhere; text-align: left;
+}
+@media (max-width: 380px) {
+  .changelog-toggle { padding: 8px 10px; font-size: 0.84rem; }
+  .changelog-panel { padding: 4px 10px 10px; }
+}

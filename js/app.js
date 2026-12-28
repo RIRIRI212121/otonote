@@ -570,6 +570,87 @@
       sum.rangedSongs + "曲から集計。収録曲の中での最高・最低で、実際の音域そのものではありません。</div>";
   }
 
+  // ---------- 最近追加された曲 ----------
+  // 履歴は data-changelog.json（js/data-changelog.js に生成）。新しい順。
+  // 前回開いた時より新しい追加があれば NEW バッジを出し、開いたら既読にする。
+  var changelogOpen = false;
+  function changelogEntries() {
+    return (window.OTO_CHANGELOG || []).filter(function (e) {
+      return e && e.date && e.artist && Array.isArray(e.songs) && e.songs.length;
+    });
+  }
+  function changelogSeenDate() {
+    if (FRESH) return "";
+    try { return localStorage.getItem("otonote-changelog-seen") || ""; } catch (e) { return ""; }
+  }
+  function renderChangelog() {
+    var box = document.getElementById("changelog-box");
+    if (!box) return;
+    var entries = changelogEntries();
+    if (!entries.length) { box.hidden = true; box.innerHTML = ""; return; }
+    var latest = entries[0].date;
+    var seen = changelogSeenDate();
+    var unseen = entries.filter(function (e) { return e.date > seen; });
+    var unseenCount = unseen.reduce(function (n, e) { return n + e.songs.length; }, 0);
+    var head = entries.slice(0, 3).map(function (e) {
+      return esc(e.artist) + e.songs.length + "曲";
+    }).join("・") + (entries.length > 3 ? "…" : "");
+    var html =
+      '<button type="button" class="changelog-toggle" id="changelog-toggle" aria-expanded="' +
+      (changelogOpen ? "true" : "false") + '">' +
+      '<span class="changelog-head">🆕 最近の追加：' + head + "</span>" +
+      (unseenCount && !changelogOpen
+        ? '<span class="changelog-new">NEW ' + unseenCount + "曲</span>" : "") +
+      '<span class="changelog-arrow">' + (changelogOpen ? "閉じる▴" : "開く▾") + "</span></button>";
+    if (changelogOpen) {
+      var lastDate = "";
+      html += '<div class="changelog-panel">' + entries.map(function (e) {
+        var dateHtml = "";
+        if (e.date !== lastDate) {
+          lastDate = e.date;
+          var parts = e.date.split("-");
+          dateHtml = '<div class="changelog-date">' +
+            parseInt(parts[1], 10) + "/" + parseInt(parts[2], 10) + " 追加</div>";
+        }
+        return dateHtml +
+          '<div class="changelog-artist">' + esc(e.artist) +
+          '<span>' + e.songs.length + "曲</span></div>" +
+          '<div class="changelog-songs">' + e.songs.map(function (title) {
+            return '<button type="button" class="changelog-song" data-changelog-song="' +
+              esc(title) + '" data-changelog-artist="' + esc(e.artist) + '">' +
+              esc(title) + "</button>";
+          }).join("") + "</div>";
+      }).join("") + "</div>";
+    }
+    box.hidden = false;
+    box.innerHTML = html;
+    var toggle = document.getElementById("changelog-toggle");
+    if (toggle) toggle.addEventListener("click", function () {
+      changelogOpen = !changelogOpen;
+      if (changelogOpen) {
+        A.track("changelog_open", { count: unseenCount });
+        if (!FRESH) {
+          try { localStorage.setItem("otonote-changelog-seen", latest); } catch (e) {}
+        }
+      }
+      renderChangelog();
+    });
+    box.querySelectorAll("[data-changelog-song]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        // 音域未登録の曲も見られるよう、マイノートの曲検索で開く
+        var title = btn.dataset.changelogSong;
+        A.track("changelog_song_click", { artist_name: btn.dataset.changelogArtist });
+        var input = document.getElementById("singable-search");
+        if (input) input.value = title;
+        searchLimit = 30;
+        var noteTab = document.querySelector('.tab[data-tab="mynote"]');
+        if (noteTab && !noteTab.classList.contains("active")) noteTab.click();
+        renderSingable();
+        window.scrollTo(0, 0);
+      });
+    });
+  }
+
   function renderRecommend() {
     var songs = allSongs().slice().sort(function (a, b) {
       var fa = isFavBoostOn(a.artist) ? 0 : 1;
@@ -1110,6 +1191,7 @@
   }
 
   function renderAll() {
+    renderChangelog();
     renderProfileFields();
     renderProfileTune();
     renderPiano();
