@@ -43,7 +43,7 @@
   var state = loadState();
 
   function freshState() {
-    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], friends: [], gender: null, onboarded: false, today: { date: todayStr(), items: [] } };
+    return { profile: Object.assign({}, DEFAULT_PROFILE), saved: {}, calibration: {}, manualSongs: [], favoriteArtists: [], favBoostOff: [], friends: [], gender: null, onboarded: false, today: { date: todayStr(), items: [] }, profileTuneCooldown: {} };
   }
   // ---------- 今日歌う曲（カラオケ当日モード） ----------
   // state.today = { date: "YYYY-MM-DD", items: [{ id, done }] }
@@ -90,6 +90,7 @@
         s.favoriteArtists = s.favoriteArtists || [];
         s.favBoostOff = s.favBoostOff || [];
         s.friends = s.friends || [];
+        s.profileTuneCooldown = s.profileTuneCooldown || {};
         if (s.onboarded === undefined) s.onboarded = true; // 既存ユーザーは設定済み扱い
         return s;
       }
@@ -611,6 +612,90 @@
     }
   }
 
+  // ---------- 歌った感想からの音域微調整提案 ----------
+  // 判定と評価（余裕/ギリギリ/無理）の食い違いが溜まったら、音域タブ上部で提案する。
+  // 断る／適用したら同じ項目・同じ方向は30日間再提案しない。
+  var PROFILE_TUNE_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000;
+  function currentProfileTune() {
+    var entries = Object.keys(state.calibration).map(function (id) {
+      var song = songById(id);
+      return song ? { song: song, rating: state.calibration[id] } : null;
+    }).filter(Boolean);
+    var tune = L.suggestProfileTune(state.profile, entries);
+    if (!tune) return null;
+    var last = (state.profileTuneCooldown || {})[tune.field + ":" + tune.direction];
+    if (last && Date.now() - last < PROFILE_TUNE_COOLDOWN_MS) return null;
+    return tune;
+  }
+  function renderProfileTune() {
+    var card = document.getElementById("profile-tune-card");
+    if (!card) return;
+    var tune = currentProfileTune();
+    var tab = document.querySelector('.tab[data-tab="profile"]');
+    if (tab) tab.classList.toggle("has-tune", !!tune);
+    if (!tune) { card.hidden = true; card.innerHTML = ""; return; }
+    var field = PROFILE_FIELDS.filter(function (f) { return f.key === tune.field; })[0];
+    var fieldName = field ? field.name : tune.field;
+    var verb = tune.to < tune.from ? "下げ" : "上げ";
+    var note = tune.field === "chestLow"
+      ? (tune.direction === "up" ? "（低音側を少し狭める）" : "（低音側を少し広げる）") : "";
+    card.hidden = false;
+    card.innerHTML =
+      '<div class="profile-tune-title">🎯 音域の微調整の提案</div>' +
+      '<p class="profile-tune-reason">' + esc(tune.reason) + "。</p>" +
+      '<p class="profile-tune-change">' + esc(fieldName) + "を <b>" + L.karaokeName(tune.from) +
+      " → " + L.karaokeName(tune.to) + "</b> に" + verb + "ますか？" + note + "</p>" +
+      '<div class="profile-tune-btns">' +
+      '<button type="button" class="primary-btn profile-tune-apply" data-profile-tune-apply>適用する</button>' +
+      '<button type="button" class="profile-tune-dismiss" data-profile-tune-dismiss>今はしない</button>' +
+      "</div>";
+    A.trackOnce(
+      "profile_tune_suggest:" + tune.field + ":" + tune.direction + ":" + tune.from + ":" + tune.to,
+      "profile_tune_suggest",
+      { field: tune.field, action: tune.direction, count: tune.count });
+  }
+  function applyProfileTune() {
+    var tune = currentProfileTune();
+    if (!tune) { renderProfileTune(); return; }
+    var prevProfile = Object.assign({}, state.profile);
+    state.profile[tune.field] = tune.to;
+    var p = state.profile;
+    if (p.chestHigh < p.chestLow) p.chestHigh = p.chestLow;
+    if (p.chestLimit < p.chestHigh) p.chestLimit = p.chestHigh;
+    if (!state.profileTuneCooldown) state.profileTuneCooldown = {};
+    var key = tune.field + ":" + tune.direction;
+    var prevCooldown = state.profileTuneCooldown[key];
+    state.profileTuneCooldown[key] = Date.now();
+    saveState();
+    A.track("profile_tune_apply", { field: tune.field, action: tune.direction, count: tune.count });
+    renderAll();
+    showUndoToast("音域を調整しました（" + L.karaokeName(tune.from) + " → " +
+      L.karaokeName(tune.to) + "）", function () {
+        state.profile = prevProfile;
+        if (prevCooldown) state.profileTuneCooldown[key] = prevCooldown;
+        else delete state.profileTuneCooldown[key];
+        saveState();
+        renderAll();
+      });
+  }
+  function dismissProfileTune() {
+    var tune = currentProfileTune();
+    if (!tune) { renderProfileTune(); return; }
+    if (!state.profileTuneCooldown) state.profileTuneCooldown = {};
+    var key = tune.field + ":" + tune.direction;
+    var prevCooldown = state.profileTuneCooldown[key];
+    state.profileTuneCooldown[key] = Date.now();
+    saveState();
+    A.track("profile_tune_dismiss", { field: tune.field, action: tune.direction, count: tune.count });
+    renderProfileTune();
+    showUndoToast("この提案は30日間出さないようにしました", function () {
+      if (prevCooldown) state.profileTuneCooldown[key] = prevCooldown;
+      else delete state.profileTuneCooldown[key];
+      saveState();
+      renderProfileTune();
+    });
+  }
+
   function renderPiano() {
     var piano = document.getElementById("piano");
     var whites = [];
@@ -932,6 +1017,7 @@
 
   function renderAll() {
     renderProfileFields();
+    renderProfileTune();
     renderPiano();
     renderFavoriteArtists();
     renderRecommend();
@@ -1406,8 +1492,11 @@
       renderSingable();
       renderMyNote();
       renderRecommend();
+      renderProfileTune();
       return;
     }
+    if (ev.target.closest("[data-profile-tune-apply]")) { applyProfileTune(); return; }
+    if (ev.target.closest("[data-profile-tune-dismiss]")) { dismissProfileTune(); return; }
     var todayToggle = ev.target.closest("[data-today-toggle]");
     if (todayToggle) {
       var tid = todayToggle.dataset.todayToggle;
@@ -2043,6 +2132,7 @@
         state.manualSongs = state.manualSongs || [];
         state.favoriteArtists = state.favoriteArtists || [];
         state.favBoostOff = state.favBoostOff || [];
+        state.profileTuneCooldown = state.profileTuneCooldown || {};
         normalizeToday();
         saveState();
         markOnboarded();

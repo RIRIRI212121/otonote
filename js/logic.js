@@ -212,6 +212,169 @@
     };
   }
 
+  // 実際に歌った感想（余裕/ギリギリ/無理）と判定の食い違いから、
+  // 音域プロフィールの微調整を1件だけ提案する。判定ロジック自体は変えない。
+  // 誤提案を避けるため、食い違いが3曲以上・強い食い違い（無理/余裕）が2曲以上・
+  // 逆向きの証拠より2点以上多い場合だけ提案する。調整幅は最大2半音。
+  // entries: [{ song, rating: "easy"|"giri"|"muri" }]
+  // 戻り値: { field, direction: "up"|"down", from, to, delta, count, reason } | null
+  function suggestProfileTune(profile, entries) {
+    if (!profile || !entries || !entries.length) return null;
+    var candidates = {};
+    var counters = {};
+    function cand(field, direction) {
+      var key = field + ":" + direction;
+      if (!candidates[key]) {
+        candidates[key] = { field: field, direction: direction, signals: [] };
+      }
+      return candidates[key];
+    }
+    function addSignal(field, direction, weight, value) {
+      cand(field, direction).signals.push({ weight: weight, value: value });
+    }
+    function addCounter(field, direction, weight) {
+      var key = field + ":" + direction;
+      counters[key] = (counters[key] || 0) + weight;
+    }
+
+    entries.forEach(function (e) {
+      var song = e.song, rating = e.rating;
+      if (!song || song.chestLow == null || song.chestHigh == null) return;
+      var level = judgeAtShift(profile, song, 0).level;
+      if (level === "unknown") return;
+      // 判定よりきつかった（強い/弱い）と、判定より余裕だった（強い/弱い）
+      var harder = rating === "muri" && (level === "easy" || level === "challenge") ? 1
+        : rating === "giri" && level === "easy" ? 0.5 : 0;
+      var easier = rating === "easy" && (level === "challenge" || level === "hard") ? 1
+        : rating === "giri" && level === "hard" ? 0.5 : 0;
+
+      var freq = song.highFreq || "some";
+      var highField = freq === "rare" ? "chestLimit" : "chestHigh";
+      var threshold = freq === "frequent" ? profile.chestHigh
+        : freq === "rare" ? profile.chestLimit
+        : Math.round((profile.chestHigh + profile.chestLimit) / 2);
+      // 他の側が原因かもしれない曲は、その側の証拠にしない
+      var lowOk = song.chestLow >= profile.chestLow;
+      var highOk = song.chestHigh <= threshold;
+      var falOk = song.falsettoHigh == null || profile.falsettoHigh == null ||
+        song.falsettoHigh <= profile.falsettoHigh;
+      var centerOk = song.centerHigh == null || song.centerHigh <= profile.chestHigh + 1;
+
+      // 高音側（余裕上限 / 単発限界）
+      if (lowOk && falOk && centerOk) {
+        if (harder && song.chestHigh >= threshold - 2 && song.chestHigh <= threshold + 2) {
+          addSignal(highField, "down", harder, song.chestHigh);
+        }
+        if (easier && song.chestHigh > threshold && song.chestHigh <= threshold + 4) {
+          addSignal(highField, "up", easier, song.chestHigh);
+        }
+        if (rating === "easy" && song.chestHigh >= threshold) addCounter(highField, "down", 1);
+        if (rating === "muri" && song.chestHigh <= threshold + 1) addCounter(highField, "up", 1);
+      }
+      // 低音側（最低音を上げる=狭める / 下げる=広げる）
+      if (highOk && falOk && centerOk) {
+        if (harder && song.chestLow >= profile.chestLow && song.chestLow <= profile.chestLow + 2) {
+          addSignal("chestLow", "up", harder, song.chestLow);
+        }
+        if (easier && song.chestLow < profile.chestLow && song.chestLow >= profile.chestLow - 4) {
+          addSignal("chestLow", "down", easier, song.chestLow);
+        }
+        if (rating === "easy" && song.chestLow <= profile.chestLow) addCounter("chestLow", "up", 1);
+        if (rating === "muri" && song.chestLow >= profile.chestLow - 1) addCounter("chestLow", "down", 1);
+      }
+      // 裏声側
+      if (profile.falsettoHigh != null && song.falsettoHigh != null && lowOk && highOk && centerOk) {
+        if (harder && song.falsettoHigh >= profile.falsettoHigh - 2 &&
+            song.falsettoHigh <= profile.falsettoHigh + 2) {
+          addSignal("falsettoHigh", "down", harder, song.falsettoHigh);
+        }
+        if (easier && song.falsettoHigh > profile.falsettoHigh &&
+            song.falsettoHigh <= profile.falsettoHigh + 4) {
+          addSignal("falsettoHigh", "up", easier, song.falsettoHigh);
+        }
+        if (rating === "easy" && song.falsettoHigh >= profile.falsettoHigh) {
+          addCounter("falsettoHigh", "down", 1);
+        }
+        if (rating === "muri" && song.falsettoHigh <= profile.falsettoHigh + 1) {
+          addCounter("falsettoHigh", "up", 1);
+        }
+      }
+    });
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function median(values) {
+      var s = values.slice().sort(function (a, b) { return a - b; });
+      return s[Math.floor(s.length / 2)];
+    }
+
+    var results = [];
+    Object.keys(candidates).forEach(function (key) {
+      var c = candidates[key];
+      var score = 0, strong = 0;
+      var values = c.signals.map(function (s) {
+        score += s.weight;
+        if (s.weight >= 1) strong++;
+        return s.value;
+      });
+      if (c.signals.length < 3 || score < 3 || strong < 2) return;
+      if (score < (counters[key] || 0) + 2) return; // 逆向きの証拠が多い・拮抗する場合は出さない
+
+      var from = profile[c.field];
+      if (from == null) return;
+      var minV = Math.min.apply(null, values);
+      var maxV = Math.max.apply(null, values);
+      var to;
+      if (c.direction === "down") {
+        // 低音側を広げる場合は実際に歌えた最低音寄り、それ以外は証拠の中央値の1つ下
+        to = c.field === "chestLow" ? clamp(median(values), from - 2, from - 1)
+          : clamp(median(values) - 1, from - 2, from - 1);
+      } else {
+        // 最低音を狭める場合は証拠の中央値の1つ上、それ以外は一番低い証拠まで
+        to = c.field === "chestLow" ? clamp(median(values) + 1, from + 1, from + 2)
+          : clamp(minV, from + 1, from + 2);
+      }
+      // プロフィールの整合性（最低音 <= 余裕上限 <= 限界）を壊す提案はしない
+      if (c.field === "chestHigh" && c.direction === "up") to = Math.min(to, profile.chestLimit);
+      if (c.field === "chestHigh" && c.direction === "down") to = Math.max(to, profile.chestLow);
+      if (c.field === "chestLimit" && c.direction === "down") to = Math.max(to, profile.chestHigh);
+      if (c.field === "chestLow" && c.direction === "up") to = Math.min(to, profile.chestHigh);
+      if (c.field === "falsettoHigh" && c.direction === "down") to = Math.max(to, profile.chestHigh);
+      if (to === from) return;
+
+      var count = c.signals.length;
+      var reason;
+      if (c.field === "chestLow") {
+        reason = c.direction === "up"
+          ? "判定よりきつかった曲が" + count + "曲あって、最低音が今の設定（" +
+            karaokeName(from) + "）付近に集まってるよ"
+          : "判定より余裕だった曲が" + count + "曲あって、最低音が今の設定（" +
+            karaokeName(from) + "）より低くても歌えてるよ";
+      } else if (c.field === "falsettoHigh") {
+        reason = c.direction === "down"
+          ? "判定よりきつかった曲が" + count + "曲あって、裏声の最高音が今の設定（" +
+            karaokeName(from) + "）付近に集まってるよ"
+          : "判定より余裕だった曲が" + count + "曲あって、裏声の最高音が今の設定（" +
+            karaokeName(from) + "）より上でも歌えてるよ";
+      } else {
+        var label = c.field === "chestLimit" ? "単発の限界" : "余裕上限";
+        reason = c.direction === "down"
+          ? "判定よりきつかった曲が" + count + "曲あって、最高音が" + label + "（" +
+            karaokeName(from) + "）付近に集まってるよ"
+          : "判定より余裕だった曲が" + count + "曲あって、最高音が" + label + "（" +
+            karaokeName(from) + "）より上でも歌えてるよ";
+      }
+      results.push({
+        field: c.field, direction: c.direction, from: from, to: to,
+        delta: to - from, count: count, score: score, reason: reason
+      });
+    });
+
+    results.sort(function (a, b) {
+      return b.score - a.score || b.count - a.count;
+    });
+    return results[0] || null;
+  }
+
   // コーチマーク吹き出しの top 位置。対象の下に収まれば下、収まらなければ上、
   // どちらも収まらなければ広い方に寄せてビューポート内にクランプする。
   // rectTop/rectBottom が null の場合は画面中央。
@@ -238,7 +401,8 @@
     noteLabel: noteLabel,
     judgeAtShift: judgeAtShift,
     judgeSong: judgeSong,
-    estimateProfile: estimateProfile
+    estimateProfile: estimateProfile,
+    suggestProfileTune: suggestProfileTune
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;

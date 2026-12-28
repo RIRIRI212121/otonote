@@ -81,4 +81,88 @@ for (const vh of [820, 768, 844, 640]) {
 // 下に収まる場合は従来通り対象の下（スマホ縦の見た目を変えない）
 assert.strictEqual(L.coachCardTop(120, 170, 190, 844), 188);
 
+// 音域微調整の提案（歌った感想と判定の食い違い）
+function tuneSong(chestLow, chestHigh, extra) {
+  return Object.assign({ title: "t", chestLow, chestHigh, falsettoHigh: null, highFreq: "frequent", centerHigh: 62 }, extra || {});
+}
+function rated(song, rating) { return { song, rating }; }
+
+// ①判定なのに無理が3曲（最高音=余裕上限）→ 余裕上限を1半音下げる提案
+let tune = L.suggestProfileTune(profile, [
+  rated(tuneSong(50, 67), "muri"), rated(tuneSong(52, 67), "muri"), rated(tuneSong(50, 66), "muri")
+]);
+assert.ok(tune && tune.field === "chestHigh" && tune.direction === "down", "微調整: 余裕上限を下げる提案");
+assert.strictEqual(tune.from, 67);
+assert.strictEqual(tune.to, 66, "微調整: mid2G→mid2F#");
+assert.strictEqual(tune.count, 3);
+
+// 食い違いが2曲だけでは提案しない
+assert.strictEqual(L.suggestProfileTune(profile, [
+  rated(tuneSong(50, 67), "muri"), rated(tuneSong(52, 67), "muri")
+]), null, "微調整: 2曲では提案しない");
+
+// 逆向きの証拠（余裕上限まで余裕で歌えた曲）が拮抗したら提案しない
+assert.strictEqual(L.suggestProfileTune(profile, [
+  rated(tuneSong(50, 67), "muri"), rated(tuneSong(52, 67), "muri"), rated(tuneSong(50, 66), "muri"),
+  rated(tuneSong(50, 67), "easy"), rated(tuneSong(52, 68), "easy")
+]), null, "微調整: 逆向き証拠が拮抗したら提案しない");
+
+// ギリギリは弱い証拠（無理2曲+ギリギリ2曲で提案）
+tune = L.suggestProfileTune(profile, [
+  rated(tuneSong(50, 67), "muri"), rated(tuneSong(52, 67), "muri"),
+  rated(tuneSong(50, 67), "giri"), rated(tuneSong(53, 66), "giri")
+]);
+assert.ok(tune && tune.field === "chestHigh" && tune.count === 4, "微調整: ギリギリは弱い証拠として数える");
+
+// ②判定なのに余裕が3曲（最高音が余裕上限より上）→ 余裕上限を上げる提案
+tune = L.suggestProfileTune(profile, [
+  rated(tuneSong(50, 69), "easy"), rated(tuneSong(52, 69), "easy"), rated(tuneSong(50, 68), "easy")
+]);
+assert.ok(tune && tune.field === "chestHigh" && tune.direction === "up", "微調整: 余裕上限を上げる提案");
+assert.strictEqual(tune.to, 68, "微調整: 上げ幅は控えめに1半音");
+
+// 最低音付近で無理が3曲 → 最低音を上げて狭める提案
+tune = L.suggestProfileTune(profile, [
+  rated(tuneSong(47, 60), "muri"), rated(tuneSong(48, 62), "muri"), rated(tuneSong(47, 64), "muri")
+]);
+assert.ok(tune && tune.field === "chestLow" && tune.direction === "up" && tune.to === 48,
+  "微調整: 最低音を上げる提案");
+
+// 最低音が設定より低いのに余裕が3曲 → 最低音を下げて広げる提案（最大2半音）
+tune = L.suggestProfileTune(profile, [
+  rated(tuneSong(45, 60), "easy"), rated(tuneSong(44, 62), "easy"), rated(tuneSong(45, 64), "easy")
+]);
+assert.ok(tune && tune.field === "chestLow" && tune.direction === "down" && tune.to === 45,
+  "微調整: 最低音を下げる提案");
+
+// 単発（rare）の最高音=限界で無理が3曲 → 限界を下げる提案
+tune = L.suggestProfileTune(profile, [
+  rated(tuneSong(50, 69, { highFreq: "rare" }), "muri"),
+  rated(tuneSong(52, 69, { highFreq: "rare" }), "muri"),
+  rated(tuneSong(50, 68, { highFreq: "rare" }), "muri")
+]);
+assert.ok(tune && tune.field === "chestLimit" && tune.direction === "down" && tune.to === 68,
+  "微調整: 単発限界を下げる提案");
+
+// 裏声最高音=設定で無理が3曲 → 裏声を下げる提案
+tune = L.suggestProfileTune(profile, [
+  rated(tuneSong(50, 60, { falsettoHigh: 72 }), "muri"),
+  rated(tuneSong(52, 62, { falsettoHigh: 72 }), "muri"),
+  rated(tuneSong(50, 64, { falsettoHigh: 71 }), "muri")
+]);
+assert.ok(tune && tune.field === "falsettoHigh" && tune.direction === "down" && tune.to === 71,
+  "微調整: 裏声最高音を下げる提案");
+
+// 両方向に食い違いが拮抗したら提案しない
+assert.strictEqual(L.suggestProfileTune(profile, [
+  rated(tuneSong(50, 67), "muri"), rated(tuneSong(52, 67), "muri"), rated(tuneSong(50, 66), "muri"),
+  rated(tuneSong(50, 69), "easy"), rated(tuneSong(52, 69), "easy"), rated(tuneSong(50, 68), "easy")
+]), null, "微調整: 両方向拮抗では提案しない");
+
+// 開発者の実評価では誤提案しない
+assert.strictEqual(L.suggestProfileTune(profile, [
+  rated(sakura, "easy"), rated(lemon, "easy"), rated(orange, "easy"),
+  rated(ballad, "muri"), rated(happy, "muri"), rated(seishun, "muri"), rated(dandan, "muri")
+]), null, "微調整: 実評価で誤提案しない");
+
 console.log("all tests passed");

@@ -861,6 +861,27 @@ main { border-radius: var(--radius); margin-top: 14px; }
   .share-image-btn { width: 100%; }
 }
 
+/* 音域微調整の提案カード（音域タブ上部） */
+.profile-tune-card {
+  background: #fff8ee; border: 1px solid var(--accent);
+  border-radius: var(--radius); padding: 14px 16px; margin: 10px 0 6px;
+}
+.profile-tune-title { font-weight: 800; margin-bottom: 6px; }
+.profile-tune-reason { margin: 0 0 6px; font-size: 0.92rem; line-height: 1.6; }
+.profile-tune-change { margin: 0 0 10px; font-size: 0.98rem; }
+.profile-tune-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.profile-tune-apply { flex: 1; min-height: 48px; }
+.profile-tune-dismiss {
+  flex: 1; min-height: 48px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer;
+}
+/* 提案があるとき音域タブにドットを出す */
+.tab.has-tune { position: relative; }
+.tab.has-tune::after {
+  content: ""; position: absolute; top: 6px; right: calc(50% - 26px);
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+}
+
 /* ?fresh=1 お試しモードの表示（下部タブの上に小さく固定） */
 .fresh-badge {
   position: fixed; left: 50%; transform: translateX(-50%);
