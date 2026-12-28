@@ -18,7 +18,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "クリスマスソング",
   "damRank": 1,
   "id": "dam-1",
-  "releaseYear": 2015
+  "releaseYear": 2015,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "strobo",
@@ -37,7 +41,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "怪獣の花唄",
   "damRank": 2,
   "id": "dam-2",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -56,7 +64,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-17714.html",
   "title": "好きすぎて滅！",
   "id": "dam-3",
-  "releaseYear": 2025
+  "releaseYear": 2025,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -74,7 +85,10 @@ window.OTO_SONGS_RESEARCHED = [
   "note": "CMサウンドロゴ（約3秒）。音域データはatwikiのmid1G〜mid2Eのみ確認でき、裏声・中心音域の出典は見つからなかったためnull。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html",
   "title": "伯方の塩",
-  "id": "dam-4"
+  "id": "dam-4",
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": "replica",
@@ -93,7 +107,10 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "しわあわせ",
   "damRank": 5,
   "id": "dam-5",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -112,7 +129,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "残酷な天使のテーゼ",
   "damRank": 6,
   "id": "dam-6",
-  "releaseYear": 1995
+  "releaseYear": 1995,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": "TOP OF THE POPS",
@@ -131,7 +152,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "白い恋人達",
   "damRank": 7,
   "id": "dam-7",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -150,7 +175,10 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "マリーゴールド",
   "damRank": 8,
   "id": "dam-8",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": "夏雲ノイズ",
@@ -169,7 +197,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "奏(かなで)",
   "damRank": 9,
   "id": "dam-9",
-  "releaseYear": 2004
+  "releaseYear": 2004,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -188,7 +220,10 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "さよならエレジー",
   "damRank": 10,
   "id": "dam-10",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": null,
@@ -226,7 +261,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "水平線",
   "damRank": 12,
   "id": "dam-12",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -245,7 +284,10 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "サウダージ",
   "damRank": 13,
   "id": "dam-13",
-  "releaseYear": 2000
+  "releaseYear": 2000,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": "10",
@@ -264,7 +306,10 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "ダーリン",
   "damRank": 14,
   "id": "dam-14",
-  "releaseYear": 2025
+  "releaseYear": 2025,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -283,7 +328,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "愛のかたまり",
   "damRank": 15,
   "id": "dam-15",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "壱",
@@ -302,7 +351,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "ドライフラワー",
   "damRank": 16,
   "id": "dam-16",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -321,7 +374,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/sharan-q/single-bed",
   "title": "シングルベッド",
   "id": "dam-17",
-  "releaseYear": 1994
+  "releaseYear": 1994,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "MESSAGE",
@@ -340,7 +397,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "小さな恋のうた",
   "damRank": 18,
   "id": "dam-18",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": "インディゴ地平線",
@@ -359,7 +420,10 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "チェリー",
   "damRank": 19,
   "id": "dam-19",
-  "releaseYear": 1996
+  "releaseYear": 1996,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": null,
@@ -378,7 +442,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "高嶺の花子さん",
   "damRank": 20,
   "id": "dam-20",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -397,7 +465,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "雪の華",
   "damRank": 21,
   "id": "dam-21",
-  "releaseYear": 2003
+  "releaseYear": 2003,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -416,7 +488,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "ヒロイン",
   "damRank": 22,
   "id": "dam-22",
-  "releaseYear": 2015
+  "releaseYear": 2015,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -435,7 +511,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-8830.html",
   "title": "最後の雨",
   "id": "dam-23",
-  "releaseYear": 1992
+  "releaseYear": 1992,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -454,7 +534,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "点描の唄(feat.井上苑子)",
   "damRank": 24,
   "id": "dam-24",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -473,7 +557,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "Story",
   "damRank": 25,
   "id": "dam-25",
-  "releaseYear": 2005
+  "releaseYear": 2005,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -511,7 +599,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "ひまわりの約束",
   "damRank": 27,
   "id": "dam-27",
-  "releaseYear": 2014
+  "releaseYear": 2014,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -549,7 +641,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/24842292.html",
   "title": "世界が終るまでは…",
   "id": "dam-29",
-  "releaseYear": 1996
+  "releaseYear": 1996,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -568,7 +664,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-17033.html",
   "title": "とくべチュ、して",
   "id": "dam-30",
-  "releaseYear": 2025
+  "releaseYear": 2025,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "カブトムシ",
@@ -587,7 +686,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/18043287.html",
   "note": "地声mid1G#(G#3)〜hiC(C5)、裏声hiF(F5)。onkey.fmは全体をF#3〜D#5と異なる値で掲載。アルバムは別出典で確認。",
   "id": "dam-31",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "メリクリ",
@@ -606,7 +709,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-11848.html",
   "note": "地声mid1D#(D#3)〜hiD#(D#5)、裏声hiD#(D#5)。一部サイトはmid1E〜hiFと掲載するが、複数出典の一致する値を採用。",
   "id": "dam-32",
-  "releaseYear": 2004
+  "releaseYear": 2004,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "木綿のハンカチーフ",
@@ -625,7 +732,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/kk0201kk0714/search?andor=and&keyword=%E6%9C%A8%E7%B6%BF%E3%81%AE%E3%83%8F%E3%83%B3%E3%82%AB%E3%83%81%E3%83%BC%E3%83%95",
   "note": "地声mid2A(A3)〜hiB(B4)、裏声hiC#(C#5)。全体A3〜C#5は他出典とも一致するが地声/裏声の内訳は単一出典のため自信度中。アルバムは別出典で確認（初出アルバム、シングルは再録音）。",
   "id": "dam-33",
-  "releaseYear": 1975
+  "releaseYear": 1975,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "title": "糸",
@@ -644,7 +754,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/nakazima-miyuki/ito",
   "note": "地声mid1F(F3)〜hiA#(A#4)、裏声なし。別出典は最高音を地声・裏声同音として扱う。アルバムは別出典で確認。",
   "id": "dam-34",
-  "releaseYear": 1992
+  "releaseYear": 1992,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -663,7 +777,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "ライラック",
   "damRank": 35,
   "id": "dam-35",
-  "releaseYear": 2024
+  "releaseYear": 2024,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "ハナミズキ",
@@ -682,7 +800,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-7245.html",
   "note": "地声mid1G#(G#3)〜hiB(B4)、裏声hiC#(C#5、ラストサビで1回)。",
   "id": "dam-36",
-  "releaseYear": 2004
+  "releaseYear": 2004,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "366日",
@@ -701,7 +823,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/hy/366-days",
   "note": "地声mid1F(F3)〜hiD#(D#5)、裏声hiG#(G#5、ラストサビで1回)。一部一覧はmid1E〜hiFと掲載。グループ曲のため曲全体の音域。",
   "id": "dam-37",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "アイノカタチ feat.HIDE(GReeeeN)",
@@ -720,7 +846,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-18780.html",
   "note": "地声mid1G#(G#3)〜hiE(E5)、裏声hiC#(C#5)。中心音域D#4〜A#4はonkey.fmの値（同サイトの全体音域はG#3〜C5と異なる）。HIDEはコーラス参加、曲全体の音域。アルバムは公式サイトで確認。",
   "id": "dam-38",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "丸の内サディスティック",
@@ -739,7 +869,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://nashikoe.com/5664/",
   "note": "地声mid2A#(A#3)〜hiD#(D#5)。裏声hiG(G5)はアウトロのフェイク/アドリブで通常メロディ外（KKTI等）、地声最高音には含めていない。アルバムは別出典で確認。",
   "id": "dam-39",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "title": "爆裂愛してる",
@@ -777,7 +910,10 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "島人ぬ宝",
   "damRank": 41,
   "id": "dam-41",
-  "releaseYear": 2002
+  "releaseYear": 2002,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": "あっ、ども。おひさしぶりです。",
@@ -796,7 +932,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "キセキ",
   "damRank": 42,
   "id": "dam-42",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -815,7 +955,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "花束",
   "damRank": 43,
   "id": "dam-43",
-  "releaseYear": 2011
+  "releaseYear": 2011,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "HORIZON",
@@ -834,7 +978,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "粉雪",
   "damRank": 44,
   "id": "dam-44",
-  "releaseYear": 2005
+  "releaseYear": 2005,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "CAFE JAPAN",
@@ -853,7 +1001,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "メロディー",
   "damRank": 46,
   "id": "dam-46",
-  "releaseYear": 1996
+  "releaseYear": 1996,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -872,7 +1024,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "大阪LOVER",
   "damRank": 47,
   "id": "dam-47",
-  "releaseYear": 2007
+  "releaseYear": 2007,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -891,7 +1047,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "愛をこめて花束を",
   "damRank": 49,
   "id": "dam-49",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "十七歳の地図",
@@ -910,7 +1070,11 @@ window.OTO_SONGS_RESEARCHED = [
   "title": "I LOVE YOU",
   "damRank": 50,
   "id": "dam-50",
-  "releaseYear": 1983
+  "releaseYear": 1983,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "結び",
@@ -948,7 +1112,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-11783.html",
   "note": "地声mid1E(E3)〜mid2G#(G#4)。Aメロ後半のhiAはフェイクのため最高音に含めていない。一部サイトのhiF等の表記は他出典と大きく食い違うため採用していない。",
   "id": "dam-52",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "津軽海峡・冬景色",
@@ -967,7 +1135,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://hisatono.com/tono/%e6%b4%a5%e8%bb%bd%e6%b5%b7%e5%b3%a1%e3%83%bb%e5%86%ac%e6%99%af%e8%89%b2-%e7%9f%b3%e5%b7%9d%e3%81%95%e3%82%86%e3%82%8a%e3%81%ae%e3%82%ab%e3%83%a9%e3%82%aa%e3%82%b1dam%e9%9f%b3%e5%9f%9f%e3%81%a8/",
   "note": "DAM音域はmid2A〜hiD（17半音、A3〜D5に相当）で地声/裏声の区別なし。ラスサビ区間の別出典では地声最高hiC・裏声最高hiDとされるためその区別を採用。うたキー掲載の石川さゆり版mid1F#〜hiCとは食い違う。表記のmid2Aは科学的音名A3=57。",
   "id": "dam-53",
-  "releaseYear": 1977
+  "releaseYear": 1977,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "アゲハ蝶",
@@ -986,7 +1158,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/p-graffiti/ageha",
   "note": "地声mid1G(G3)〜mid2G#(G#4)、裏声なし。中心音域C4〜E4はonkey.fmの測定による。最高音の頻度は出典内で『多く登場』と『一瞬』の両記述がある。",
   "id": "dam-54",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "いつかのメリークリスマス",
@@ -1005,7 +1181,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.music-key.com/bz/",
   "note": "地声mid1E〜hiA、裏声記載なし。サビではmid2Gが頻出。一部サイトでは最低音mid1D表記も見られるが複数出典はmid1E。",
   "id": "dam-55",
-  "releaseYear": 1992
+  "releaseYear": 1992,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "ケセラセラ",
@@ -1024,7 +1204,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-9903.html",
   "note": "地声mid1C#(C#3)〜hiC#(C#5)、裏声hiF(F5)。最低音は瞬間的で重要度が低いと出典が注記。onkey.fmの機械測定E3〜D#5とは食い違う。",
   "id": "dam-56-2",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "Pretender",
@@ -1043,7 +1227,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/17529472.html",
   "note": "地声mid1D#(D#3)〜hiC(C5)、裏声hiC#(C#5)。中心音域C4〜G#4はonkey.fmの測定による。",
   "id": "dam-56",
-  "releaseYear": 2019
+  "releaseYear": 2019,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "title": "IRIS OUT",
@@ -1062,7 +1249,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-16770.html",
   "note": "地声lowG#(G#2)〜hiA(A4)・裏声hiB(B4)。最低音をlowG(G2)とする出典、裏声をhiC/hiD#とする出典もあり食い違う。アウトロのシャウトmid2G#は最高音以下",
   "id": "dam-58",
-  "releaseYear": 2025
+  "releaseYear": 2025,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Lovers Again",
@@ -1081,7 +1271,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/exile/lovers-again",
   "note": "グループ曲全体の値。地声mid1D#(D#3)〜mid2F#(F#4)・裏声mid2G#(G#4)。最低音はCメロで瞬音1回のみで、それを除くとmid1G#。最低音をmid1Fとする出典もある",
   "id": "dam-59",
-  "releaseYear": 2007
+  "releaseYear": 2007,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "KissHug",
@@ -1100,7 +1294,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-10211.html",
   "note": "地声mid2A(A3)〜hiC(C5、全4回)・裏声hiD#(D#5)。中心音域はkkti.appの安定音域mid2C〜hiBによる",
   "id": "dam-60",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "恋",
@@ -1119,7 +1316,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-14830.html",
   "note": "地声mid1E(E3)〜mid2F#(F#4、全18回)。onkey.fm自動解析はD#3〜C#5と大きく食い違うため採用せず。裏声最高音は出典に明記なし",
   "id": "dam-61",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "First Love",
@@ -1138,7 +1339,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-5847.html",
   "note": "地声mid1E(E3)〜hiD#(D#5、ラストサビで1回)・裏声hiF(F5、同2回)。通常サビの地声最高はhiD。onkey.fmはA3〜D#5と最低音・裏声が食い違う",
   "id": "dam-62",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "イケナイ太陽",
@@ -1157,7 +1362,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onikichosa.com/orange-ikenaisun/",
   "note": "3ボーカル曲全体の値。地声mid1D(D3)〜hiC(C5)。通常サビの最高はhiBで頻出し、hiCは転調後のラスサビのみ。onkey.fm自動解析はE3〜G#4と大きく食い違うため採用せず。裏声最高音は出典に明記なし",
   "id": "dam-63",
-  "releaseYear": 2007
+  "releaseYear": 2007,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "シャルル",
@@ -1176,7 +1385,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/balloon/charles",
   "note": "地声mid1C#(C#3)〜hiA#(A#4)・裏声hiC#(C#5、サビで頻出)。原曲flower版の実音をhiG#等とする出典もあり、出典値はカラオケで男性が歌う基準の音域とみられる",
   "id": "dam-64",
-  "releaseYear": 2016
+  "releaseYear": 2016,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "栄光の架橋",
@@ -1195,7 +1407,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-9576.html",
   "note": "デュオ曲の主旋律の値。地声mid1B(B2)〜hiA(A4、全12回)、裏声なし。最低音は歌い出しの瞬間的な音で実質はmid1E辺り。ハモリパートは地声hiC#まで上がる",
   "id": "dam-65",
-  "releaseYear": 2004
+  "releaseYear": 2004,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -1214,7 +1430,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-8207.html",
   "title": "タッチ",
   "id": "dam-66",
-  "releaseYear": 1985
+  "releaseYear": 1985,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -1233,7 +1453,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/kodakumi-key/",
   "title": "愛のうた",
   "id": "dam-67",
-  "releaseYear": 2007
+  "releaseYear": 2007,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "834.194",
@@ -1252,7 +1476,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/15427798.html",
   "title": "新宝島",
   "id": "dam-68",
-  "releaseYear": 2015
+  "releaseYear": 2015,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -1271,7 +1499,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/sudamasaki/niji",
   "title": "虹",
   "id": "dam-69",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -1290,7 +1522,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/shimizu-shouta/hanataba-melody",
   "title": "花束のかわりにメロディーを",
   "id": "dam-70",
-  "releaseYear": 2015
+  "releaseYear": 2015,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -1309,7 +1545,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onikichosa.com/backnumber-happyend/",
   "title": "ハッピーエンド",
   "id": "dam-71",
-  "releaseYear": 2016
+  "releaseYear": 2016,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -1328,7 +1568,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-16540.html",
   "title": "革命道中",
   "id": "dam-72",
-  "releaseYear": 2025
+  "releaseYear": 2025,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "バラッド3 〜the album of LOVE〜",
@@ -1347,7 +1590,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-12535.html",
   "title": "TSUNAMI",
   "id": "dam-73",
-  "releaseYear": 2000
+  "releaseYear": 2000,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "チェックのワンピース",
@@ -1404,7 +1651,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-8097.html",
   "note": "地声mid1C(C3)〜hiB(B4)ラストサビ3回、裏声hiF#(F#5)2回。中心音域はonkey.fm B3-G#4。ただしonkey.fm自動計測は全体D#3-F5と食い違いあり。",
   "id": "dam-76",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "明日晴れるかな",
@@ -1423,7 +1674,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://music-studio.jp/voice-range-kuwatakeisuke/",
   "note": "地声mid1C(C3)〜mid2G(G4)、裏声hiA#(A#4)。中心音域はkkti.app安定音域mid1D#-mid2F#。2番終了後のシャウトhiFは通常メロディ外のため除外。最低音の位置は出典で特定できずnull。",
   "id": "dam-77",
-  "releaseYear": 2007
+  "releaseYear": 2007,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "HANABI",
@@ -1442,7 +1697,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onikikenkyujo.com/2026/09/13/hanabi%ef%bc%88mrs-children%ef%bc%89%e9%9f%b3%e5%9f%9f/",
   "note": "地声lowG#(G#2)2回〜hiA(A4)1回、裏声なし。中心音域はonkey.fm G#3-D#4。ただしonkey.fm自動計測の最低音はC#3で、瞬間的なlowG#を拾っていない可能性あり。",
   "id": "dam-78",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "title": "いとしのエリー",
@@ -1461,7 +1719,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-18485.html",
   "note": "地声mid1F#(F#3)〜hiA(A4)。中心音域はonkey.fm A3-E4。ラストのフェイク裏声hiD・地声mid1D、出だし英詩の裏声hiDは一瞬/通常メロディ外として除外しfalsettoHighはnull。onkey.fm自動計測はF3-B4と食い違いあり。",
   "id": "dam-79",
-  "releaseYear": 1979
+  "releaseYear": 1979,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "晩餐歌",
@@ -1480,7 +1742,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-11542.html",
   "note": "地声mid1G#(G#3)〜hiC#(C#5)約2-3回（通常サビhiCも複数回）、裏声hiF#(F#5)ラストサビ。中心音域はonkey.fm C4-G#4。出典食い違い: stepupkaraokeは裏声hiF、onkey.fm自動計測は全体G#3-D#5。vocal-rangeは2026年に裏声をhiF#へ修正済みのためそちらを採用。",
   "id": "dam-80",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "ハレンチ",
@@ -1518,7 +1783,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/",
   "note": "mid1F(F3)〜hiD(D5)を採用（KKTIは最高音hiD）。出典間で食い違いあり: うたキーはmid1F〜hiD#(D#5)、showbusiness-rankingはF#3〜D5。地声/裏声の内訳・出現箇所は確認できずnull。。highFreq根拠: 検索スニペットでサビの天城越えフレーズが最高音への跳躍と記載され、歌詞構成上その結句は3番まで各番末に繰り返される（uta-net）。各番サビで高音フレーズ数回程度のためsome。中心音域は追加検索429のため検索スニペット範囲では確認できずnullのまま https://www.uta-net.com/song/352/",
   "id": "dam-82",
-  "releaseYear": 1986
+  "releaseYear": 1986,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "チャンカパーナ",
@@ -1537,7 +1806,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onikichosa.com/news-chankapana/",
   "note": "グループ曲のため曲全体の音域。地声mid1E(E3)〜hiA#(A#4)。通常サビの最高音はhiAで、ラスサビ転調でhiA#になる。うたキーもmid1E〜hiA#で一致。アルバムは別出典で確認。",
   "id": "dam-84",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "怪獣",
@@ -1575,7 +1847,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/remioromen/march9",
   "note": "地声mid1C(C3)〜mid2G(G4)、裏声なし。onkey.fm・音域データ@ウィキとも一致。中心音域はonkey.fmのF3〜C4。アルバムは別出典で確認。",
   "id": "dam-86",
-  "releaseYear": 2004
+  "releaseYear": 2004,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "スパークル (movie ver.)",
@@ -1594,7 +1870,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/radwimps/sparkle",
   "note": "地声mid1C#(C#3)〜mid2G#(G#4)、裏声なし（出典はmovie ver./original ver.を音域上同一として扱う）。中心音域はonkey.fmのB3〜D#4。出典間で食い違いあり: onkey.fm自動解析はF#3〜F#4、カラ音は地声mid1B〜mid2G#、vocal-range.comのoriginal ver.は裏声mid2G#(G#4)をアウトロに記載。",
   "id": "dam-87",
-  "releaseYear": 2016
+  "releaseYear": 2016,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "Love so sweet",
@@ -1613,7 +1893,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/arashi/love-so-sweet",
   "note": "グループ曲のため曲全体の音域。地声mid1D#(D#3)〜hiA(A4)、裏声なし。vocal-range.com等とも一致。中心音域はonkey.fmのB3〜D#4。onkey.fm自動解析の最高音はG4と異なる。アルバムは別出典で確認。",
   "id": "dam-88",
-  "releaseYear": 2007
+  "releaseYear": 2007,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "裸の心",
@@ -1632,7 +1916,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/aimyon/hadakanokokoro",
   "note": "地声mid1F(F3)〜hiC#(C#5)、裏声hiD#(D#5)。vocal-range.com・カラ音とも一致。中心音域はonkey.fmのD4〜A4。一部出典はhiD#までを地声と捉える。アルバムは別出典で確認。",
   "id": "dam-89",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "日曜日",
@@ -1651,7 +1939,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/667699/",
   "note": "うたキー掲載のmid1F(F3)〜hiA(A4)を採用。出典間で食い違いあり: 最高音mid2G#とするサイト、hiCとするKKTI一覧がある。地声/裏声の内訳・出現箇所・頻度は確認できずnull。アルバムは別出典で確認（初出アルバム）。。highFreq根拠: vocal-range.comは地声最高hiAが曲全体で12回程度、サビ等を中心に多く登場と記載。音域データ@ウィキもサビ中心にmid2G・hiA多用と記載 https://vocal-range.com/archives/post-6767.html https://w.atwiki.jp/saikouon_dokoda/pages/743.html 。中心音域は追加検索429のため検索スニペット範囲では確認できずnullのまま",
   "id": "dam-90",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "ロビンソン",
@@ -1670,7 +1961,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/spitz/robinson",
   "note": "地声mid1F#(F#3)〜hiB(B4)、裏声hiC#(C#5)。vocal-range.com等複数出典で一致し、音域データ@ウィキはhiB全16回（地声12回）と記載。中心音域はonkey.fmのB3〜F#4。onkey.fm自動解析の最低音はF3と半音異なる。アルバムは別出典で確認。",
   "id": "dam-91",
-  "releaseYear": 1995
+  "releaseYear": 1995,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "title": "シルエット",
@@ -1689,7 +1983,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-6140.html",
   "note": "地声mid2A(A3)〜hiA(A4)、裏声hiB(B4)。裏声は全体的に多い。",
   "id": "dam-92",
-  "releaseYear": 2014
+  "releaseYear": 2014,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "気まぐれロマンティック",
@@ -1708,7 +2005,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/18150279.html",
   "note": "地声mid2A(A3)〜hiB(B4)、裏声hiD(D5)。hiA・hiA#は多く登場。",
   "id": "dam-93",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "赤い糸",
@@ -1727,7 +2028,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://stepupkaraoke.com/song-introduction/kobukuro/akaiito",
   "note": "デュオ曲全体の音域。地声mid1C#(C#3)〜mid2F#(F#4)、裏声なし。atwiki・showbusinessでは最低音mid1E(E3)と食い違いあり。出典本文に最低音mid1C(C#2)との誤記と思われる箇所あり、表のC#3を採用。",
   "id": "dam-94",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "unravel",
@@ -1746,7 +2050,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/22789620.html",
   "note": "通常メロディの地声最高音としてシャウトを除くhiD(D5)を採用。シャウト部分のhihiA#(A#5、MIDI82、1回のみ)はchestHighに含めていない。地声最低音mid2A#(A#3)、裏声hiG(G5)。atwikiでは地低mid2C・地高hiD#・裏高hihiA#と食い違いあり。",
   "id": "dam-95",
-  "releaseYear": 2014
+  "releaseYear": 2014,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "道",
@@ -1765,7 +2072,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-18455.html",
   "note": "グループ曲全体の音域（原曲は2人歌唱）。地声mid1D(D3)〜mid2G(G4)、裏声hiA(A4)。nashikoeでは最低音mid1B(B2)と食い違いあり。",
   "id": "dam-96",
-  "releaseYear": 2007
+  "releaseYear": 2007,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "未来予想図Ⅱ",
@@ -1784,7 +2095,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/24772657.html",
   "note": "1989年版として地声mid1F#(F#3)〜hiC#(C#5)。2007年リメイク版はラスト最高音hiD#。atwikiによるとラスサビ後のフェイクで地声hiE（2007年版フェイクはhiDまで）があり、通常メロディ外としてchestHighに含めていない。hiA#〜hiBは全体を通して多く登場。",
   "id": "dam-97",
-  "releaseYear": 1989
+  "releaseYear": 1989,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "酒よ",
@@ -1803,7 +2118,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.showbusiness-ranking.net/2020/02/03/post-12910/",
   "note": "E3〜E4（mid1E〜mid2E）。atwikiも同値。utakeyでは最低音mid1D#(D#3)と半音食い違いあり。最高音・最低音の出現位置と裏声有無は出典で確認できずnull。。highFreq根拠: 最高mid2Eの出現位置・回数を記す出典を確認できず（音域一覧・コード譜のみ）。追加検索は429のため検索スニペット範囲で確認し、推測を避けてhighFreq/center/highPositionはnullのまま https://music.j-total.net/data/038yo/005_yoshi_ikuzo/002.html",
   "id": "dam-98",
-  "releaseYear": 1995
+  "releaseYear": 1995,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "天体観測",
@@ -1822,7 +2141,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/16194434.html",
   "note": "地声lowG#(G#2)〜mid2G#(G#4)、裏声なし（stepupkaraoke）。onkey.fmではB2〜G4と食い違いあり。最低音はやや聞き取りにくいと出典に注記。",
   "id": "dam-99",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "幸せ",
@@ -1841,7 +2164,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2231",
   "note": "mid1B(B2)〜hiA(A4)、安定音域mid1D〜mid2Fを中心音域として記録。onkey.fmではD3〜A4、showbusinessではB2〜A#4と食い違いあり。裏声最高音・出現位置・高音頻度は出典で確認できずnull。 highFreq根拠: vocal-range.comが地声最高音hiAの出現箇所をBメロ・サビ・Cメロ等複数箇所に挙げており、単発ではないがサビ全体が高音域というほどでもないためsome。https://vocal-range.com/archives/18380566.html",
   "id": "dam-100",
-  "releaseYear": 2011
+  "releaseYear": 2011,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "第ゼロ感",
@@ -2202,7 +2528,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/768.html",
   "note": "音域データ@ウィキ: 地声mid2A(A3=57)〜hiC(C5=72)、裏高欄は空欄。間奏フェイクの裏hiD(D5=74)は通常メロディ外としてfalsettoHighに含めず注記のみ。出典のmid2AはA区切り表記でA3（課題表記mid1A相当）。単一出典。グループ曲のため曲全体の音域。中心音域の出典なし。",
   "id": "artist-901",
-  "releaseYear": 2017
+  "releaseYear": 2017,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "10年桜",
@@ -2221,7 +2550,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/768.html",
   "note": "音域データ@ウィキ: 地声mid1G(G3=55)〜hiC#(C#5=73)、裏声記載なし。ラスサビ後のAメロでキー+1、hiC#は締めのロングトーンのみでラスサビまでの最高はhiCのためrare。単一出典。グループ曲のため曲全体の音域。中心音域の出典なし。",
   "id": "artist-902",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -2240,7 +2572,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/768.html",
   "title": "365日の紙飛行機",
   "id": "artist-884",
-  "releaseYear": 2015
+  "releaseYear": 2015,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "Beginner",
@@ -2259,7 +2595,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/768.html",
   "note": "音域データ@ウィキ: 地声mid1F(F3=53)〜hiC#(C#5=73)、裏声記載なし。サビでmid2G#・hiA#連発箇所ありとの記載があるが最高音hiC#の頻度記載はないためhighFreqはnull。単一出典。グループ曲のため曲全体の音域。中心音域の出典なし。",
   "id": "artist-899",
-  "releaseYear": 2010
+  "releaseYear": 2010,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -2278,7 +2617,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/768.html",
   "title": "Everyday、カチューシャ",
   "id": "artist-888",
-  "releaseYear": 2011
+  "releaseYear": 2011,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "GIVE ME FIVE!",
@@ -2297,7 +2640,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/768.html",
   "note": "音域データ@ウィキ: 地声mid2B(B3=59)〜hiB(B4=71)、裏声記載なし。hiBは1部分のみで除くとhiAが最高のためrare。出典のmid2BはA区切り表記でB3（課題表記mid1B相当）。単一出典。グループ曲のため曲全体の音域。中心音域の出典なし。",
   "id": "artist-893",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "RIVER",
@@ -2316,7 +2662,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/768.html",
   "note": "音域データ@ウィキ: 地低mid2B(B3=59)、地高欄hiE(E5=76)だが掛け声部分のシャウト相当のためchestHighに含めず、通常メロディ最高のhiC#(C#5=73)を採用。裏高欄hiD(D5=74)をfalsettoHighとし、フェイクの裏hiEは通常メロディ外として含めず注記のみ。出典のmid2BはA区切り表記でB3。単一出典。グループ曲のため曲全体の音域。中心音域の出典なし。",
   "id": "artist-898",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "Seventeen",
@@ -2354,7 +2704,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.musicnotes.com/sheetmusic/jamie-houston/sugar-rush/MN0113042",
   "title": "Sugar Rush",
   "id": "artist-887",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "ギンガムチェック",
@@ -2373,7 +2726,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/768.html",
   "note": "音域データ@ウィキ: 地声mid2B(B3=59)〜hiC(C5=72)、裏声記載なし。出典のmid2BはA区切り表記でB3（課題表記mid1B相当）。単一出典。グループ曲のため曲全体の音域。中心音域の出典なし。",
   "id": "artist-896",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "ジワるDAYS",
@@ -2392,7 +2748,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/768.html",
   "note": "atwiki: 地声mid2A(A3=57)〜hiC(C5=72)、裏声最高hiD(D5=74)は各サビ1回ずつ。単一出典のため中。グループ曲のため曲全体の音域。中心音域・地声最高音の頻度の出典なし。album未確認のためnull。",
   "id": "artist-909",
-  "releaseYear": 2019
+  "releaseYear": 2019,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "ハイテンション",
@@ -2411,7 +2770,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/768.html",
   "note": "atwiki: 地声mid1F#(F#3=54)〜hiC(C5=72)、ラスサビでキー+1。裏声最高hiC#(C#5=73)はイントロとアウトロのフェイクでの使用（chestHighには含めていない）。単一出典のため中。グループ曲のため曲全体の音域。中心音域・高音頻度の出典なし。album未確認のためnull。",
   "id": "artist-910",
-  "releaseYear": 2016
+  "releaseYear": 2016,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -2866,7 +3228,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onkey.fm/songs/ado-watashi-wa-saikyou/",
   "note": "onkey.fm A3(57)〜C5(72)。地声/裏声の区別なしのため全体を地声範囲として記録、裏声はnull。単一出典。",
   "id": "artist-495",
-  "releaseYear": 2024
+  "releaseYear": 2024,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Raven Sky",
@@ -2904,7 +3269,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1184",
   "title": "Tot Musica",
   "id": "artist-488",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "狂言",
@@ -2923,7 +3291,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/44",
   "title": "うっせぇわ",
   "id": "artist-443",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "わたしに花束",
@@ -2980,7 +3352,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1177",
   "title": "ウタカタララバイ",
   "id": "artist-451",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "Adoのベストアドバム",
@@ -3018,7 +3393,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/50",
   "title": "ギラギラ",
   "id": "artist-445",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "クラクラ",
@@ -3037,7 +3415,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hid-sharp/",
   "note": "utakey mid1G(G3=55)〜hiD#(D#5=75)。onkey.fmはG#3(56)〜F5(77)で、最低音に半音の食い違い、F5は裏声最高として採用。KKTI最高音hiD#と地声最高が一致。",
   "id": "artist-494",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "Adoの歌ってみたアルバム",
@@ -3056,7 +3437,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/3121/",
   "title": "ブリキノダンス",
   "id": "artist-486",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "残夢",
@@ -3512,7 +3896,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/28",
   "note": "カラ音: mid1C(C3=48)-hiA(A4=69)、裏高hiB(71)、アルバムIN THE LIFE。C3-A4の別出典2件とも最低・最高一致。一方音域データwikiは最低音を表記mid2A(A3=57)・裏声なしとするため表記割れとして中",
   "id": "artist-742",
-  "releaseYear": 1991
+  "releaseYear": 1991,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -3531,7 +3919,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/28",
   "title": "BLOWIN'",
   "id": "artist-747",
-  "releaseYear": 1992
+  "releaseYear": 1992,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": "SURVIVE",
@@ -3550,7 +3942,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2326",
   "title": "Calling",
   "id": "artist-750",
-  "releaseYear": 1997
+  "releaseYear": 1997,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "RISKY",
@@ -3569,7 +3965,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/28",
   "title": "Easy Come, Easy Go!",
   "id": "artist-752",
-  "releaseYear": 1990
+  "releaseYear": 1990,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Get Wild",
@@ -3588,7 +3987,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hid-sharp/",
   "note": "B'zによるTM NETWORKカバー版。うたキー(機械解析とみられる一覧)のみでmid1D(50)-hiD#(75)。他出典で裏付けが取れず、hiD#がシャウト/フェイクを含む可能性を排除できないため低。裏声・中心音域・高音頻度・位置は不明。TM NETWORK原曲版の音域とは異なる",
   "id": "artist-761",
-  "releaseYear": 2024
+  "releaseYear": 2024,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "LADY NAVIGATION",
@@ -3607,7 +4010,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/28",
   "note": "カラ音・音域データ@wiki一致: 地声mid1F#(54)-hiB(71)、裏声なし。原曲はオリジナルアルバム未収録でベスト盤が初収録。中心音域・高音頻度・位置は出典に明記なし",
   "id": "artist-757",
-  "releaseYear": 1991
+  "releaseYear": 1991,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "LOVE PHANTOM",
@@ -3626,7 +4033,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/263.html",
   "note": "音域データwiki・カラ音一致: mid1F#(54)-hiB(71)、裏声なし。別ランキングは最低音C#3(49)と食い違うため中。ラストのゲスト・ソプラノ／コーラスのhihiBはリード歌唱でないため除外。アルバムLOOSEを確認",
   "id": "artist-736",
-  "releaseYear": 1995
+  "releaseYear": 1995,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "Liar! Liar!",
@@ -3645,7 +4056,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/28",
   "note": "カラ音: 地声mid2A#(58)-hiD#(75)、裏声なし。音域データ@wikiも最高音hiD#でラスサビのみ、それ以前はhiC#までのため高音頻度rare。最低音位置・中心音域は出典に明記なし",
   "id": "artist-760",
-  "releaseYear": 1997
+  "releaseYear": 1997,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -3664,7 +4078,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/28",
   "title": "OCEAN",
   "id": "artist-744",
-  "releaseYear": 2005
+  "releaseYear": 2005,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "RUN",
@@ -3702,7 +4119,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/28",
   "note": "カラ音・音域データ@wiki一致: 地声mid1G(55)-hiC#(73)。出だしとラストに裏声があるが裏声最高音は要検証表記のためnull。中心音域・高音頻度・位置は出典に明記なし",
   "id": "artist-762",
-  "releaseYear": 1991
+  "releaseYear": 1991,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "RUN",
@@ -5298,7 +5718,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-12436.html",
   "note": "vocal-range: 地声mid1A(A2)〜mid2F#(F#4)。nashikoe・utakeyも一致。冒頭ラップパートは調査対象外。裏声最高は未確認。2024年配信シングル。",
   "releaseYear": 2024,
-  "id": "artist-1868"
+  "id": "artist-1868",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "Mirage",
@@ -5450,7 +5874,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-14965.html",
   "note": "vocal-range: 地声mid1D#(D#3)〜mid2G(G4)。utakeyも一致。冒頭の主旋律が分かりにくい部分（lowG#含む）は除外。裏声最高は未確認。2024年配信シングル。",
   "releaseYear": 2024,
-  "id": "artist-1869"
+  "id": "artist-1869",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "サントラ",
@@ -5488,7 +5916,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/116/",
   "note": "utakeyアーティスト一覧: mid1G(G3)〜hiA(A4)。地声/裏声の区別なしのため全体音域として記録し自信度低。2022年配信シングル。",
   "releaseYear": 2022,
-  "id": "artist-1879"
+  "id": "artist-1879",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "ビリケン",
@@ -6077,7 +6508,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/100",
   "title": "Choo Choo TRAIN",
   "id": "artist-619",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "EXILE PRIDE 〜こんな世界を愛するため〜",
@@ -6096,7 +6531,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/ldh_ex/pages/124.html",
   "note": "EXILE音域調査（atwiki）: 地声mid1F(F3=53)〜mid2G(G4=67)、裏声最高hiB(B4=71)。グループ曲全体の音域。単一出典のためconfidence中。",
   "id": "artist-634",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "EXIT",
@@ -6190,7 +6628,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/163.html",
   "note": "主旋律パート基準。音域データ@ウィキ: 地声mid1A〜hiA(A4=69)、裏声最高hiA#(A#4=70)。出典のmid1AはA/B区切りの表記割れのため実音A2=45として換算（WAVE基準のlowA相当）。うたキーは最高hiA・裏声hiA#で一致するが最低音loG(G2=43)と食い違い、主旋律外の低音ハモリ/機械解析の可能性を排除できないため採用せず。RAG MUSICでもサビのファルセットに言及。",
   "id": "artist-1407",
-  "releaseYear": 2006
+  "releaseYear": 2006,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "Happy Birthday",
@@ -6209,7 +6650,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://ototoy.jp/_/default/p/2335968",
   "note": "主旋律パート基準で調査したが、地声/裏声音域を数値で示す出典を確認できなかったためchestLow/chestHigh/falsettoHighはnull。推測では埋めていない。sourceUrlはアルバム『ASIA』収録の確認出典であり音域出典ではない。",
   "id": "artist-1410",
-  "releaseYear": 2006
+  "releaseYear": 2006,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "Heads or Tails",
@@ -7291,7 +7735,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/936.html",
   "note": "atwiki: 地声mid1C#-mid2G#、裏声なし。NEWS提供曲のセルフカバーで音域はNEWS版と同じとされ、NEWS版KKTIもmid1C#-mid2G#で一致。GReeeeN版単独の複数出典が弱いため中。中心音域はNEWS版値のためnull。アルバム収録は検索で確認",
   "id": "artist-768",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -7443,7 +7891,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/936.html",
   "note": "音域データwiki・カラ音一致: lowF#(F#2)-hiA#(A#4)、裏声-。サビ等以外は音程低め",
   "id": "artist-787",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "人",
@@ -8830,7 +9281,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/33",
   "note": "KKTI・atwiki一致: 地声mid1G〜hiA、裏声最高hiF。A基準換算でG3〜A4、裏F5。曲ラストのフェイク裏hiF#は除外。ラスサビ転調+1。2021年シングル。",
   "releaseYear": 2021,
-  "id": "artist-1797"
+  "id": "artist-1797",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Prayer X",
@@ -8849,7 +9303,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1039.html",
   "note": "atwiki・カラ音一致: 地声mid1C#〜mid2G#、裏声最高hiD#。A基準換算でC#3〜G#4、裏D#5。KKTIも最低mid1C#・最高hiD#。サビは裏声主体。2018年シングル、Sympa収録。",
   "releaseYear": 2018,
-  "id": "artist-1796"
+  "id": "artist-1796",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "SPECIALZ",
@@ -8887,7 +9344,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1039.html",
   "note": "atwiki: 地声mid1E〜hiA、裏声最高hiE。A基準換算でE3〜A4、裏E5。KKTIも最低mid1E・最高hiEで一致。裏声はサビ終わりのフレーズのみ。2022年シングル（アルバムはSTARDOM ALBUM ver.収録）。",
   "releaseYear": 2022,
-  "id": "artist-1805"
+  "id": "artist-1805",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "TWILIGHT!!!",
@@ -8925,7 +9385,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1039.html",
   "note": "atwiki・カラ音一致: 地声mid1C#〜hiA#、裏声最高hiB。A基準換算でC#3〜A#4、裏B4。KKTIも最高hiB。2番サビ前で転調+1、裏声はラストAメロのみ。2019年先行配信、CEREMONY収録。",
   "releaseYear": 2019,
-  "id": "artist-1795"
+  "id": "artist-1795",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Vinyl",
@@ -8963,7 +9426,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1039.html",
   "note": "atwiki・KKTI一致: 地声mid1A#〜hiA#、主旋律に裏声なし。A基準換算でA#2〜A#4。曲ラストの裏hiGシャウトは除外しfalsettoHighはnull。2020年CEREMONY収録。",
   "releaseYear": 2020,
-  "id": "artist-1800"
+  "id": "artist-1800",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "ねっこ",
@@ -8982,7 +9448,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2349",
   "note": "KKTI・atwiki一致: 地声mid1F〜hiA#、裏声最高hiF#。A基準換算でF3〜A#4、裏F#5。ラスサビ転調+4、裏hiF#はラスサビ終盤で1回のみ。2024年配信シングル。",
   "releaseYear": 2024,
-  "id": "artist-1801"
+  "id": "artist-1801",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "カメレオン",
@@ -9001,7 +9470,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1039.html",
   "note": "atwiki: 地声mid1A〜hiA、裏声最高hiD。A基準換算でA2〜A4、裏D5。最低音はラスサビの常田パート（井口パート最低はmid1G=G3）、ラスサビ副旋律の裏hiFは除外。KKTIは最低mid1F#・最高hiDと割れるため中。2022年シングル。",
   "releaseYear": 2022,
-  "id": "artist-1792"
+  "id": "artist-1792",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "一途",
@@ -9020,7 +9492,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/36",
   "note": "KKTI・atwiki一致: 地声mid1F#〜hiA#、裏声最高hiD。A基準換算でF#3〜A#4、裏D5。別出典は地声最高をhiAとするため中。主旋律のみ。2021年シングル（アルバムはALBUM ver.収録）。",
   "releaseYear": 2021,
-  "id": "artist-1790"
+  "id": "artist-1790",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "三文小説",
@@ -9191,7 +9667,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2317",
   "note": "KKTI: 最低mid1D(D3)、地声上限hiA、最高hiA#(A#4)は裏声、安定音域mid1F-mid2F#。stepupkaraokeも地声hiA・裏声hiA#で一致。最低音はKKTIのみのため中",
   "id": "artist-809",
-  "releaseYear": 1994
+  "releaseYear": 1994,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Caress of Venus",
@@ -9248,7 +9727,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/253",
   "title": "DIVE TO BLUE",
   "id": "artist-816",
-  "releaseYear": 1998
+  "releaseYear": 1998,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "Driver's High",
@@ -9267,7 +9750,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.ragnet.co.jp/en-us/high-tone-songs/18",
   "note": "RAG: 音域mid1E(E3=52)〜hiB(B4=71)、hiBはミックスボイスで計6回。KKTI一覧(https://kkti.app/key/songs/)でも最高音hiBで一致。裏声最高・中心音域の出典なし（hiBは裏声として扱わずchestHighに記録）。album『Ark』収録はWikipedia検索結果で確認。グループ曲のため曲全体の音域。",
   "id": "artist-912",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": "ark",
@@ -9286,7 +9773,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kimikey-app.vercel.app/songs/heaven-s-drive-823/",
   "title": "HEAVEN'S DRIVE",
   "id": "artist-820",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "HONEY",
@@ -9305,7 +9795,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/335",
   "note": "KKTI: 最低mid1F(F3)、地声上限hiA、最高hiD(D5)は裏声、安定音域mid1G#-hiA#。stepupkaraokeも地声hiA・裏声hiDで一致。鬼レンチャンDBはサビ範囲としてhiD-mid1Gと最低音が異なるため中",
   "id": "artist-805",
-  "releaseYear": 1998
+  "releaseYear": 1998,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "Killing Me",
@@ -9324,7 +9818,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/291.html",
   "note": "音域データ@ウィキとKKTI一覧で最高音hiA(A4=69)一致（KKTI表記はKillng Me）。最低音は再調査でも出典を確認できなかったためchestLowはnull。裏声の区別も確認できずfalsettoHighはnull。",
   "id": "artist-829",
-  "releaseYear": 2005
+  "releaseYear": 2005,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "LOST HEAVEN",
@@ -9381,7 +9878,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/254",
   "note": "KKTI: mid1C(C3)-hiC(C5)、安定音域mid1D#-mid2G#、地声上限hiC。stepupkaraokeも地声hiC・裏声なしで一致。最低音はKKTIのみのため中",
   "id": "artist-812",
-  "releaseYear": 2005
+  "releaseYear": 2005,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "KISS",
@@ -9400,7 +9900,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/13402/",
   "title": "MY HEART DRAWS A DREAM",
   "id": "artist-822",
-  "releaseYear": 2007
+  "releaseYear": 2007,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "REAL",
@@ -10806,7 +11309,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "title": "1999年、夏、沖縄",
   "id": "artist-1148",
-  "releaseYear": 2000
+  "releaseYear": 2000,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "365日",
@@ -10825,7 +11331,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/226",
   "note": "KKTI:最低mid1A#(A#2=46)、地声上限hiA#(A#4=70)、最高hiC(C5=72)は裏声、安定音域mid1C#(C#3=49)〜mid2G#(G#4=68)。stepupkaraokeも裏声最高hiCで一致。カラ音に掲載なし。アルバムはWikipedia検索結果でSENSE収録を確認。",
   "id": "artist-276",
-  "releaseYear": 2010
+  "releaseYear": 2010,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "BOLERO",
@@ -10844,7 +11354,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/281.html",
   "title": "ALIVE",
   "id": "artist-1126",
-  "releaseYear": 1997
+  "releaseYear": 1997,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "Again",
@@ -10882,7 +11395,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "note": "カラ音:地声mid1C#(C#3)～hiA(A4)、裏高hiB(B4)。KKTIの最高音hiBは裏声込みとみられる。",
   "id": "artist-292",
-  "releaseYear": 2005
+  "releaseYear": 2005,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "Q",
@@ -10901,7 +11417,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/mc_onniki/pages/15.html",
   "title": "CENTER OF UNIVERSE",
   "id": "artist-1136",
-  "releaseYear": 2000
+  "releaseYear": 2000,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "Atomic Heart",
@@ -10920,7 +11439,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "title": "CROSS ROAD",
   "id": "artist-282",
-  "releaseYear": 1993
+  "releaseYear": 1993,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": "BOLERO",
@@ -10939,7 +11461,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "title": "Everything (It's you)",
   "id": "artist-285",
-  "releaseYear": 1997
+  "releaseYear": 1997,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "SUPERMARKET FANTASY",
@@ -10958,7 +11484,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "title": "GIFT",
   "id": "artist-283",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "シフクノオト",
@@ -10977,7 +11507,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/2",
   "title": "HERO",
   "id": "artist-289",
-  "releaseYear": 2002
+  "releaseYear": 2002,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "DISCOVERY",
@@ -12094,7 +12628,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/mrs-green-apple-key/",
   "title": "ANTENNA",
   "id": "artist-37",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "POPS",
@@ -12132,7 +12669,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/mrs-green-apple-key/",
   "title": "Magic",
   "id": "artist-43",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "Variety",
@@ -12151,7 +12691,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/mrs-green-apple-key/",
   "title": "StaRt",
   "id": "artist-40",
-  "releaseYear": 2015
+  "releaseYear": 2015,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Variety",
@@ -12189,7 +12732,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/mrs-green-apple-key/",
   "title": "WanteD! WanteD!",
   "id": "artist-48",
-  "releaseYear": 2017
+  "releaseYear": 2017,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "familie",
@@ -12208,7 +12754,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/mrs-green-apple-key/",
   "note": "voice-key/音域研究所とも地声mid1B(B2=47)〜mid2F#(66)、裏声hiB(71)。onkey.fmはD#3(51)〜B4(71)、中心A3〜D4で最低音が食い違う。429のためKKTI個別ページは未確認、検索スニペットで複数出典一致を確認。",
   "id": "artist-52",
-  "releaseYear": 2024
+  "releaseYear": 2024,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "POPS",
@@ -13709,7 +14258,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki・karaoto・music-studio・KKTI一致: 地声mid1D#〜hiD#、裏声なし。A区切り換算でD#3〜D#5。最高音はCメロで1回のみ。2011年アルバム収録。",
   "releaseYear": 2011,
-  "id": "artist-1861"
+  "id": "artist-1861",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "Change",
@@ -13728,7 +14280,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki・utakey(hiA#一覧)一致: 地声mid1G〜hiA#、裏声なし。A区切り換算でG3〜A#4。utakey別一覧のhiD#は裏声/フェイクの可能性があり主旋律地声から除外したため中。2018年シングル。",
   "releaseYear": 2018,
-  "id": "artist-1867"
+  "id": "artist-1867",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Clock Strikes",
@@ -13747,7 +14302,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hia-sharp/",
   "note": "utakey検索スニペットのみ: mid2A#〜hiA#。A区切り換算でA#3〜A#4。atwiki/karaotoに掲載なく地声/裏声の内訳不明のため裏声null・低。2013年アルバム収録。",
   "releaseYear": 2013,
-  "id": "artist-1858"
+  "id": "artist-1858",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "Deeper Deeper",
@@ -13766,7 +14324,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki・karaoto一致: 地声mid1E〜hiB、裏声なし。A区切り換算でE3〜B4。music-studioは最低mid2B(B3)と割れる(瞬音除外の可能性)ため中。2013年シングル。",
   "releaseYear": 2013,
-  "id": "artist-1866"
+  "id": "artist-1866",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Heartache",
@@ -13785,7 +14346,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki・karaoto一致: 地声mid1G#〜hiC#、裏声最高hiC#。A区切り換算でG#3〜C#5、裏C#5。最高音は最後のみ地声で他は裏声。独立出典が乏しいため中。2015年アルバム収録。",
   "releaseYear": 2015,
-  "id": "artist-1855"
+  "id": "artist-1855",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "Mighty Long Fall",
@@ -13804,7 +14368,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki・karaoto・music-studio・KKTI一致: 地声mid1F#〜hiC#、裏声最高hiC#。A区切り換算でF#3〜C#5、裏C#5。2014年シングル。",
   "releaseYear": 2014,
-  "id": "artist-1854"
+  "id": "artist-1854",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Nobody's Home",
@@ -13823,7 +14390,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki・karaoto一致: 地声mid1G〜hiD、裏声なし。A区切り換算でG3〜D5。hiDはラスサビで3回。独立出典が乏しいため中。2010年アルバム収録。",
   "releaseYear": 2010,
-  "id": "artist-1864"
+  "id": "artist-1864",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "Re:make",
@@ -13842,7 +14412,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki・karaoto・music-studio一致: 地声mid1B〜hiB、裏声なし。A区切り換算でB2〜B4。コーラス含む最高hiDは主旋律外として除外。2011年アルバム収録。",
   "releaseYear": 2011,
-  "id": "artist-1860"
+  "id": "artist-1860",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Renegades",
@@ -13861,7 +14434,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki: 地声mid1D〜hiC、裏声最高hiD。A区切り換算でD3〜C5、裏D5。ラスサビ前後のフェイク地声hiDは主旋律外として除外(KKTIは最高hiD表記)のため中。2021年シングル。",
   "releaseYear": 2021,
-  "id": "artist-1856"
+  "id": "artist-1856",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Stand Out Fit In",
@@ -13880,7 +14456,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki: 地声mid1F#〜hiB、裏声最高hiD#。A区切り換算でF#3〜B4、裏D#5。utakeyは最低mid1F(F3)と割れるため中。2018年配信シングル。",
   "releaseYear": 2018,
-  "id": "artist-1851"
+  "id": "artist-1851",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Taking Off",
@@ -13899,7 +14478,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki(た行)・karaoto・KKTI一致: 地声mid1E〜hiC#、裏声最高hiB。A区切り換算でE3〜C#5、裏B4。atwikiのAmbitions欄は最低mid1F#と割れるため中。2016年配信シングル。",
   "releaseYear": 2016,
-  "id": "artist-1865"
+  "id": "artist-1865",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "The Beginning",
@@ -13918,7 +14500,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/546.html",
   "note": "atwiki・karaoto・music-studio・KKTI一致: 地声mid1C〜hiC、裏声なし。A区切り換算でC3〜C5。2012年シングル。",
   "releaseYear": 2012,
-  "id": "artist-1849"
+  "id": "artist-1849",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "Wasted Nights",
@@ -14127,7 +14713,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://nashikoe.com/5428/",
   "title": "115万キロのフィルム",
   "id": "artist-158",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "Rejoice",
@@ -14146,7 +14735,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2676",
   "title": "Chessboard",
   "id": "artist-176",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "Editorial",
@@ -14165,7 +14757,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/857.html",
   "title": "Cry Baby",
   "id": "artist-165",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "エスカパレード",
@@ -14184,7 +14779,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/19433492.html",
   "title": "ESCAPADE",
   "id": "artist-183",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "Editorial",
@@ -14203,7 +14801,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/857.html",
   "title": "I LOVE...",
   "id": "artist-160",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "HELLO EP",
@@ -14222,7 +14824,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/22",
   "title": "Laughter",
   "id": "artist-174",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "Rejoice",
@@ -14241,7 +14846,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/857.html",
   "title": "SOULSOUP",
   "id": "artist-181",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "ラブとピースは君の中",
@@ -14260,7 +14868,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hid/",
   "title": "SWEET TWEET",
   "id": "artist-175",
-  "releaseYear": 2015
+  "releaseYear": 2015,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -14279,7 +14890,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onikikenkyujo.com/2026/11/17/official%e9%ab%ad%e7%94%b7dism%e3%81%ae%e9%9f%b3%e5%9f%9f%e3%81%be%e3%81%a8%e3%82%81%ef%bd%9csame-blue%e3%83%bbcry-baby%e3%83%bb%e5%ae%bf%e5%91%bd%e3%83%bb%e3%83%91%e3%83%a9%e3%83%9c%e3%83%a9%e3%83%bb/",
   "title": "Same Blue",
   "id": "artist-169",
-  "releaseYear": 2024
+  "releaseYear": 2024,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -14317,7 +14931,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/22",
   "title": "Stand By You",
   "id": "artist-182",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "Rejoice",
@@ -14754,7 +15371,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/559",
   "note": "KKTI個別ページ: 最低音mid1G(G3=55)〜最高音mid2G#(G#4=68)。一部非音域サイトが最高音hiAと主張するが出典として弱く採用せず割れを明記。裏声・高音頻度出典なし。シャウト/フェイクは主旋律に含めない前提。",
   "releaseYear": 2006,
-  "id": "artist-2278"
+  "id": "artist-2278",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "25コ目の染色体",
@@ -14773,7 +15393,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hia/",
   "note": "utakey: mid1G(G3)〜hiA(A4)。地声/裏声の別は出典に明記なし",
   "id": "artist-130",
-  "releaseYear": 2016
+  "releaseYear": 2016,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "DARMA GRAND PRIX",
@@ -14792,7 +15415,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hia/",
   "note": "utakey: mid1E(E3)〜hiA(A4)。アルバム収録はWeblioで確認",
   "id": "artist-131",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "RADWIMPS 4〜おかずのごはん〜",
@@ -14811,7 +15437,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://music-studio.jp/voice-range-radwimps/",
   "title": "me me she",
   "id": "artist-112",
-  "releaseYear": 2006
+  "releaseYear": 2006,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "RADWIMPS 4〜おかずのごはん〜",
@@ -14849,7 +15478,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onkey.fm/songs/radwimps-uruubito/",
   "note": "onkey実測F3〜G4。KKTIの最高音mid2G(G4)と一致。地声/裏声の別は出典に明記なしのためfalsettoHighはnull。browser.openが429のため検索スニペットで複数出典を確認。",
   "id": "artist-129",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "おしゃかしゃま",
@@ -14868,7 +15500,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/5",
   "note": "カラ音: 地声mid1F(F3)〜mid2G#(G#4)、裏高hiA#(A#4)。utakeyは最低mid1E〜mid2G#と半音違い",
   "id": "artist-135",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "すずめ feat.十明",
@@ -14887,7 +15522,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onkey.fm/songs/radwimps-suzume/",
   "note": "feat.十明歌唱、曲全体の音域。地声mid2A(A3)〜hiA(A4)、裏声hiD(D5)はatwiki/うたキー系表記、onkey実測は全体A#3〜D5・中心音域D4〜A4で最低音が半音食い違う。browser.openが429のため検索スニペットで複数出典を確認。",
   "id": "artist-123",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "ANTI ANTI GENERATION",
@@ -14906,7 +15545,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onkey.fm/songs/radwimps-sokkenai/",
   "title": "そっけない",
   "id": "artist-114",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -14925,7 +15567,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/en/songs/1530",
   "title": "なんでもないや",
   "id": "artist-119",
-  "releaseYear": 2017
+  "releaseYear": 2017,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "ふたりごと",
@@ -14944,7 +15590,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://music-studio.jp/voice-range-radwimps/",
   "note": "地声mid1F(F3)〜mid2G(G4)、裏声hiD(D5)。music-studioとカラ音で一致。カラオケ表記はA区切り(mid1A=A2等)のため科学的音名で換算。browser.openが429のため検索スニペットで複数出典の一致を確認。",
   "id": "artist-120",
-  "releaseYear": 2006
+  "releaseYear": 2006,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "ます。",
@@ -15436,7 +16085,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/779.html",
   "note": "地声mid1A〜mid2E。カラ音は地声mid1A〜mid2F・裏高hiAと表記が割れるため中。",
   "id": "artist-1458",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Diary",
@@ -15455,7 +16107,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-16754.html",
   "note": "J-POP音域の沼: 地声最低mid1D#(D#3、1・2番サビ)・地声最高hiA(A4、ラストサビで2回)。同記事のhiA(A5)表記はA4の誤記とみられる。音域データ!@ウィキ（曲名表記はDairy）も地低・地高同値で、裏高mid2G#(G#4)と、転調直後のフェイクでhiAが1回ある旨を記載。フェイクのhiAは除外し、ラストサビ主旋律の2回でchestHighを記録。アルバム『Nautilus』収録。",
   "id": "artist-1299",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "Eye",
@@ -15492,7 +16147,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onikichosa.com/sekainoowari-dnight/",
   "title": "Dragon Night",
   "id": "artist-1287",
-  "releaseYear": 2014
+  "releaseYear": 2014,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "Dropout",
@@ -15530,7 +16189,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-2782.html",
   "title": "Fight Music",
   "id": "artist-1308",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Goodbye",
@@ -15568,7 +16230,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-6974.html",
   "title": "Habit",
   "id": "artist-1286",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "Hey Ho",
@@ -15587,7 +16253,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/779.html",
   "note": "地声mid1B〜hiA、裏声なし。",
   "id": "artist-1452",
-  "releaseYear": 2016
+  "releaseYear": 2016,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Love Song",
@@ -15606,7 +16275,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/779.html",
   "note": "公式表記は『LOVE SONG』。音域データ@wiki: 地声mid1G#(G#3=56)〜mid2D#(D#4=63)、裏声mid2G#〜hiB(B4=71)。KKTIも最高hiBで一致。サビで裏声が2回登場するとの出典あり（地声最高音の頻度・位置は不明）。中心音域・最低音位置の出典なし。アルバム『Eye』収録は検索で確認。",
   "id": "artist-1319",
-  "releaseYear": 2019
+  "releaseYear": 2019,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "ENTERTAINMENT",
@@ -15625,7 +16297,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/779.html",
   "title": "Love The Warz",
   "id": "artist-1309",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Missing",
@@ -17240,7 +17915,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hid/",
   "title": "film",
   "id": "artist-1027",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "レイジーサンデー",
@@ -17297,7 +17975,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/20844590.html",
   "title": "いつか",
   "id": "artist-1008",
-  "releaseYear": 2017
+  "releaseYear": 2017,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "ニューゲート",
@@ -17354,7 +18035,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1167",
   "title": "わけあって",
   "id": "artist-1031",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "サラダデイズ",
@@ -19539,7 +20223,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/articles/narrow-range-songs",
   "note": "429のため検索スニペットで確認。KKTI mid2B-hiB(B3-B4)。utakeyはmid2B-hiAで地声最高が1半音食い違う。onkey.fm B3-D#5のD#5は裏声/シャウト相当としてfalsettoHighに記録。出典のmid2BはB3。",
   "id": "artist-146",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "GORILLA芝居",
@@ -19615,7 +20302,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1959",
   "title": "Tokimeki",
   "id": "artist-107",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "life hack",
@@ -19672,7 +20362,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1061",
   "title": "napori",
   "id": "artist-104",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "replica",
@@ -20470,7 +21163,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-16157.html",
   "note": "vocal-range: 地声mid2A(A3)〜hiE(E5)、裏声最高hiG(G5)。KKTI全体範囲mid2A〜hiG一致。地声最高は全体で3回程度、裏声最高はラスサビ1回。DAMカラオケ人気順9位。",
   "releaseYear": 2024,
-  "id": "artist-1776"
+  "id": "artist-1776",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "あの夢をなぞって",
@@ -20489,7 +21185,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/85",
   "note": "カラ音: 地声mid1D#(D#3)〜hiE(E5)、裏高hiD#(D#5)。KKTI全体範囲mid1D#〜hiE一致。鬼レンチャンWikiは転調後ラスサビ範囲で地声hiD・裏声hiEと分類割れ。DAMカラオケ人気順8位。",
   "releaseYear": 2020,
-  "id": "artist-1775"
+  "id": "artist-1775",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "たぶん",
@@ -20508,7 +21207,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/24071069.html",
   "note": "vocal-range: 地声mid1D(D3)〜hiD#(D#5)、裏声最高hiE(E5)。KKTI全体範囲mid1D〜hiE一致。カラ音は地声hiE・裏声なしと分類割れ。裏声最高はCメロ1回。DAMカラオケ人気順15位。",
   "releaseYear": 2020,
-  "id": "artist-1782"
+  "id": "artist-1782",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "アイドル",
@@ -20527,7 +21229,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-9866.html",
   "note": "vocal-range(2025修正)・KKTI・うたキー一致: 地声mid1F#(F#3)〜hiD(D5)、裏声最高hiF#(F#5)。旧出典(stepup/カラ音)は地声最高hiC#。ラップ部含めると最低mid1F・地声hiD#との指摘あり主旋律外として除外。裏声最高はラストサビ1回。選曲はDAMカラオケ人気順(2026-03時点集計)1位。",
   "releaseYear": 2023,
-  "id": "artist-1768"
+  "id": "artist-1768",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "アドベンチャー",
@@ -20546,7 +21252,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onkey.fm/songs/yoasobi-adventure/",
   "note": "全体範囲mid1G#(G#3)〜hiF(F5)はonkey。鬼レンチャンWiki(転調後ラスサビ): 地声最高hiD(D5)、裏声最高hiF。単一の分類出典のため中。DAMカラオケ人気順17位。",
   "releaseYear": 2023,
-  "id": "artist-1784"
+  "id": "artist-1784",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "アドレナ",
@@ -20584,7 +21293,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-7473.html",
   "note": "vocal-range・歩く大学生一致: 地声mid1F#(F#3)〜hiD(D5)、裏声最高hiG(G5)。KKTI全体範囲一致。カラ音は地声hiD#。裏声最高はラストサビ1回。DAMカラオケ人気順13位。",
   "releaseYear": 2021,
-  "id": "artist-1780"
+  "id": "artist-1780",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "セブンティーン",
@@ -20603,7 +21315,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onkey.fm/songs/yoasobi-seventeen/",
   "note": "全体範囲mid2B(B3)〜hiF(F5)はonkey。鬼レンチャンWiki(落ちサビ〜ラスサビ): 地声最高hiC#(C#5)、裏声最高hiF。単一の分類出典のため中。DAMカラオケ人気順14位。",
   "releaseYear": 2023,
-  "id": "artist-1781"
+  "id": "artist-1781",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "ハルカ",
@@ -20622,7 +21337,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/25915739.html",
   "note": "vocal-range: 地声mid1G(G3)〜hiD#(D#5)、裏声最高hiF#(F#5)。地声/裏声判別困難との注記あり。カラ音は地声hiE、別出典は地声hiC#と表記割れ。全体範囲は複数出典一致。DAMカラオケ人気順6位。",
   "releaseYear": 2020,
-  "id": "artist-1773"
+  "id": "artist-1773",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "ハルジオン",
@@ -20641,7 +21359,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://aruku002.hatenablog.com/entry/2020/05/24/231339",
   "note": "歩く大学生: 地声mid1G(G3)〜hiD#(D#5)、裏声最高hiE(E5)。KKTI全体範囲mid1G〜hiE一致。カラ音は地声hiE・裏声なしと分類割れ。ラスサビ転調+1。DAMカラオケ人気順12位。",
   "releaseYear": 2020,
-  "id": "artist-1779"
+  "id": "artist-1779",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "ラブレター",
@@ -20679,7 +21400,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-5051.html",
   "note": "vocal-range: 地声mid1F(F3)〜hiD(D5)、裏声最高hiF#(F#5)。KKTI全体範囲mid1F〜hiF#一致。地声/裏声境界判別困難との注記あり。DAMカラオケ人気順10位。",
   "releaseYear": 2021,
-  "id": "artist-1777"
+  "id": "artist-1777",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "優しい彗星",
@@ -20926,7 +21651,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hid/",
   "note": "utakey表記mid1D〜hiD（D3〜D5）。地声/裏声の区別は出典に明示なし。竹内まりや同名曲の音域（mid1F#〜hiA#）とは別曲。アルバムは夏服収録を出典で確認。429のため検索スニペットで確認。",
   "id": "artist-437",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "be master of life",
@@ -20945,7 +21673,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hid-sharp/",
   "note": "utakey表記mid1G〜hiD#（G3〜D#5）。地声/裏声の区別は出典に明示なし、最高音が裏声の可能性を排除できない。アルバムは夏服収録を出典で確認。429のため検索スニペットで確認。",
   "id": "artist-438",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "milk",
@@ -21021,7 +21752,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hic/",
   "note": "utakey表記mid1G〜hiC（G3〜C5）。地声/裏声の区別は出典に明示なしのため地声範囲として記録、裏声最高音は不明。アルバムはORICON収録作品で確認。429レート制限のため検索スニペットとutakey一覧ページで確認。",
   "id": "artist-434",
-  "releaseYear": 2014
+  "releaseYear": 2014,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "あなたの花の色",
@@ -21059,7 +21793,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/13797/",
   "note": "再調査で最低音のみ取得。うたキー機械解析で全体mid1F(F3)〜hiD(D5)だが地声/裏声区分の記載がなく、hiDが地声か裏声か確認できないためchestHigh/falsettoHighは推測で埋めずnull。追加検索は429のため未確認。",
   "id": "artist-440",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "暁のラブレター",
@@ -21078,7 +21815,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.bloomvocal.site/en/blog/how-to-sing-like-aiko-jp",
   "title": "えりあし",
   "id": "artist-422",
-  "releaseYear": 2003
+  "releaseYear": 2003,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "おやすみなさい",
@@ -25576,7 +26316,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/3",
   "title": "ハート",
   "id": "artist-87",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "ビーナスベルト",
@@ -25956,7 +26699,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "音域データ@ウィキ: 地低mid2A(A3=57、A区切り表記で本基準mid1A相当)・地高hiC(C5=72)・裏高hiD(D5=74)。うたキー一覧はmid2A#(A#3=58)〜hiCで最高音一致・最低音1半音差のためatwiki値を採用し中。うたキーの別一覧にある最高音hihiB表記は通常メロディの値として確認できず採用していない。中心音域の出典なし。アルバム『I』収録を確認。",
   "id": "artist-1121",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "BAKU",
@@ -25994,7 +26740,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "title": "HANABI",
   "id": "artist-1111",
-  "releaseYear": 2006
+  "releaseYear": 2006,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "SAKURA",
@@ -26013,7 +26762,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "地声mid1F(F3)〜hiC(C5)、裏声hiD#(D#5)。音域wikiとカラ音で一致。サビで地声hiCが頻発との備考あり。全体をF3〜D#5とする出典は裏声最高音まで含めた表記。",
   "id": "artist-1092",
-  "releaseYear": 2006
+  "releaseYear": 2006,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "WE DO",
@@ -26032,7 +26785,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-12668.html",
   "title": "WE DO",
   "id": "artist-1104",
-  "releaseYear": 2019
+  "releaseYear": 2019,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -26051,7 +26807,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://onrange-insights.com/yell17/",
   "title": "YELL",
   "id": "artist-1084",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -26070,7 +26830,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/22783310.html",
   "title": "ありがとう",
   "id": "artist-1082",
-  "releaseYear": 2010
+  "releaseYear": 2010,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "NEWTRAL",
@@ -26089,7 +26853,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "title": "いつだって僕らは",
   "id": "artist-1105",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "うるわしきひと",
@@ -26108,7 +26875,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/533.html",
   "note": "地声mid1F(F3)〜hiC(C5)、裏声hiF(F5)。音域wikiとカラ音で一致。高音頻度・位置の出典は確認できずnull/不明。",
   "id": "artist-1096",
-  "releaseYear": 2007
+  "releaseYear": 2007,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "うれしくて",
@@ -26792,7 +27562,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1080.html",
   "note": "atwiki: 地声mid1G#〜hiD#、裏声最高hiG#、サビでhiC#頻出。utakeyは地声範囲mid2A#〜hiD#と最低音が割れるためatwiki値を採用し中。フェイクhiF#は除外。",
   "releaseYear": 2020,
-  "id": "artist-1839"
+  "id": "artist-1839",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "TAIDADA",
@@ -26811,7 +27584,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2366",
   "note": "atwiki: 地声mid1F#〜hiG、裏声最高hiG。KKTIも最低mid1F#・最高hiG、安定音域mid2A〜hiD#で一致。フェイクhiA#は除外。地声/裏声区分はatwikiのみのため中。",
   "releaseYear": 2024,
-  "id": "artist-1835"
+  "id": "artist-1835",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "あいつら全員同窓会",
@@ -26830,7 +27606,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1080.html",
   "note": "atwiki: 地声mid2B〜hiF、裏声最高hiG。KKTIも最低mid2B・最高hiGで一致。JOYSOUND人気2位。429のため検索スニペット複数出典で確認。",
   "releaseYear": 2021,
-  "id": "artist-1829"
+  "id": "artist-1829",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "お勉強しといてよ",
@@ -26849,7 +27628,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1080.html",
   "note": "atwiki: 地声mid2A#〜hiF、裏声最高hihiA#、地声・裏声最高ともラスサビ。KKTIも最低mid2A#・最高hihiA#で一致。フェイクmid2Gは除外。",
   "releaseYear": 2020,
-  "id": "artist-1831"
+  "id": "artist-1831",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "クズリ念",
@@ -26887,7 +27669,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1080.html",
   "note": "atwiki: 地声mid2A#〜hiF、裏声最高hiF#（Cメロ・ラスサビ各1回）。KKTI・utakeyも最低mid2A#で一致。voice-keyは最低mid2Aと1半音割れる。オクターブ上ハモリ（hihiC等）は主旋律外として除外。",
   "releaseYear": 2019,
-  "id": "artist-1837"
+  "id": "artist-1837",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "ヒューマノイド",
@@ -26925,7 +27710,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1080.html",
   "note": "atwiki: 地声mid2A#〜hiF、裏声最高hiF#。地高はラスサビ前の2か所のみ、裏高はラスサビ。KKTIも最低mid2A#・最高hiF#で一致。地声/裏声区分はatwikiのみのため中。",
   "releaseYear": 2022,
-  "id": "artist-1840"
+  "id": "artist-1840",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "勘ぐれい",
@@ -26944,7 +27732,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1080.html",
   "note": "atwiki: 地声mid1F〜hiD#、裏声最高hiF#。KKTIも最低mid1F・地声上限hiD#・最高hiF#裏声で一致。",
   "releaseYear": 2020,
-  "id": "artist-1845"
+  "id": "artist-1845",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "勘冴えて悔しいわ",
@@ -26963,7 +27754,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1080.html",
   "note": "atwiki: 地声mid2C〜hiF、裏声最高hiF、地高はサビで2回ずつ。KKTI・utakeyもmid2C〜hiFで一致。フェイクhiCは除外。",
   "releaseYear": 2019,
-  "id": "artist-1836"
+  "id": "artist-1836",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "嘘じゃない",
@@ -28730,7 +29524,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/286.html",
   "title": "LOVE & PEACH",
   "id": "artist-1194",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "OLA!!",
@@ -28749,7 +29546,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-16670.html",
   "note": "主旋律・曲全体とも地声mid1D#(D#3)〜hiC(C5)。vocal-range・@wiki・KKTI（https://kkti.app/key/songs/2539）で一致。最低音はBメロのみで重要度低く、それ以外はmid1G。hiA7回・mid2G15回程度で高音頻出。centerはKKTI安定音域mid1F#〜mid2G#。裏声最高音の出典なしのためnull。",
   "id": "artist-1182",
-  "releaseYear": 2015
+  "releaseYear": 2015,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "flowers",
@@ -28787,7 +29587,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-6964.html",
   "title": "いちご",
   "id": "artist-1196",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -28806,7 +29609,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/286.html",
   "title": "いつか",
   "id": "artist-1167",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "うたエール",
@@ -28825,7 +29631,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/286.html",
   "note": "地声mid1D〜hiA、裏声なし。うたキー最高音hiA一覧の検索スニペットでもmid1D〜hiAと一致。コーラスはhiF#まで、ハモリで地声hiB（主旋律には含めず注記）。デュオ曲全体（主旋律）の音域。",
   "id": "artist-1177",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "からっぽ",
@@ -29831,7 +30640,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/creephyp-key/",
   "note": "地声hiDはAメロ/サビで使用。vocal-range.comでも一致",
   "id": "artist-1430",
-  "releaseYear": 2010
+  "releaseYear": 2010,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "おやすみ泣き声、さよなら歌姫",
@@ -29926,7 +30738,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/creephyp-key/",
   "note": "後奏フェイクのhiC#は除外した主旋律音域。他サイトでは最高音hiC#表記もあり",
   "id": "artist-1442",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "ラブホテル",
@@ -29945,7 +30760,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/creephyp-key/",
   "note": "サビでhiA/hiA#/hiC多用",
   "id": "artist-1438",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "二十九、三十",
@@ -29964,7 +30782,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/creephyp-key/",
   "note": "サビでhiA/hiB/hiC使用。他サイトではmid2A#〜hiD#の表記もあり要確認",
   "id": "artist-1434",
-  "releaseYear": 2014
+  "releaseYear": 2014,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "傷つける",
@@ -29983,7 +30804,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/creephyp-key/",
   "note": "他サイトではmid1A〜hiA / mid1D#〜hiA#の表記もあり",
   "id": "artist-1437",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "君の部屋",
@@ -30249,7 +31073,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/41",
   "title": "Million Films",
   "id": "artist-651",
-  "releaseYear": 2004
+  "releaseYear": 2004,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -30268,7 +31095,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/41",
   "title": "STAY",
   "id": "artist-662",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -30286,7 +31116,10 @@ window.OTO_SONGS_RESEARCHED = [
   "note": "絢香×コブクロ共同名義（artistはコブクロで記録）。曲全体の音域mid1E〜hiD（E3〜D5）。地声・裏声の区分は出典に記載なしのためfalsettoHighはnull。単一出典。",
   "sourceUrl": "https://utakey.jp/songs/peak/hid/",
   "title": "WINDING ROAD",
-  "id": "artist-646"
+  "id": "artist-646",
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": null,
@@ -30305,7 +31138,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/41",
   "title": "YELL～エール～",
   "id": "artist-655",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -30361,7 +31197,10 @@ window.OTO_SONGS_RESEARCHED = [
   "note": "音域データ!@ウィキ（コブクロ一覧）で地声mid1E(E3=52)〜mid2G(G4=67)、裏声の記載なし。単一出典のためconfidence中。デュオ曲全体の音域。",
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/198.html",
   "title": "あの太陽が、この世界を照らし続けるように。",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "NAMELESS WORLD",
@@ -30380,7 +31219,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/41",
   "title": "ここにしか咲かない花",
   "id": "artist-648",
-  "releaseYear": 2005
+  "releaseYear": 2005,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -30399,7 +31242,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hia/",
   "title": "ダイヤモンド",
   "id": "artist-665",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "ALL COVERS BEST",
@@ -31121,7 +31967,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/621.html",
   "title": "Aoi",
   "id": "artist-546",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -31159,7 +32008,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/621.html",
   "title": "さよならはエモーション",
   "id": "artist-545",
-  "releaseYear": 2014
+  "releaseYear": 2014,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "DocumentaLy",
@@ -31178,7 +32030,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/621.html",
   "title": "アイデンティティ",
   "id": "artist-535",
-  "releaseYear": 2010
+  "releaseYear": 2010,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "kikUUiki",
@@ -31197,7 +32052,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/621.html",
   "title": "アルクアラウンド",
   "id": "artist-537",
-  "releaseYear": 2010
+  "releaseYear": 2010,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "834.194",
@@ -31216,7 +32074,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/621.html",
   "title": "グッドバイ",
   "id": "artist-542",
-  "releaseYear": 2014
+  "releaseYear": 2014,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "NIGHT FISHING",
@@ -31254,7 +32115,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/621.html",
   "title": "ショック!",
   "id": "artist-559",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "834.194",
@@ -31292,7 +32156,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/621.html",
   "title": "ネイティブダンサー",
   "id": "artist-544",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "DocumentaLy",
@@ -31651,7 +32518,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "Bye Bye My Love (U are the one)",
   "id": "artist-267",
-  "releaseYear": 1985
+  "releaseYear": 1985,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": null,
@@ -31670,7 +32540,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "HOTEL PACIFIC",
   "id": "artist-224",
-  "releaseYear": 2000
+  "releaseYear": 2000,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -31689,7 +32562,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "I AM YOUR SINGER",
   "id": "artist-263",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": null,
@@ -31708,7 +32584,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "LOVE AFFAIR～秘密のデート",
   "id": "artist-217",
-  "releaseYear": 1998
+  "releaseYear": 1998,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": "人気者で行こう",
@@ -31726,7 +32605,10 @@ window.OTO_SONGS_RESEARCHED = [
   "note": "出典表記はミス・ブランニュー・デイ。地声mid1E〜mid2G、裏声最高hiC。アルバムは検索出典で先行シングルとして確認。",
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "Miss Brand-New Day",
-  "id": "artist-221"
+  "id": "artist-221",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "NUDE MAN",
@@ -31745,7 +32627,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "Oh!クラウディア",
   "id": "artist-223",
-  "releaseYear": 1982
+  "releaseYear": 1982,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -31764,7 +32649,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "Relay～杜の詩",
   "id": "artist-266",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -31783,7 +32671,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "Ya Ya (あの時代を忘れない)",
   "id": "artist-225",
-  "releaseYear": 1982
+  "releaseYear": 1982,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "Young Love",
@@ -31802,7 +32694,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "title": "あなただけを～Summer Heartbreak～",
   "id": "artist-260",
-  "releaseYear": 1995
+  "releaseYear": 1995,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "みんなのうた",
@@ -31821,7 +32717,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/203.html",
   "note": "地声mid1G-hiA、裏声mid2G-hiC。1番終了後のシャウトhiE(76)はchestHighに含めない。単一出典。",
   "id": "artist-251",
-  "releaseYear": 1988
+  "releaseYear": 1988,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -32674,7 +33574,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/max_key/31",
   "title": "コスモス",
   "id": "artist-361",
-  "releaseYear": 1992
+  "releaseYear": 1992,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "色色衣",
@@ -32731,7 +33634,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2573",
   "title": "優しいあの子",
   "id": "artist-342",
-  "releaseYear": 2019
+  "releaseYear": 2019,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": "Crispy!",
@@ -33282,7 +34189,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/853",
   "title": "Mugen",
   "id": "artist-235",
-  "releaseYear": 2000
+  "releaseYear": 2000,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "BUTTERFLY EFFECT",
@@ -33301,7 +34211,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2111",
   "title": "THE DAY",
   "id": "artist-231",
-  "releaseYear": 2016
+  "releaseYear": 2016,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "果実",
@@ -33377,7 +34290,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/67",
   "note": "地声mid2A〜hiA、裏声なし。ここでのmid2AはA3=57（本スキーマのmid1A相当）で、hiA=A4=69と1オクターブ差。atwiki高音域一覧でも同値・hiA23回。",
   "id": "artist-327",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "オー！リバル",
@@ -33396,7 +34313,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/67",
   "note": "地声mid1G#〜hiA、裏声なし。KKTI一覧でも最高音hiAを確認。",
   "id": "artist-329",
-  "releaseYear": 2015
+  "releaseYear": 2015,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "foo?",
@@ -33415,7 +34335,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/865",
   "title": "サボテン",
   "id": "artist-232",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "シスター",
@@ -33795,7 +34718,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/macaroni-empitsu-key/",
   "note": "地声mid1C#(C#3)〜hiA#(A#4)。シングル『レモンパイ』収録のためalbumはnull。単一出典。",
   "id": "artist-398",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "STAY with ME",
@@ -33871,7 +34797,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2252",
   "title": "なんでもないよ、",
   "id": "artist-389",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -33890,7 +34819,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/macaroni-empitsu-key/",
   "title": "はしりがき",
   "id": "artist-406",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "ハッピーエンドへの期待は",
@@ -33947,7 +34879,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/macaroni-empitsu-key/",
   "title": "ミスター・ブルースカイ",
   "id": "artist-394",
-  "releaseYear": 2017
+  "releaseYear": 2017,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -33966,7 +34901,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://voice-key.news/macaroni-empitsu-key/",
   "title": "ヤングアダルト",
   "id": "artist-391",
-  "releaseYear": 2019
+  "releaseYear": 2019,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -34935,7 +35873,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/788",
   "note": "KKTI(A基準表記): 最低mid2D=D4、地声最高hiC#=C#5、裏声最高hiD#=D#5。onkey・atwiki歌ってみた集計も全体D4〜D#5で一致。選曲: オリコン配信累積1位・カラオケ定番。",
   "releaseYear": 2018,
-  "id": "artist-1808"
+  "id": "artist-1808",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "だから僕は音楽を辞めた",
@@ -34954,7 +35895,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/793",
   "note": "KKTI: 最低mid2B=B3、地声最高hiD=D5、裏声最高hiF=F5。カラ音・onkeyも全体B3〜F5で一致。選曲: オリコン配信累積4位。",
   "releaseYear": 2019,
-  "id": "artist-1811"
+  "id": "artist-1811",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "アポリア",
@@ -35011,7 +35955,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/802",
   "note": "KKTI: 最低mid1G#=G#3、地声最高hiA#=A#4、裏声最高hiC#=C#5。うたキー地声範囲mid1G#〜hiA#、onkey全体G#3〜C#5と一致。選曲: カラオケ定番。",
   "releaseYear": 2018,
-  "id": "artist-1814"
+  "id": "artist-1814",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "又三郎",
@@ -35030,7 +35977,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2647",
   "note": "KKTI: 最低mid1G=G3、地声最高hiD=D5、裏声最高hiE=E5。単一系統出典のため中。選曲: オリコン配信累積12位。",
   "releaseYear": 2021,
-  "id": "artist-1821"
+  "id": "artist-1821",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "左右盲",
@@ -35049,7 +35999,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2563",
   "note": "KKTI: 最低mid2A=A3、地声最高hiA#=A#4、裏声最高hiD=D5。うたキー地声範囲mid2A〜hiA#と一致。選曲: オリコン配信累積11位。",
   "releaseYear": 2022,
-  "id": "artist-1820"
+  "id": "artist-1820",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "忘れてください",
@@ -35087,7 +36040,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/789",
   "note": "KKTI: 最低mid1D=D3、地声最高hiC=C5、裏声最高hiD=D5。単一系統出典のため中。選曲: オリコン配信累積10位。",
   "releaseYear": 2020,
-  "id": "artist-1819"
+  "id": "artist-1819",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "憂、燦々",
@@ -35106,7 +36062,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hie/",
   "note": "うたキー: 全体mid2A=A3〜hiE=E5のみ確認。地声最高は未確認でnull、最高音E5は裏声最高として暫定記録。クリープハイプのカバー。選曲: オリコン配信累積13位。",
   "releaseYear": 2024,
-  "id": "artist-1823"
+  "id": "artist-1823",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "春泥棒",
@@ -35828,7 +36787,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/13",
   "title": "ひとり上手",
   "id": "artist-858",
-  "releaseYear": 1987
+  "releaseYear": 1987,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "やまねこ",
@@ -35885,7 +36847,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/13",
   "title": "わかれうた",
   "id": "artist-860",
-  "releaseYear": 1977
+  "releaseYear": 1977,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "アザミ嬢のララバイ",
@@ -35904,7 +36870,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/13",
   "note": "カラ音: 地声mid1G#(G#3=56)〜mid2G#(G#4=68)、裏声なし、収録アルバム『私の声が聞こえますか』（アルバムバージョン）。単一出典のため中",
   "id": "artist-880",
-  "releaseYear": 1975
+  "releaseYear": 1975,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "予感",
@@ -35923,7 +36892,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/13",
   "title": "ファイト！",
   "id": "artist-859",
-  "releaseYear": 1983
+  "releaseYear": 1983,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "title": "ヘッドライト・テールライト",
@@ -36872,7 +37844,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/522",
   "title": "よこはま・たそがれ",
   "id": "artist-683",
-  "releaseYear": 1991
+  "releaseYear": 1991,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -37309,7 +38284,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1196.html",
   "title": "1000の言葉",
   "id": "artist-574",
-  "releaseYear": 2003
+  "releaseYear": 2003,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -37328,7 +38306,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/659427/",
   "title": "BUT",
   "id": "artist-594",
-  "releaseYear": 2007
+  "releaseYear": 2007,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -37347,7 +38328,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/max_key/38",
   "title": "Butterfly",
   "id": "artist-570",
-  "releaseYear": 2004
+  "releaseYear": 2004,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "feel my mind",
@@ -37366,7 +38350,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/659425/",
   "title": "Crazy 4 U",
   "id": "artist-573",
-  "releaseYear": 2004
+  "releaseYear": 2004,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "BEST〜second session〜",
@@ -37385,7 +38372,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/701811/",
   "title": "D.D.D.feat.SOULHEAD",
   "id": "artist-595",
-  "releaseYear": 2006
+  "releaseYear": 2006,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Gentle Words",
@@ -37404,7 +38394,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/431/",
   "note": "うたキー: mid1G#(G#3)〜hiD#(D#5)。機械解析値で地声/裏声区分なし（最高音が裏声の可能性も否定できない）、単一出典のため中。裏声最高音は不明でnull",
   "id": "artist-585",
-  "releaseYear": 2004
+  "releaseYear": 2004,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "UNIVERSE",
@@ -37423,7 +38416,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/659430/",
   "title": "Lick me",
   "id": "artist-591",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "TRICK",
@@ -37442,7 +38438,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.bloomvocal.site/en/blog/how-to-sing-like-koda-kumi",
   "title": "Moon Crying",
   "id": "artist-572",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -37461,7 +38460,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/76",
   "title": "No Regret",
   "id": "artist-590",
-  "releaseYear": 2006
+  "releaseYear": 2006,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "Dejavu",
@@ -37480,7 +38482,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/431/",
   "title": "POP DIVA",
   "id": "artist-592",
-  "releaseYear": 2011
+  "releaseYear": 2011,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "SO FEVER",
@@ -37936,7 +38941,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.showbusiness-ranking.net/2021/04/18/post-33808/",
   "title": "かくれんぼ",
   "id": "artist-335",
-  "releaseYear": 2019
+  "releaseYear": 2019,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -37993,7 +39001,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/703",
   "title": "アダムとイブ",
   "id": "artist-384",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -38012,7 +39023,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/129",
   "title": "カーテンコール",
   "id": "artist-333",
-  "releaseYear": 2024
+  "releaseYear": 2024,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "弐",
@@ -38031,7 +39045,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/2549/",
   "title": "ガリレオは恋をする",
   "id": "artist-371",
-  "releaseYear": 2023
+  "releaseYear": 2023,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "弐",
@@ -38050,7 +39067,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/post-8475.html",
   "title": "クリスマスイブ",
   "id": "artist-337",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -38544,7 +39564,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/504",
   "note": "KKTI: 最低mid1A(A2=45)、最高mid2F(F4=65)、安定音域mid1C(C3=48)〜mid2C#(C#4=61)を中心音域とした。鬼レンチャン音域DB(https://w.atwiki.jp/onirensing/pages/1689.html)も最高mid2F・最低mid1Aで一致。KKTIのmid1AはA基準表記で科学的音名A2。裏声最高・高音頻度・位置の出典なし",
   "id": "artist-794",
-  "releaseYear": 1984
+  "releaseYear": 1984,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "与作",
@@ -38563,7 +39587,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/503",
   "note": "KKTI: 最低mid1B(B2=47)、最高hiB(B4=71)、安定音域mid1D(D3=50)〜mid2G(G4=67)を中心音域とした。単一出典のため中。KKTIに地声/裏声区分の明記なし。KKTIのmid1BはA基準表記で科学的音名B2。高音頻度・位置の出典なし",
   "id": "artist-796",
-  "releaseYear": 1978
+  "releaseYear": 1978,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "title": "仁義",
@@ -38601,7 +39628,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/558706/",
   "note": "うたキー機械解析:最低loG#(G#2=44)・最高mid2G(G4=67)。単一出典のためconfidence中。裏声区別・中心音域・頻度・位置は出典なし。",
   "id": "artist-798",
-  "releaseYear": 1965
+  "releaseYear": 1965,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "title": "函館の女",
@@ -38620,7 +39650,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/505",
   "note": "KKTI: 最低mid1B(B2=47)、最高mid2F(F4=65)、安定音域mid1D(D3=50)〜mid2C#(C#4=61)を中心音域とした。単一出典のため中。KKTIのmid1BはA基準表記で科学的音名B2。裏声最高・高音頻度・位置の出典なし",
   "id": "artist-795",
-  "releaseYear": 1965
+  "releaseYear": 1965,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "title": "加賀の女",
@@ -38677,7 +39710,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/507",
   "note": "KKTI: 最低mid1C#(C#3=49)、最高mid2E(E4=64)、安定音域mid1E(E3=52)〜mid2C(C4=60)を中心音域とした。単一出典のため中。裏声最高・高音頻度・位置の出典なし",
   "id": "artist-800",
-  "releaseYear": 1986
+  "releaseYear": 1986,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "album": null,
@@ -40006,7 +41042,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "title": "A・RA・SHI",
   "id": "artist-302",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "BRAVE",
@@ -40025,7 +41065,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "地声mid1A#〜mid2G#。ラスサビフェイクの地声hiAは通常メロディ外として除外。utakeyはmid1C〜mid2G#で最高音一致・最低音食い違い。ラップ部分は出典で基本調査対象外。",
   "id": "artist-1232",
-  "releaseYear": 2019
+  "releaseYear": 2019,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Beautiful days",
@@ -40063,7 +41106,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "title": "Believe",
   "id": "artist-310",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -40101,7 +41148,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "地声mid1C〜mid2G#。utakeyでもmid1C〜mid2G#と一致。最高音の頻度・位置は出典に記載なし。",
   "id": "artist-1234",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Dear Snow",
@@ -40120,7 +41170,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "音域データ@ウィキ:地声mid1C(C3=48)〜mid2G(G4=67)、裏声記載なし。中心音域・位置の出典なし。アルバムはBeautiful World収録を確認。",
   "id": "artist-1212",
-  "releaseYear": 2010
+  "releaseYear": 2010,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "Endless Game",
@@ -40139,7 +41192,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "地声mid1A〜mid2G。単一出典。最高音mid2Gの頻度・位置は出典に記載なし。",
   "id": "artist-1235",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Everything",
@@ -40158,7 +41214,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www41.atwiki.jp/saikouon_dokoda/pages/152.html",
   "note": "グループ曲・曲全体の音域。地声mid1F〜mid2G#、裏声最高hiA#（Cメロとラスサビ）。サビでmid2C#+mid2D#等頻出と出典にあり。",
   "id": "artist-320",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "Find The Answer",
@@ -41371,7 +42430,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/267.html",
   "title": "KISS OF LIFE",
   "id": "artist-1254",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "Ken Hirai 10th Anniversary Complete Single Collection '95-'05 歌バカ",
@@ -41427,7 +42489,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/267.html",
   "title": "Love Love Love",
   "id": "artist-1255",
-  "releaseYear": 1998
+  "releaseYear": 1998,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "gaining through losing",
@@ -41483,7 +42548,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://vocal-range.com/archives/23721821.html",
   "title": "POP STAR",
   "id": "artist-1244",
-  "releaseYear": 2005
+  "releaseYear": 2005,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": "un-balanced",
@@ -41521,7 +42590,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/267.html",
   "title": "Ring",
   "id": "artist-1257",
-  "releaseYear": 2002
+  "releaseYear": 2002,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "LIFE is...",
@@ -43782,7 +44854,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/63",
   "title": "A Song for ××",
   "id": "artist-565",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -43801,7 +44876,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/63",
   "title": "BLUE BIRD",
   "id": "artist-560",
-  "releaseYear": 2006
+  "releaseYear": 2006,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Boys & Girls",
@@ -43820,7 +44898,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/637000/",
   "note": "うたキー機械解析 mid2A#(A#3)-hiD(D5)。カラ音も地声最高hiD・裏声なしで最高音一致。最低音はうたキーのみのため中",
   "id": "artist-603",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "CAROLS",
@@ -43839,7 +44921,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/645675/",
   "note": "うたキー機械解析 mid1F#(F#3)-hiC#(C#5)。カラ音も地声最高hiC#・裏声なしで最高音一致。最低音はうたキーのみのため中",
   "id": "artist-602",
-  "releaseYear": 2004
+  "releaseYear": 2004,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -43858,7 +44943,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/63",
   "title": "Days",
   "id": "artist-567",
-  "releaseYear": 2008
+  "releaseYear": 2008,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": null,
@@ -43877,7 +44965,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2260",
   "title": "Dearest",
   "id": "artist-564",
-  "releaseYear": 2001
+  "releaseYear": 2001,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "Depend on you",
@@ -43896,7 +44988,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/645670/",
   "note": "うたキー機械解析 mid2C#(C#4)-hiC#(C#5)を採用。カラ音は地声～hiE・裏声-で3半音食い違い（シャウト/フェイク等の拾い方の差の可能性、chestHighに含めず）ため低",
   "id": "artist-607",
-  "releaseYear": 1998
+  "releaseYear": 1998,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Fly high",
@@ -43915,7 +45010,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/1276/",
   "note": "うたキーアーティストページ mid2A(A3)-hiD(D5)。カラ音も地声～hiD・裏声-で最高音一致。個別曲ページは429のためアーティストページとカラ音の複数出典一致で記録。最低音は単一出典",
   "id": "artist-615",
-  "releaseYear": 1999
+  "releaseYear": 1999,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "HANABI",
@@ -43934,7 +45032,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/645660/",
   "note": "うたキー機械解析 mid2C(C4)-hiD#(D#5)。カラ音も地声～hiD#・裏声-で最高音一致。最低音は単一出典",
   "id": "artist-611",
-  "releaseYear": 2002
+  "releaseYear": 2002,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "HEAVEN",
@@ -43953,7 +45055,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/645658/",
   "note": "うたキー機械解析 mid1G(G3)-hiC(C5)。atwiki音域データ低音域女声版も地低mid1G・地高hiCで一致し、転調後キー1個上昇・最高音は転調後数回のみと記載。裏声最高音の明示出典なし",
   "id": "artist-596",
-  "releaseYear": 2005
+  "releaseYear": 2005,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "JEWEL",
@@ -43972,7 +45077,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/645656/",
   "note": "うたキー機械解析 mid1G(G3)-hiC#(C#5)。他出典で裏取りできず機械解析単一のため中。裏声最高音の明示出典なし",
   "id": "artist-600",
-  "releaseYear": 2006
+  "releaseYear": 2006,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "LOVE～Destiny～",
@@ -43990,7 +45098,11 @@ window.OTO_SONGS_RESEARCHED = [
   "confidence": "低",
   "sourceUrl": "https://www.karaoto.net/max_key/41",
   "note": "カラ音は地声最高hiD・裏声なし。うたキー機械解析はmid2A(A3)-hiC#(C#5)で最高音が半音食い違う。最低音A3はうたキー、最高音は人の調査であるカラ音hiDを採用し低",
-  "id": "artist-601"
+  "id": "artist-601",
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -45054,7 +46166,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1044",
   "note": "KKTI: 最低mid1D(D3=50)、地声hiA(A4=69)まで、裏声hiC#(C#5=73)。utakeyもmid1D〜hiA。onkey.fmは全体D3〜B4、中心B3〜E4(59〜64)で最高音が食い違う。シングルのためalbum null。",
   "id": "artist-69",
-  "releaseYear": 2025
+  "releaseYear": 2025,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Flamingo",
@@ -45092,7 +46207,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/en/songs/",
   "note": "E3(52)〜A#4(hiA#=70)。KKTI/PitchTest/カラ音（mid1E〜hiA#、裏声なし）で一致。シャウトhiFやhihiA、通常メロディhiC#とする別出典の数値はchestHighに含めていない。429のためKKTI個別ページの安定音域は未確認。",
   "id": "artist-59",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": "LOST CORNER",
@@ -45130,7 +46249,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1051",
   "note": "KKTI: mid1C#(C#3=49)〜hiA#(A#4=70)、地声最高hiA#。PitchTestは最低C3=48で1半音食い違い。中心音域・頻度・位置は出典で確認できずnull/不明。",
   "id": "artist-60",
-  "releaseYear": 2016
+  "releaseYear": 2016,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "album": "YANKEE",
@@ -45149,7 +46272,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/87",
   "title": "MAD HEAD LOVE",
   "id": "artist-72",
-  "releaseYear": 2013
+  "releaseYear": 2013,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": "LOST CORNER",
@@ -45168,7 +46294,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/87",
   "title": "M八七",
   "id": "artist-76",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "LOST CORNER",
@@ -45187,7 +46316,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/87",
   "title": "Pale Blue",
   "id": "artist-74",
-  "releaseYear": 2021
+  "releaseYear": 2021,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "Plazma",
@@ -45206,7 +46339,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1058",
   "note": "KKTI: 最低mid1C(C3=48)、地声mid2G(G4=67)まで、裏声hiC(C5=72)。onkey.fmは全体D3〜A4(50〜69)で大きく食い違うため低。シングルのためalbum null。",
   "id": "artist-64",
-  "releaseYear": 2025
+  "releaseYear": 2025,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "orion",
@@ -45225,7 +46361,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1054",
   "note": "KKTI mid1D(D3=50)〜hiA#(A#4=70)。カラ音も地声mid1D〜hiA#、裏高hiA#で一致。地声と裏声の最高が同音。",
   "id": "artist-66",
-  "releaseYear": 2017
+  "releaseYear": 2017,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "diorama",
@@ -46021,7 +47160,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/5658/",
   "note": "うたキー（機械解析・科学的音名併記）mid1E(E3)〜hiA(A4)。単一出典のため中。地声/裏声区別・中心音域なし。",
   "id": "artist-504",
-  "releaseYear": 1952
+  "releaseYear": 1952,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "ひばりの佐渡情話",
@@ -46059,7 +47202,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/5658/",
   "note": "うたキー（機械解析）mid1D#(D#3)〜hiD#(D#5)。日本コロムビア公式・日刊スポーツが生涯最高音を含む曲と述べており高音自体は裏付けあり（数値は単一出典のため中）。アルバム『みだれ髪』はWikipedia検索結果で確認。",
   "id": "artist-506",
-  "releaseYear": 1987
+  "releaseYear": 1987,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -46096,7 +47243,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/5658/",
   "note": "うたキー（機械解析）mid2A#(A#3)〜hiD#(D#5)。単一出典で、川の流れのようにでは同サイト機械解析の最高音が他出典より大幅に高かったため過大推定の可能性があり低。台詞部分を含むか不明。",
   "id": "artist-507",
-  "releaseYear": 1952
+  "releaseYear": 1952,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "album": null,
@@ -46115,7 +47266,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/559283/",
   "title": "一本の鉛筆",
   "id": "artist-521",
-  "releaseYear": 1974
+  "releaseYear": 1974,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "うたの宝石箱",
@@ -46152,7 +47306,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/559259/",
   "title": "人生一路",
   "id": "artist-515",
-  "releaseYear": 1969
+  "releaseYear": 1969,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
  },
  {
   "title": "伊豆の踊り子",
@@ -46969,7 +48127,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1213.html",
   "note": "atwiki: 地声mid1A(A2)〜mid2F#(F#4)、裏声最高hiB(B4)。KKTIも最低A2・地声上限F#4・裏声B4で一致。ラスサビ前のフェイク地声mid2Gは除外。2021年配信シングル。",
   "releaseYear": 2021,
-  "id": "artist-1544"
+  "id": "artist-1544",
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "さよならべいべ",
@@ -47007,7 +48168,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/peak/hia-sharp/",
   "note": "utakey一覧で全体lowG#(G#2)〜hiA#(A#4)。後半にオクターブ上の裏声パートがあるとの記述はあるが内訳が確認できないため全体範囲を地声範囲として記録し裏声はnull、自信度は低。",
   "releaseYear": 2022,
-  "id": "artist-1571"
+  "id": "artist-1571",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "へでもねーよ",
@@ -47045,7 +48209,11 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1213.html",
   "note": "atwiki: 地声lowG#(G#2)〜mid2G#(G#4)、裏声最高mid2G#。KKTIも最高mid2G#・最低lowG#で一致。地声最高音は2番Aメロの1回のみ（次点mid2E）、最低音はサビ終盤で連発。2022年先行配信。",
   "releaseYear": 2022,
-  "id": "artist-1551"
+  "id": "artist-1551",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
  },
  {
   "title": "もうええわ",
@@ -47064,7 +48232,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1213.html",
   "note": "atwiki: 地声mid1B(B2)〜mid2G(G4)、裏声最高mid2G。utakeyもmid1B(B2)〜mid2G(G4)で一致。地声最高音はラスサビで2回。2019年配信シングル。",
   "releaseYear": 2019,
-  "id": "artist-1554"
+  "id": "artist-1554",
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "やば。",
@@ -47577,7 +48748,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://www.karaoto.net/artist/60",
   "note": "カラ音: 地声mid2B(B3)〜hiE(E5)、裏高hiF#(F#5)。KKTI一覧も全体最高音hiF#で一致。うたキー一覧は最低音mid2A(A3)と1半音差のため中。429発生のため検索スニペット複数出典一致で記録。アルバムはLove Collection 〜mint〜収録を確認",
   "id": "artist-693",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "Love Collection 2 〜mint〜",
@@ -47634,7 +48808,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1212",
   "note": "KKTI: 最低mid1G(G3)、地声上限hiD(D5)、最高hiG(G5)は裏声、安定音域mid2A#〜hiD#。うたキー一覧もmid1G〜hiDで一致。アルバムはto LOVE収録を確認",
   "id": "artist-686",
-  "releaseYear": 2010
+  "releaseYear": 2010,
+  "moodTags": [
+   "known"
+  ]
  },
  {
   "title": "Darling",
@@ -47672,7 +48849,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/8490/",
   "note": "うたキー機械解析値: mid1G(G3)〜hiD(D5)。地声/裏声区分・中心音域・高音頻度・位置は未確認のため裏声最高音・中心はnull。アルバムはLOVE it収録を確認",
   "id": "artist-700",
-  "releaseYear": 2016
+  "releaseYear": 2016,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "Dear…",
@@ -47691,7 +48871,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/218",
   "note": "KKTI: mid1F(F3)〜hiD#(D#5)、地声上限hiD#、安定音域mid1G#〜hiB。単一出典のため中。アルバムはto LOVE収録を確認",
   "id": "artist-689",
-  "releaseYear": 2009
+  "releaseYear": 2009,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "album": "Thank you, Love",
@@ -47748,7 +48931,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/songs/8496/",
   "title": "Esperanza",
   "id": "artist-707",
-  "releaseYear": 2011
+  "releaseYear": 2011,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "GO FOR IT !!",
@@ -47767,7 +48953,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/2397",
   "note": "KKTI: 最低mid2C(C4)、地声上限hiE(E5)、最高hiF#(F#5)は裏声、安定音域mid2D#〜hiD。カラ音も地声mid2C〜hiE・裏高hiF#で一致。アルバムはLove Place収録を確認",
   "id": "artist-688",
-  "releaseYear": 2012
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Have a nice day",
@@ -48394,7 +49583,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://kkti.app/key/songs/1227",
   "note": "KKTI（科学的音名併記）: 最低mid1G(G3=55)・地声最高hiD(D5=74)、安定音域mid2A#(A#3=58)〜hiA#(A#4=70)を中心音域とした。utakey一覧もmid1G〜hiDで一致。グループ曲全体の音域。裏声最高・最高/最低位置・アルバム未確認。",
   "id": "artist-468",
-  "releaseYear": 2017
+  "releaseYear": 2017,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "Be Selfish",
@@ -48413,7 +49605,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/351/",
   "note": "utakeyアーティスト一覧（スタジオ音源）: mid2B〜hiD(59〜74)。出典表記はA区切り（mid2A=A3=57, mid2B=B3=59, mid1G#=G#3=56等）で換算。グループ曲全体の音域。地声/裏声の区別・中心音域・アルバムは未確認。429レート制限のため個別曲ページは開けず、検索スニペットで確認可能な範囲で照合した。 atwiki歌ってみた調査でも地声mid2B〜hiD、裏高hiDと一致（カバー版のためfalsettoHighはnull）。",
   "id": "artist-474",
-  "releaseYear": 2022
+  "releaseYear": 2022,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "CAMEO",
@@ -48432,7 +49627,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/351/",
   "note": "utakeyアーティスト一覧（スタジオ音源）: mid2B〜hiE(59〜76)。出典表記はA区切り（mid2A=A3=57, mid2B=B3=59, mid1G#=G#3=56等）で換算。グループ曲全体の音域。地声/裏声の区別・中心音域・アルバムは未確認。429レート制限のため個別曲ページは開けず、検索スニペットで確認可能な範囲で照合した。",
   "id": "artist-480",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "The 5th",
@@ -48470,7 +49668,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/351/",
   "note": "utakeyアーティスト一覧（スタジオ音源）: mid2A#〜hiD(58〜74)。出典表記はA区切り（mid2A=A3=57, mid2B=B3=59, mid1G#=G#3=56等）で換算。グループ曲全体の音域。地声/裏声の区別・中心音域・アルバムは未確認。429レート制限のため個別曲ページは開けず、検索スニペットで確認可能な範囲で照合した。 utakey最高音hiD一覧スニペットでもmid2A#〜hiDと一致。",
   "id": "artist-478",
-  "releaseYear": 2018
+  "releaseYear": 2018,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "album": null,
@@ -48546,7 +49747,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/351/",
   "note": "utakeyアーティスト一覧（スタジオ音源）: mid2A〜hiD#(57〜75)。出典表記はA区切り（mid2A=A3=57, mid2B=B3=59, mid1G#=G#3=56等）で換算。グループ曲全体の音域。地声/裏声の区別・中心音域・アルバムは未確認。429レート制限のため個別曲ページは開けず、検索スニペットで確認可能な範囲で照合した。 atwiki歌ってみた調査ではmid2A〜hiD(74)と最高音が半音食い違う。",
   "id": "artist-472",
-  "releaseYear": 2020
+  "releaseYear": 2020,
+  "moodTags": [
+   "hype"
+  ]
  },
  {
   "title": "だからとて",
@@ -48584,7 +49788,10 @@ window.OTO_SONGS_RESEARCHED = [
   "sourceUrl": "https://utakey.jp/artists/351/",
   "note": "utakeyアーティスト一覧（スタジオ音源）: mid1G#(G#3=56)〜hiD#(D#5=75)。出典表記はA区切り（mid2A=A3=57, mid2B=B3=59, mid2C=C4=60, mid1G=G3=55, mid1G#=G#3=56等）で科学的音名に換算。グループ曲全体の音域。地声/裏声の区別・中心音域・最高/最低位置・アルバムは未確認のためnull/不明。ページ確認時に一部429レート制限が出たため、検索スニペットと一覧ページで照合した。ライブ版は最高hiEと食い違うがスタジオ音源を採用。",
   "id": "artist-466",
-  "releaseYear": 2019
+  "releaseYear": 2019,
+  "moodTags": [
+   "calm"
+  ]
  },
  {
   "title": "ナツマトペ",

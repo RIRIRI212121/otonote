@@ -317,6 +317,10 @@
     html += '<div class="judge-row">';
     if (song.damRank) html += '<span class="rank-badge">DAM週間 ' + song.damRank + "位</span>";
     html += '<span class="judge-badge judge-' + level + '">' + LEVEL_LABEL[level] + "</span>";
+    (song.moodTags || []).forEach(function (t) {
+      if (t === "hype") html += '<span class="mood-badge mood-hype">盛り上がる</span>';
+      if (t === "calm") html += '<span class="mood-badge mood-calm">しっとり</span>';
+    });
     var myRating = state.calibration[song.id];
     if (myRating) {
       html += '<span class="rating-badge rating-' + myRating + '">' +
@@ -368,6 +372,11 @@
     }
     if (song.highFreq) {
       rows.push(["高音の頻度", { rare: "単発", some: "そこそこ", frequent: "頻出" }[song.highFreq] || song.highFreq]);
+    }
+    if (song.moodTags && song.moodTags.length) {
+      rows.push(["雰囲気", song.moodTags.map(function (t) {
+        return { hype: "盛り上がる", calm: "しっとり", known: "みんな知ってる" }[t] || t;
+      }).join("・")]);
     }
     if (song.confidence) rows.push(["データ自信度", esc(song.confidence)]);
     if (song.note) rows.push(["注記", esc(song.note)]);
@@ -522,7 +531,11 @@
       // タグ（自動判定）
       for (var tag in recommendTags) {
         if (!recommendTags[tag]) continue;
-        if (tag === "standard" && !x.song.damRank) return false;
+        // 雰囲気タグ（moodTags）。「みんな知ってる」は旧・定番（DAMランキング入り）も含む
+        if ((tag === "hype" || tag === "calm") &&
+            (x.song.moodTags || []).indexOf(tag) === -1) return false;
+        if (tag === "known" && !x.song.damRank &&
+            (x.song.moodTags || []).indexOf("known") === -1) return false;
         if (tag === "duet" && !/デュエット|コラボ|feat\./i.test(x.song.title + " " + (x.song.note || ""))) return false;
         if (tag === "falsetto" && x.song.falsettoHigh == null) return false;
       }
@@ -539,7 +552,7 @@
     var chipBox = document.getElementById("active-filter-chips");
     if (chipBox) {
       var label = { easy: "① 歌いやすい", challenge: "② 挑戦すれば歌える", key: "キー変更で歌える", fav: "♥ 好きなアーティスト", all: "判定：全部" }[recommendFilter];
-      var tagLabels = { standard: "定番", duet: "デュエット・コラボ", falsetto: "裏声を使う" };
+      var tagLabels = { hype: "盛り上がる", calm: "しっとり", known: "みんな知ってる", duet: "デュエット・コラボ", falsetto: "裏声を使う" };
       var favArtistChip = selectedFavArtist
         ? '<button class="active-chip" data-clear-fav-artist="1">♥ ' + esc(selectedFavArtist) + " ×</button>" : "";
       var eraChip = recommendEra != null

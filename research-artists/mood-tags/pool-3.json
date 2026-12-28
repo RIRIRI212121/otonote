@@ -1,0 +1,737 @@
+[
+ {
+  "id": "dam-3",
+  "artist": "M!LK",
+  "title": "好きすぎて滅！",
+  "damRank": 3,
+  "year": 2025
+ },
+ {
+  "id": "dam-7",
+  "artist": "桑田佳祐",
+  "title": "白い恋人達",
+  "damRank": 7,
+  "year": 2001
+ },
+ {
+  "id": "dam-11",
+  "artist": "EBiDAN (恵比寿学園男子部)",
+  "title": "Yes! 東京",
+  "damRank": 11,
+  "year": 2026
+ },
+ {
+  "id": "dam-15",
+  "artist": "KinKi Kids",
+  "title": "愛のかたまり",
+  "damRank": 15,
+  "year": 2001
+ },
+ {
+  "id": "dam-19",
+  "artist": "スピッツ",
+  "title": "チェリー",
+  "damRank": 19,
+  "year": 1996
+ },
+ {
+  "id": "dam-23",
+  "artist": "中西保志",
+  "title": "最後の雨",
+  "damRank": 23,
+  "year": 1992
+ },
+ {
+  "id": "dam-27",
+  "artist": "秦 基博",
+  "title": "ひまわりの約束",
+  "damRank": 27,
+  "year": 2014
+ },
+ {
+  "id": "dam-31",
+  "artist": "aiko",
+  "title": "カブトムシ",
+  "damRank": 31,
+  "year": 1999
+ },
+ {
+  "id": "dam-35",
+  "artist": "Mrs. GREEN APPLE",
+  "title": "ライラック",
+  "damRank": 35,
+  "year": 2024
+ },
+ {
+  "id": "dam-39",
+  "artist": "椎名林檎",
+  "title": "丸の内サディスティック",
+  "damRank": 39,
+  "year": 1999
+ },
+ {
+  "id": "dam-43",
+  "artist": "back number",
+  "title": "花束",
+  "damRank": 43,
+  "year": 2011
+ },
+ {
+  "id": "dam-49",
+  "artist": "Superfly",
+  "title": "愛をこめて花束を",
+  "damRank": 49,
+  "year": 2008
+ },
+ {
+  "id": "dam-53",
+  "artist": "石川さゆり",
+  "title": "津軽海峡・冬景色",
+  "damRank": 53,
+  "year": 1977
+ },
+ {
+  "id": "dam-56",
+  "artist": "Official髭男dism",
+  "title": "Pretender",
+  "damRank": 56,
+  "year": 2019
+ },
+ {
+  "id": "dam-61",
+  "artist": "back number",
+  "title": "恋",
+  "damRank": 61,
+  "year": 2012
+ },
+ {
+  "id": "dam-65",
+  "artist": "ゆず",
+  "title": "栄光の架橋",
+  "damRank": 65,
+  "year": 2004
+ },
+ {
+  "id": "dam-69",
+  "artist": "菅田将暉",
+  "title": "虹",
+  "damRank": 69,
+  "year": 2020
+ },
+ {
+  "id": "dam-73",
+  "artist": "サザンオールスターズ",
+  "title": "TSUNAMI",
+  "damRank": 73,
+  "year": 2000
+ },
+ {
+  "id": "dam-77",
+  "artist": "桑田佳祐",
+  "title": "明日晴れるかな",
+  "damRank": 77,
+  "year": 2007
+ },
+ {
+  "id": "dam-81",
+  "artist": "ちゃんみな",
+  "title": "ハレンチ",
+  "damRank": 81,
+  "year": 2021
+ },
+ {
+  "id": "dam-86",
+  "artist": "レミオロメン",
+  "title": "3月9日",
+  "damRank": 86,
+  "year": 2004
+ },
+ {
+  "id": "dam-90",
+  "artist": "back number",
+  "title": "日曜日",
+  "damRank": 90,
+  "year": 2012
+ },
+ {
+  "id": "dam-94",
+  "artist": "コブクロ",
+  "title": "赤い糸",
+  "damRank": 94,
+  "year": 2008
+ },
+ {
+  "id": "dam-98",
+  "artist": "吉幾三",
+  "title": "酒よ",
+  "damRank": 98,
+  "year": 1995
+ },
+ {
+  "id": "artist-1542",
+  "artist": "Vaundy",
+  "title": "GORILLA芝居",
+  "damRank": null,
+  "year": 2024
+ },
+ {
+  "id": "artist-144",
+  "artist": "Vaundy",
+  "title": "life hack",
+  "damRank": null,
+  "year": 2020
+ },
+ {
+  "id": "artist-194",
+  "artist": "M!LK",
+  "title": "Kiss Plan",
+  "damRank": null,
+  "year": 2024
+ },
+ {
+  "id": "artist-18",
+  "artist": "あいみょん",
+  "title": "GOOD NIGHT BABY",
+  "damRank": null,
+  "year": 2019
+ },
+ {
+  "id": "artist-96",
+  "artist": "あいみょん",
+  "title": "ら、のはなし",
+  "damRank": null,
+  "year": 2019
+ },
+ {
+  "id": "artist-234",
+  "artist": "ポルノグラフィティ",
+  "title": "THE REVO",
+  "damRank": null,
+  "year": 2025
+ },
+ {
+  "id": "artist-32",
+  "artist": "Mrs. GREEN APPLE",
+  "title": "Brand New",
+  "damRank": null,
+  "year": 2026
+ },
+ {
+  "id": "artist-382",
+  "artist": "優里",
+  "title": "うぉ",
+  "damRank": null,
+  "year": 2022
+ },
+ {
+  "id": "artist-373",
+  "artist": "優里",
+  "title": "アストロノーツ",
+  "damRank": null,
+  "year": 2023
+ },
+ {
+  "id": "artist-366",
+  "artist": "スピッツ",
+  "title": "ちっちゃな無敵",
+  "damRank": null,
+  "year": 2026
+ },
+ {
+  "id": "artist-399",
+  "artist": "マカロニえんぴつ",
+  "title": "STAY with ME",
+  "damRank": null,
+  "year": 2019
+ },
+ {
+  "id": "artist-406",
+  "artist": "マカロニえんぴつ",
+  "title": "はしりがき",
+  "damRank": null,
+  "year": 2021
+ },
+ {
+  "id": "artist-438",
+  "artist": "aiko",
+  "title": "be master of life",
+  "damRank": null,
+  "year": 2001
+ },
+ {
+  "id": "artist-870",
+  "artist": "中島みゆき",
+  "title": "Maybe",
+  "damRank": null,
+  "year": 1991
+ },
+ {
+  "id": "artist-869",
+  "artist": "中島みゆき",
+  "title": "たかが愛",
+  "damRank": null,
+  "year": 1996
+ },
+ {
+  "id": "artist-780",
+  "artist": "GReeeeN",
+  "title": "pride",
+  "damRank": null,
+  "year": 2012
+ },
+ {
+  "id": "artist-781",
+  "artist": "GReeeeN",
+  "title": "いつまでも",
+  "damRank": null,
+  "year": 2009
+ },
+ {
+  "id": "artist-750",
+  "artist": "B'z",
+  "title": "Calling",
+  "damRank": null,
+  "year": 1997
+ },
+ {
+  "id": "artist-736",
+  "artist": "B'z",
+  "title": "LOVE PHANTOM",
+  "damRank": null,
+  "year": 1995
+ },
+ {
+  "id": "artist-183",
+  "artist": "Official髭男dism",
+  "title": "ESCAPADE",
+  "damRank": null,
+  "year": 2018
+ },
+ {
+  "id": "artist-75",
+  "artist": "米津玄師",
+  "title": "1991",
+  "damRank": null,
+  "year": 2025
+ },
+ {
+  "id": "artist-73",
+  "artist": "米津玄師",
+  "title": "LADY",
+  "damRank": null,
+  "year": 2023
+ },
+ {
+  "id": "artist-643",
+  "artist": "EXILE",
+  "title": "Carry On",
+  "damRank": null,
+  "year": 2004
+ },
+ {
+  "id": "artist-1412",
+  "artist": "EXILE",
+  "title": "Get-go!",
+  "damRank": null,
+  "year": null
+ },
+ {
+  "id": "artist-1181",
+  "artist": "ゆず",
+  "title": "Green Green",
+  "damRank": null,
+  "year": 2019
+ },
+ {
+  "id": "artist-574",
+  "artist": "倖田來未",
+  "title": "1000の言葉",
+  "damRank": null,
+  "year": 2003
+ },
+ {
+  "id": "artist-595",
+  "artist": "倖田來未",
+  "title": "D.D.D.feat.SOULHEAD",
+  "damRank": null,
+  "year": 2006
+ },
+ {
+  "id": "artist-541",
+  "artist": "サカナクション",
+  "title": "いらない",
+  "damRank": null,
+  "year": 2026
+ },
+ {
+  "id": "artist-542",
+  "artist": "サカナクション",
+  "title": "グッドバイ",
+  "damRank": null,
+  "year": 2014
+ },
+ {
+  "id": "artist-217",
+  "artist": "サザンオールスターズ",
+  "title": "LOVE AFFAIR～秘密のデート",
+  "damRank": null,
+  "year": 1998
+ },
+ {
+  "id": "artist-1027",
+  "artist": "Saucy Dog",
+  "title": "film",
+  "damRank": null,
+  "year": 2020
+ },
+ {
+  "id": "artist-1019",
+  "artist": "Saucy Dog",
+  "title": "くせげ",
+  "damRank": null,
+  "year": 2024
+ },
+ {
+  "id": "artist-276",
+  "artist": "Mr.Children",
+  "title": "365日",
+  "damRank": null,
+  "year": 2010
+ },
+ {
+  "id": "artist-1136",
+  "artist": "Mr.Children",
+  "title": "CENTER OF UNIVERSE",
+  "damRank": null,
+  "year": 2000
+ },
+ {
+  "id": "artist-112",
+  "artist": "RADWIMPS",
+  "title": "me me she",
+  "damRank": null,
+  "year": 2006
+ },
+ {
+  "id": "artist-302",
+  "artist": "嵐",
+  "title": "A・RA・SHI",
+  "damRank": null,
+  "year": 1999
+ },
+ {
+  "id": "artist-319",
+  "artist": "嵐",
+  "title": "Bittersweet",
+  "damRank": null,
+  "year": 2014
+ },
+ {
+  "id": "artist-1099",
+  "artist": "いきものがかり",
+  "title": "BAKU",
+  "damRank": null,
+  "year": 2021
+ },
+ {
+  "id": "artist-1084",
+  "artist": "いきものがかり",
+  "title": "YELL",
+  "damRank": null,
+  "year": 2009
+ },
+ {
+  "id": "artist-662",
+  "artist": "コブクロ",
+  "title": "STAY",
+  "damRank": null,
+  "year": 2009
+ },
+ {
+  "id": "artist-663",
+  "artist": "コブクロ",
+  "title": "あなたへと続く道",
+  "damRank": null,
+  "year": 2006
+ },
+ {
+  "id": "artist-899",
+  "artist": "AKB48",
+  "title": "Beginner",
+  "damRank": null,
+  "year": 2010
+ },
+ {
+  "id": "artist-894",
+  "artist": "AKB48",
+  "title": "Seventeen",
+  "damRank": null,
+  "year": 2010
+ },
+ {
+  "id": "artist-488",
+  "artist": "Ado",
+  "title": "Tot Musica",
+  "damRank": null,
+  "year": 2022
+ },
+ {
+  "id": "artist-451",
+  "artist": "Ado",
+  "title": "ウタカタララバイ",
+  "damRank": null,
+  "year": 2022
+ },
+ {
+  "id": "artist-1883",
+  "artist": "Creepy Nuts",
+  "title": "doppelgänger",
+  "damRank": null,
+  "year": 2025
+ },
+ {
+  "id": "artist-1873",
+  "artist": "Creepy Nuts",
+  "title": "ばかまじめ",
+  "damRank": null,
+  "year": 2022
+ },
+ {
+  "id": "artist-1789",
+  "artist": "King Gnu",
+  "title": "SPECIALZ",
+  "damRank": null,
+  "year": 2023
+ },
+ {
+  "id": "artist-1802",
+  "artist": "King Gnu",
+  "title": "Vinyl",
+  "damRank": null,
+  "year": 2017
+ },
+ {
+  "id": "artist-816",
+  "artist": "L'Arc～en～Ciel",
+  "title": "DIVE TO BLUE",
+  "damRank": null,
+  "year": 1998
+ },
+ {
+  "id": "artist-829",
+  "artist": "L'Arc～en～Ciel",
+  "title": "Killing Me",
+  "damRank": null,
+  "year": 2005
+ },
+ {
+  "id": "artist-1866",
+  "artist": "ONE OK ROCK",
+  "title": "Deeper Deeper",
+  "damRank": null,
+  "year": 2013
+ },
+ {
+  "id": "artist-1860",
+  "artist": "ONE OK ROCK",
+  "title": "Re:make",
+  "damRank": null,
+  "year": 2011
+ },
+ {
+  "id": "artist-1307",
+  "artist": "SEKAI NO OWARI",
+  "title": "Doppelganger",
+  "damRank": null,
+  "year": null
+ },
+ {
+  "id": "artist-1318",
+  "artist": "SEKAI NO OWARI",
+  "title": "Goodbye",
+  "damRank": null,
+  "year": 2019
+ },
+ {
+  "id": "artist-1768",
+  "artist": "YOASOBI",
+  "title": "アイドル",
+  "damRank": null,
+  "year": 2023
+ },
+ {
+  "id": "artist-1781",
+  "artist": "YOASOBI",
+  "title": "セブンティーン",
+  "damRank": null,
+  "year": 2023
+ },
+ {
+  "id": "artist-1831",
+  "artist": "ずっと真夜中でいいのに。",
+  "title": "お勉強しといてよ",
+  "damRank": null,
+  "year": 2020
+ },
+ {
+  "id": "artist-1840",
+  "artist": "ずっと真夜中でいいのに。",
+  "title": "ミラーチューン",
+  "damRank": null,
+  "year": 2022
+ },
+ {
+  "id": "artist-1429",
+  "artist": "クリープハイプ",
+  "title": "イト",
+  "damRank": null,
+  "year": 2017
+ },
+ {
+  "id": "artist-1434",
+  "artist": "クリープハイプ",
+  "title": "二十九、三十",
+  "damRank": null,
+  "year": 2014
+ },
+ {
+  "id": "artist-1055",
+  "artist": "マルシィ",
+  "title": "アリカ",
+  "damRank": null,
+  "year": 2023
+ },
+ {
+  "id": "artist-1057",
+  "artist": "マルシィ",
+  "title": "ピリオド",
+  "damRank": null,
+  "year": 2022
+ },
+ {
+  "id": "artist-1818",
+  "artist": "ヨルシカ",
+  "title": "アポリア",
+  "damRank": null,
+  "year": 2024
+ },
+ {
+  "id": "artist-1820",
+  "artist": "ヨルシカ",
+  "title": "左右盲",
+  "damRank": null,
+  "year": 2022
+ },
+ {
+  "id": "artist-685",
+  "artist": "五木ひろし",
+  "title": "おはん",
+  "damRank": null,
+  "year": 2015
+ },
+ {
+  "id": "artist-719",
+  "artist": "五木ひろし",
+  "title": "ふるさと",
+  "damRank": null,
+  "year": 2002
+ },
+ {
+  "id": "artist-794",
+  "artist": "北島三郎",
+  "title": "まつり",
+  "damRank": null,
+  "year": 1984
+ },
+ {
+  "id": "artist-795",
+  "artist": "北島三郎",
+  "title": "函館の女",
+  "damRank": null,
+  "year": 1965
+ },
+ {
+  "id": "artist-1252",
+  "artist": "平井堅",
+  "title": "LIFE is… ～another story～",
+  "damRank": null,
+  "year": null
+ },
+ {
+  "id": "artist-1256",
+  "artist": "平井堅",
+  "title": "Missin' you ～It will break my heart～",
+  "damRank": null,
+  "year": null
+ },
+ {
+  "id": "artist-602",
+  "artist": "浜崎あゆみ",
+  "title": "CAROLS",
+  "damRank": null,
+  "year": 2004
+ },
+ {
+  "id": "artist-615",
+  "artist": "浜崎あゆみ",
+  "title": "Fly high",
+  "damRank": null,
+  "year": 1999
+ },
+ {
+  "id": "artist-530",
+  "artist": "美空ひばり",
+  "title": "おまえに惚れた",
+  "damRank": null,
+  "year": 1980
+ },
+ {
+  "id": "artist-513",
+  "artist": "美空ひばり",
+  "title": "クリスマス・ワルツ",
+  "damRank": null,
+  "year": null
+ },
+ {
+  "id": "artist-1559",
+  "artist": "藤井風",
+  "title": "Workin' Hard",
+  "damRank": null,
+  "year": 2023
+ },
+ {
+  "id": "artist-1565",
+  "artist": "藤井風",
+  "title": "さよならべいべ",
+  "damRank": null,
+  "year": 2020
+ },
+ {
+  "id": "artist-686",
+  "artist": "西野カナ",
+  "title": "Best Friend",
+  "damRank": null,
+  "year": 2010
+ },
+ {
+  "id": "artist-709",
+  "artist": "西野カナ",
+  "title": "Distance",
+  "damRank": null,
+  "year": 2011
+ },
+ {
+  "id": "artist-465",
+  "artist": "＝LOVE",
+  "title": "The 5th",
+  "damRank": null,
+  "year": 2021
+ },
+ {
+  "id": "artist-461",
+  "artist": "＝LOVE",
+  "title": "この空がトリガー",
+  "damRank": null,
+  "year": 2023
+ }
+]

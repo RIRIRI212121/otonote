@@ -142,6 +142,14 @@ main {
   font-size: 0.86rem;
   font-weight: 700;
 }
+.mood-badge {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mood-hype { background: #fde8d7; color: #b35c14; }
+.mood-calm { background: #e3ecf7; color: #3c5a80; }
 .range-text { font-size: 0.88rem; color: var(--muted); }
 .reasons { font-size: 0.84rem; color: var(--muted); margin: 6px 0 0; padding-left: 18px; }
 

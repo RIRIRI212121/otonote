@@ -34,7 +34,7 @@
 | today_song_done | 当日モードで歌ったチェック／解除 | action: done / undone |
 | favorite_artist_add | お気に入り歌手の追加 | artist_name, method: heart / input |
 | manual_song_add | 曲の手動追加 | rating |
-| filter_apply | 絞り込み適用 | filter_type, filter_value |
+| filter_apply | 絞り込み適用 | filter_type（judgement / tag / era）, filter_value（tag の場合: hype=盛り上がる / calm=しっとり / known=みんな知ってる / duet / falsetto。旧 standard は known に統合、2026-12-28〜） |
 | tab_view | タブ切替 | tab_name |
 | more_songs_click | 「もっと見る」 | area |
 | contact_form_click | お問い合わせ／曲追加リクエストフォームを開く | source: settings / mynote / recommend_no_results / mynote_no_results |

@@ -5,6 +5,7 @@ window.OTO_SONGS = [
   {
     id: "sakura-usagi",
     title: "サクラウサギ",
+    moodTags: ["calm"],
     artist: "川崎鷹也",
     album: null,
     chestLow: 50, chestHigh: 69, falsettoHigh: 72,
@@ -19,6 +20,7 @@ window.OTO_SONGS = [
   {
     id: "lemon",
     title: "Lemon",
+    moodTags: ["calm", "known"],
     artist: "米津玄師",
     album: "STRAY SHEEP",
     chestLow: 47, chestHigh: 68, falsettoHigh: 71,
@@ -33,6 +35,7 @@ window.OTO_SONGS = [
   {
     id: "orange-smap",
     title: "オレンジ",
+    moodTags: ["calm", "known"],
     artist: "SMAP",
     album: null,
     chestLow: 47, chestHigh: 67, falsettoHigh: 67,
@@ -47,6 +50,7 @@ window.OTO_SONGS = [
   {
     id: "utautai-no-ballad",
     title: "歌うたいのバラッド",
+    moodTags: ["calm", "known"],
     artist: "斉藤和義",
     album: null,
     chestLow: 45, chestHigh: 69, falsettoHigh: 69,
@@ -61,6 +65,7 @@ window.OTO_SONGS = [
   {
     id: "happy-birthday-backnumber",
     title: "HAPPY BIRTHDAY",
+    moodTags: ["calm"],
     artist: "back number",
     album: "MAGIC",
     chestLow: 42, chestHigh: 68, falsettoHigh: 71,
@@ -75,6 +80,7 @@ window.OTO_SONGS = [
   {
     id: "seishun-to-isshun",
     title: "青春と一瞬",
+    moodTags: ["hype"],
     artist: "マカロニえんぴつ",
     album: "season",
     chestLow: 55, chestHigh: 71, falsettoHigh: 73,
@@ -89,6 +95,7 @@ window.OTO_SONGS = [
   {
     id: "dan-dan",
     title: "DAN DAN 心魅かれてく",
+    moodTags: ["hype", "known"],
     artist: "FIELD OF VIEW",
     album: "FIELD OF VIEW II",
     chestLow: 44, chestHigh: 69, falsettoHigh: null,
