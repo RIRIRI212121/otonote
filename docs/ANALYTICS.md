@@ -23,8 +23,6 @@
 | voice_measure_register | 測定結果を音域に登録 | entry: onboarding / profile |
 | share_image_create | 音域シェア画像を生成（シート表示） | area: profile（音域タブ）/ voice_result（測定結果）/ onboarding（初回設定内の測定結果） |
 | share_image_save | シェア画像を保存・共有 | area: 同上, method: download / share |
-| piano_range_set | 鍵盤で音域を調整（項目ごとにセッション1回） | field |
-| piano_to_recommend | 鍵盤下「この音域でおすすめを見る」でおすすめへ移動 | - |
 | song_search | 曲検索（入力停止後、同一語はセッション1回） | search_area, search_term, result_count, query_length |
 | search_no_results | 検索結果0件 | 同上 |
 | song_rating | 余裕／ギリギリ／無理の評価 | rating, area |
@@ -44,6 +42,8 @@
 | contact_form_click | お問い合わせ／曲追加リクエストフォームを開く | source: settings / mynote / recommend_no_results / mynote_no_results |
 | install_click | ホーム画面追加ボタン | - |
 | transfer_qr_create | 引き継ぎQR作成 | - |
+
+ピアノ鍵盤による音域設定は2026-12-29に削除したため、`piano_range_set` / `piano_to_recommend` は同日以降送信されない（過去データにのみ存在）。
 
 `?fresh=1`（初期状態で試せるお試しモード、保存されない）で開いた場合、全カスタムイベントに `fresh_mode: 1` が付く。通常利用の集計からは除外して読む。
 

@@ -10,9 +10,9 @@ A.track("song_rating", { rating: "easy" });
 assert.deepStrictEqual(sent[0], ["event", "song_rating", { rating: "easy" }]);
 
 // trackOnce は同じキーで2回送らない
-A.trackOnce("piano:chestHigh", "piano_range_set", { field: "chestHigh" });
-A.trackOnce("piano:chestHigh", "piano_range_set", { field: "chestHigh" });
-assert.strictEqual(sent.filter((x) => x[1] === "piano_range_set").length, 1);
+A.trackOnce("profile_tune:chestHigh:up", "profile_tune_suggest", { field: "chestHigh" });
+A.trackOnce("profile_tune:chestHigh:up", "profile_tune_suggest", { field: "chestHigh" });
+assert.strictEqual(sent.filter((x) => x[1] === "profile_tune_suggest").length, 1);
 
 // 検索はデバウンス後に1回だけ、0件なら search_no_results も送る。検索語も含める
 A.trackSearch("mynote", "存在しない曲名xyz", 0);

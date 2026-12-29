@@ -764,24 +764,15 @@
     select.innerHTML = html;
   }
 
-  // ---------- 音域設定（鍵盤） ----------
+  // ---------- 音域プロフィール表示 ----------
   var PROFILE_FIELDS = [
     { key: "chestLow", name: "地声 最低音" },
     { key: "chestHigh", name: "地声 最高音（余裕）" },
     { key: "chestLimit", name: "地声 限界（単発）" },
     { key: "falsettoHigh", name: "裏声 最高音" }
   ];
-  var selectedField = "chestHigh";
-  var PIANO_LOW = 41, PIANO_HIGH = 77; // F2〜F5
-  var BLACK = { 1: true, 3: true, 6: true, 8: true, 10: true };
 
-  function renderProfileFields() {
-    document.getElementById("profile-fields").innerHTML = PROFILE_FIELDS.map(function (f) {
-      var v = state.profile[f.key];
-      return '<button class="profile-field' + (selectedField === f.key ? " selected" : "") +
-        '" data-field="' + f.key + '"><span class="field-name">' + f.name + '</span>' +
-        '<span class="field-value">' + (v == null ? "未設定" : L.noteLabel(v)) + "</span></button>";
-    }).join("");
+  function renderProfileSummary() {
     var p = state.profile;
     document.getElementById("profile-summary").innerHTML =
       "地声 <b>" + L.karaokeName(p.chestLow) + "〜" + L.karaokeName(p.chestHigh) + "</b>" +
@@ -879,72 +870,6 @@
     });
   }
 
-  function renderPiano() {
-    var piano = document.getElementById("piano");
-    var whites = [];
-    for (var m = PIANO_LOW; m <= PIANO_HIGH; m++) {
-      if (!BLACK[m % 12]) whites.push(m);
-    }
-    var whiteW = 100 / whites.length;
-    var html = "";
-    whites.forEach(function (m) {
-      var cls = "white-key";
-      if (m >= state.profile.chestLow && m <= state.profile.chestHigh) cls += " in-range";
-      else if (m > state.profile.chestHigh && m <= state.profile.chestLimit) cls += " limit-range";
-      if (state.profile[selectedField] === m) cls += " selected-key";
-      var label = m % 12 === 0 ? L.karaokeName(m) : "";
-      html += '<button class="' + cls + '" data-midi="' + m + '" aria-label="' + L.noteLabel(m) + '">' +
-        '<span class="key-label">' + label + "</span></button>";
-    });
-    // 黒鍵は白鍵の境界に絶対配置
-    var whiteIndex = {};
-    whites.forEach(function (m, i) { whiteIndex[m] = i; });
-    for (var b = PIANO_LOW; b <= PIANO_HIGH; b++) {
-      if (!BLACK[b % 12]) continue;
-      var leftWhite = whiteIndex[b - 1];
-      if (leftWhite == null) continue;
-      var cls2 = "black-key";
-      if (b >= state.profile.chestLow && b <= state.profile.chestHigh) cls2 += " in-range";
-      else if (b > state.profile.chestHigh && b <= state.profile.chestLimit) cls2 += " limit-range";
-      if (state.profile[selectedField] === b) cls2 += " selected-key";
-      html += '<button class="' + cls2 + '" data-midi="' + b + '" aria-label="' + L.noteLabel(b) +
-        '" style="left:calc(' + ((leftWhite + 1) * whiteW) + "% - " + (whiteW * 0.32) + "%);width:" +
-        (whiteW * 0.64) + '%"></button>';
-    }
-    piano.innerHTML = html;
-  }
-
-
-  var toneCache = {};
-  function toneUrl(midi) {
-    if (toneCache[midi]) return toneCache[midi];
-    var freq = 440 * Math.pow(2, (midi - 69) / 12);
-    var rate = 22050, seconds = 1.2, n = Math.floor(rate * seconds);
-    var buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
-    function wstr(off, str) { for (var i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); }
-    wstr(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); wstr(8, "WAVEfmt ");
-    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
-    v.setUint16(32, 2, true); v.setUint16(34, 16, true);
-    wstr(36, "data"); v.setUint32(40, n * 2, true);
-    for (var i = 0; i < n; i++) {
-      var t = i / rate;
-      var env = Math.exp(-3 * t);
-      var sample = (Math.sin(2 * Math.PI * freq * t) * 0.8 +
-        Math.sin(4 * Math.PI * freq * t) * 0.2) * env;
-      v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
-    }
-    var url = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
-    toneCache[midi] = url;
-    return url;
-  }
-  function playTone(midi) {
-    try {
-      var audio = new Audio(toneUrl(midi));
-      audio.play();
-    } catch (e) { /* 音が出なくても設定は続行 */ }
-  }
-
   // ---------- 曲から推定 ----------
   var calLimit = 10;
   function renderCalibration() {
@@ -1003,7 +928,7 @@
     box.hidden = false;
     box.innerHTML = "<b>推定結果を音域設定に反映しました</b><ul>" +
       result.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
-      '<p class="small">鍵盤で微調整もできます。おすすめタブで判定が更新されています。</p>';
+      '<p class="small">おすすめタブで判定が更新されています。ずれてたら、歌声で測るかキーから推定で測り直してみてね。</p>';
     renderAll();
   }
 
@@ -1069,7 +994,7 @@
       adjustRow("chestLow", "地声 最低音") +
       adjustRow("chestHigh", "地声 最高音（余裕）") +
       adjustRow("chestLimit", "地声 限界（単発）") +
-      '<p class="small">裏声は今の設定のまま。登録後に下のピアノ鍵盤でも直せるよ。</p>' +
+      '<p class="small">裏声は今の設定のまま。−／＋で半音ずつ微調整できるよ。</p>' +
       '<button type="button" id="key-est-register-btn" class="primary-btn">この音域で登録する</button>' +
       '<p class="small" id="key-est-done" hidden>✓ 登録したよ。おすすめの判定が更新されてるはず。</p>';
     var regBtn = document.getElementById("key-est-register-btn");
@@ -1292,9 +1217,8 @@
 
   function renderAll() {
     renderChangelog();
-    renderProfileFields();
+    renderProfileSummary();
     renderProfileTune();
-    renderPiano();
     renderFavoriteArtists();
     renderRecommend();
     renderSingable();
@@ -1718,13 +1642,6 @@
     window.scrollTo(0, 0);
   });
 
-  document.getElementById("piano-to-recommend-btn").addEventListener("click", function () {
-    A.track("piano_to_recommend", {});
-    renderRecommend();
-    var t = document.querySelector('.tab[data-tab="recommend"]');
-    if (t) t.click();
-    window.scrollTo(0, 0);
-  });
 
   document.addEventListener("click", function (ev) {
     var sug = ev.target.closest("[data-suggest]");
@@ -1773,26 +1690,6 @@
       var detail = det.parentElement.querySelector(".song-detail");
       detail.hidden = !detail.hidden;
       det.textContent = detail.hidden ? "詳細を見る" : "詳細を閉じる";
-      return;
-    }
-    var field = ev.target.closest("[data-field]");
-    if (field) {
-      selectedField = field.dataset.field;
-      renderProfileFields(); renderPiano();
-      return;
-    }
-    var key = ev.target.closest("[data-midi]");
-    if (key) {
-      var midi = parseInt(key.dataset.midi, 10);
-      playTone(midi);
-      state.profile[selectedField] = midi;
-      A.trackOnce("piano:" + selectedField, "piano_range_set", { field: selectedField });
-      // 整合性: 最低音 <= 余裕上限 <= 限界 を保つ
-      var p = state.profile;
-      if (p.chestHigh < p.chestLow) p.chestHigh = p.chestLow;
-      if (p.chestLimit < p.chestHigh) p.chestLimit = p.chestHigh;
-      saveState();
-      renderProfileFields(); renderPiano(); renderRecommend(); renderSingable(); renderMyNote();
       return;
     }
     var cal = ev.target.closest("[data-cal-song]");
