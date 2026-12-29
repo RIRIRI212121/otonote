@@ -1,0 +1,986 @@
+[
+ {
+  "id": "artist-1393",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1395",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1397",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1398",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1396",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-1391",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1400",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1389",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2067",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2056",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2058",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2053",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2054",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2057",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2064",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2061",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2066",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2055",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2062",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2063",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2059",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2065",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2060",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1925",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1932",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1931",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1921",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1926",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1924",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1919",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1923",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1920",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1928",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1922",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1930",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1918",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1929",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1927",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2516",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2512",
+  "moodTags": [
+   "calm",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-2524",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2517",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2520",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2513",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2514",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2525",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2519",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2521",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2522",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2515",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2523",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2518",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2526",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2459",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2454",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2457",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2465",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2458",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2466",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2453",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2456",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2452",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2463",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2461",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2462",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2464",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2455",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2460",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-1675",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1670",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1668",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1674",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1665",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1669",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1672",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1677",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1676",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1671",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1664",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1673",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1667",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1663",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-1666",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-2049",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2043",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2039",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2041",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2050",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2045",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2051",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2047",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2048",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2052",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2042",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2038",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2046",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2040",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2044",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2421",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2422",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2413",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2412",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2416",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2417",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2425",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2426",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2423",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2424",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2414",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2415",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2418",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2419",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2420",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-1380",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1382",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1388",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1385",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-1375",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1386",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1379",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1384",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1387",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1383",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1381",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1376",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1377",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-1378",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1374",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2432",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2433",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2437",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2429",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2439",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2431",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2428",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2427",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2430",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2434",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2441",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2440",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2435",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2438",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2436",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2501",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2498",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2506",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2504",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2502",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2507",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2499",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2510",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2497",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-2503",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2511",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2500",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2509",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2505",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2508",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1323",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1336",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1322",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-1329",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1330",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1324",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-1335",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1326",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-1331",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1332",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1333",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1327",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1334",
+  "moodTags": []
+ },
+ {
+  "id": "artist-1325",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-1328",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2581",
+  "moodTags": [
+   "known"
+  ]
+ },
+ {
+  "id": "artist-2162",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-2579",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2578",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2572",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2574",
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "id": "artist-2576",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2571",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-2582",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2570",
+  "moodTags": [
+   "calm",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-2583",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2577",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2575",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2573",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2580",
+  "moodTags": []
+ },
+ {
+  "id": "artist-2560",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2556",
+  "moodTags": [
+   "hype",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-2557",
+  "moodTags": [
+   "calm",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-2562",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2563",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2564",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2561",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2559",
+  "moodTags": [
+   "calm",
+   "known"
+  ]
+ },
+ {
+  "id": "artist-2567",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2565",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2569",
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "id": "artist-2568",
+  "moodTags": [
+   "calm"
+  ]
+ }
+]

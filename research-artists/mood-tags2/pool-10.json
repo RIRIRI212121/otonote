@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "artist-1393",
+  "title": "ファンファーレ",
+  "artist": "sumika",
+  "releaseYear": 2018
+ },
+ {
+  "id": "artist-1395",
+  "title": "フィクション",
+  "artist": "sumika",
+  "releaseYear": 2018
+ },
+ {
+  "id": "artist-1397",
+  "title": "ホワイトマーチ",
+  "artist": "sumika",
+  "releaseYear": 2019
+ },
+ {
+  "id": "artist-1398",
+  "title": "リグレット",
+  "artist": "sumika",
+  "releaseYear": 2014
+ },
+ {
+  "id": "artist-1396",
+  "title": "春風",
+  "artist": "sumika",
+  "releaseYear": 2017
+ },
+ {
+  "id": "artist-1391",
+  "title": "本音",
+  "artist": "sumika",
+  "releaseYear": 2020
+ },
+ {
+  "id": "artist-1400",
+  "title": "運命",
+  "artist": "sumika",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-1389",
+  "title": "願い",
+  "artist": "sumika",
+  "releaseYear": 2019
+ },
+ {
+  "id": "artist-2067",
+  "title": "FREYA",
+  "artist": "tani yuuki",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2056",
+  "title": "Myra",
+  "artist": "tani yuuki",
+  "releaseYear": 2020
+ },
+ {
+  "id": "artist-2058",
+  "title": "Unreachable love song",
+  "artist": "tani yuuki",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2053",
+  "title": "W/X/Y",
+  "artist": "tani yuuki",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2054",
+  "title": "おかえり",
+  "artist": "tani yuuki",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2057",
+  "title": "もう一度",
+  "artist": "tani yuuki",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2064",
+  "title": "もしものがたり",
+  "artist": "tani yuuki",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-2061",
+  "title": "アイノウタ",
+  "artist": "tani yuuki",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-2066",
+  "title": "夢喰",
+  "artist": "tani yuuki",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2055",
+  "title": "愛言葉",
+  "artist": "tani yuuki",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2062",
+  "title": "燦々たるや",
+  "artist": "tani yuuki",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2063",
+  "title": "笑い話",
+  "artist": "tani yuuki",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2059",
+  "title": "自分自信",
+  "artist": "tani yuuki",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2065",
+  "title": "運命",
+  "artist": "tani yuuki",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2060",
+  "title": "非lie心",
+  "artist": "tani yuuki",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-1925",
+  "title": "きゅんかわ人生",
+  "artist": "≠ME",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-1932",
+  "title": "はにかみショート",
+  "artist": "≠ME",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1931",
+  "title": "はんぶんこクリスマス",
+  "artist": "≠ME",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-1921",
+  "title": "まほろばアスタリスク",
+  "artist": "≠ME",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-1926",
+  "title": "サマーチョコレート",
+  "artist": "≠ME",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1924",
+  "title": "チョコレートメランコリー",
+  "artist": "≠ME",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1919",
+  "title": "モブノデレラ",
+  "artist": "≠ME",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-1923",
+  "title": "ラストチャンス、ラストダンス",
+  "artist": "≠ME",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-1920",
+  "title": "名無しのシンデレラ",
+  "artist": "≠ME",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-1928",
+  "title": "君はスパークル",
+  "artist": "≠ME",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1922",
+  "title": "喝采パレード",
+  "artist": "≠ME",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-1930",
+  "title": "天使は何処へ",
+  "artist": "≠ME",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-1918",
+  "title": "愛くださいませ",
+  "artist": "≠ME",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-1929",
+  "title": "排他的ファイター",
+  "artist": "≠ME",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-1927",
+  "title": "秘密インシデント",
+  "artist": "≠ME",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2516",
+  "title": "さよなら",
+  "artist": "かりゆし58",
+  "releaseYear": 2009
+ },
+ {
+  "id": "artist-2512",
+  "title": "アンマー",
+  "artist": "かりゆし58",
+  "releaseYear": 2006
+ },
+ {
+  "id": "artist-2524",
+  "title": "ア・モーレ ア・モーレ",
+  "artist": "かりゆし58",
+  "releaseYear": 2010
+ },
+ {
+  "id": "artist-2517",
+  "title": "ウクイウタ",
+  "artist": "かりゆし58",
+  "releaseYear": 2008
+ },
+ {
+  "id": "artist-2520",
+  "title": "ウージの唄",
+  "artist": "かりゆし58",
+  "releaseYear": 2006
+ },
+ {
+  "id": "artist-2513",
+  "title": "オワリはじまり",
+  "artist": "かりゆし58",
+  "releaseYear": 2010
+ },
+ {
+  "id": "artist-2514",
+  "title": "ナナ",
+  "artist": "かりゆし58",
+  "releaseYear": 2008
+ },
+ {
+  "id": "artist-2525",
+  "title": "バイバイバイ",
+  "artist": "かりゆし58",
+  "releaseYear": 2007
+ },
+ {
+  "id": "artist-2519",
+  "title": "会いたくて",
+  "artist": "かりゆし58",
+  "releaseYear": 2010
+ },
+ {
+  "id": "artist-2521",
+  "title": "恋人よ",
+  "artist": "かりゆし58",
+  "releaseYear": 2006
+ },
+ {
+  "id": "artist-2522",
+  "title": "愛と呼ぶ",
+  "artist": "かりゆし58",
+  "releaseYear": 2007
+ },
+ {
+  "id": "artist-2515",
+  "title": "手と手",
+  "artist": "かりゆし58",
+  "releaseYear": 2007
+ },
+ {
+  "id": "artist-2523",
+  "title": "雨のち晴れ",
+  "artist": "かりゆし58",
+  "releaseYear": 2010
+ },
+ {
+  "id": "artist-2518",
+  "title": "電照菊",
+  "artist": "かりゆし58",
+  "releaseYear": 2007
+ },
+ {
+  "id": "artist-2526",
+  "title": "青春よ聴こえてるか",
+  "artist": "かりゆし58",
+  "releaseYear": 2013
+ },
+ {
+  "id": "artist-2459",
+  "title": "IN_MY_HEAD",
+  "artist": "なとり",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2454",
+  "title": "Overdose",
+  "artist": "なとり",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2457",
+  "title": "Puppet",
+  "artist": "なとり",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-2465",
+  "title": "Sleepwalk",
+  "artist": "なとり",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2458",
+  "title": "pupa",
+  "artist": "なとり",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-2466",
+  "title": "エウレカ",
+  "artist": "なとり",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2453",
+  "title": "セレナーデ",
+  "artist": "なとり",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-2456",
+  "title": "フライデー・ナイト",
+  "artist": "なとり",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2452",
+  "title": "プロポーズ",
+  "artist": "なとり",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-2463",
+  "title": "ポルターガイスト",
+  "artist": "なとり",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-2461",
+  "title": "メーベル",
+  "artist": "なとり",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-2462",
+  "title": "猿芝居",
+  "artist": "なとり",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2464",
+  "title": "糸電話",
+  "artist": "なとり",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2455",
+  "title": "絶対零度",
+  "artist": "なとり",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2460",
+  "title": "金木犀",
+  "artist": "なとり",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-1675",
+  "title": "Alpha",
+  "artist": "なにわ男子",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-1670",
+  "title": "Celebrate",
+  "artist": "なにわ男子",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-1668",
+  "title": "I Wish",
+  "artist": "なにわ男子",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-1674",
+  "title": "Make Up Day",
+  "artist": "なにわ男子",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-1665",
+  "title": "Moonlit",
+  "artist": "なにわ男子",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-1669",
+  "title": "Special Kiss",
+  "artist": "なにわ男子",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-1672",
+  "title": "The Answer",
+  "artist": "なにわ男子",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1677",
+  "title": "ギラギラサマー",
+  "artist": "なにわ男子",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-1676",
+  "title": "コイスルヒカリ",
+  "artist": "なにわ男子",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-1671",
+  "title": "サチアレ",
+  "artist": "なにわ男子",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1664",
+  "title": "ダイヤモンドスマイル",
+  "artist": "なにわ男子",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1673",
+  "title": "ハッピーサプライズ",
+  "artist": "なにわ男子",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1667",
+  "title": "僕がカワイくて君がカワイくて",
+  "artist": "なにわ男子",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-1663",
+  "title": "初心LOVE(うぶらぶ)",
+  "artist": "なにわ男子",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-1666",
+  "title": "勇気100%",
+  "artist": "なにわ男子",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2049",
+  "title": "あの娘の胸に飛びこんで!",
+  "artist": "ねぐせ。",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2043",
+  "title": "ずっと好きだから",
+  "artist": "ねぐせ。",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2039",
+  "title": "アタシのドレス",
+  "artist": "ねぐせ。",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-2041",
+  "title": "グッドな音楽を",
+  "artist": "ねぐせ。",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2050",
+  "title": "スウェット",
+  "artist": "ねぐせ。",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2045",
+  "title": "スーパー愛したい",
+  "artist": "ねぐせ。",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2051",
+  "title": "ベイベイベイビー!",
+  "artist": "ねぐせ。",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2047",
+  "title": "彩り",
+  "artist": "ねぐせ。",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2048",
+  "title": "恋と怪獣",
+  "artist": "ねぐせ。",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2052",
+  "title": "恋夜",
+  "artist": "ねぐせ。",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2042",
+  "title": "愛してみてよ減るもんじゃないし",
+  "artist": "ねぐせ。",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2038",
+  "title": "日常革命",
+  "artist": "ねぐせ。",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2046",
+  "title": "独占愛",
+  "artist": "ねぐせ。",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2040",
+  "title": "織姫とBABY feat. 汐れいら",
+  "artist": "ねぐせ。",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-2044",
+  "title": "花束が似合う君へ",
+  "artist": "ねぐせ。",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2421",
+  "title": "1分1秒",
+  "artist": "もさを。",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2422",
+  "title": "Love Song",
+  "artist": "もさを。",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2413",
+  "title": "きらきら",
+  "artist": "もさを。",
+  "releaseYear": 2020
+ },
+ {
+  "id": "artist-2412",
+  "title": "ぎゅっと。",
+  "artist": "もさを。",
+  "releaseYear": 2020
+ },
+ {
+  "id": "artist-2416",
+  "title": "カラメル",
+  "artist": "もさを。",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2417",
+  "title": "キンモクセイ",
+  "artist": "もさを。",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2425",
+  "title": "ギフト",
+  "artist": "もさを。",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2426",
+  "title": "サイダー",
+  "artist": "もさを。",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2423",
+  "title": "ハレルヤ",
+  "artist": "もさを。",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-2424",
+  "title": "ブラウニー",
+  "artist": "もさを。",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2414",
+  "title": "会いたい",
+  "artist": "もさを。",
+  "releaseYear": 2020
+ },
+ {
+  "id": "artist-2415",
+  "title": "冬のプレゼント",
+  "artist": "もさを。",
+  "releaseYear": 2020
+ },
+ {
+  "id": "artist-2418",
+  "title": "好きが溢れていたの",
+  "artist": "もさを。",
+  "releaseYear": 2020
+ },
+ {
+  "id": "artist-2419",
+  "title": "恋色",
+  "artist": "もさを。",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2420",
+  "title": "桜恋",
+  "artist": "もさを。",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-1380",
+  "title": "Moonthief",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-1382",
+  "title": "PINK",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1388",
+  "title": "あなたのことをおしえて",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-1385",
+  "title": "きっとこの命に意味は無かった",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2018
+ },
+ {
+  "id": "artist-1375",
+  "title": "ずうっといっしょ!",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-1386",
+  "title": "なくしもの",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-1379",
+  "title": "スカー",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1384",
+  "title": "ラブソング feat. Eve",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-1387",
+  "title": "人間みたいね",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2020
+ },
+ {
+  "id": "artist-1383",
+  "title": "化け猫",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2022
+ },
+ {
+  "id": "artist-1381",
+  "title": "悪魔の踊り方",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2018
+ },
+ {
+  "id": "artist-1376",
+  "title": "火種",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-1377",
+  "title": "私が明日死ぬなら",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-1378",
+  "title": "聖者の行進",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-1374",
+  "title": "青のすみか",
+  "artist": "キタニタツヤ",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-2432",
+  "title": "Fコード",
+  "artist": "コレサワ",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2433",
+  "title": "SSW",
+  "artist": "コレサワ",
+  "releaseYear": 2017
+ },
+ {
+  "id": "artist-2437",
+  "title": "あたしが死んでも",
+  "artist": "コレサワ",
+  "releaseYear": 2020
+ },
+ {
+  "id": "artist-2429",
+  "title": "あたしを彼女にしたいなら",
+  "artist": "コレサワ",
+  "releaseYear": 2015
+ },
+ {
+  "id": "artist-2439",
+  "title": "あたしを選ばなかった君へ",
+  "artist": "コレサワ",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-2431",
+  "title": "お嫁さんになるの",
+  "artist": "コレサワ",
+  "releaseYear": 2025
+ },
+ {
+  "id": "artist-2428",
+  "title": "この恋はスクープされない",
+  "artist": "コレサワ",
+  "releaseYear": 2021
+ },
+ {
+  "id": "artist-2427",
+  "title": "たばこ",
+  "artist": "コレサワ",
+  "releaseYear": 2017
+ },
+ {
+  "id": "artist-2430",
+  "title": "元彼女のみなさまへ",
+  "artist": "コレサワ",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2434",
+  "title": "君がおじいちゃんあたしがおばあちゃん",
+  "artist": "コレサワ",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2441",
+  "title": "君のタトゥー",
+  "artist": "コレサワ",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-2440",
+  "title": "君のバンド",
+  "artist": "コレサワ",
+  "releaseYear": 2015
+ },
+ {
+  "id": "artist-2435",
+  "title": "恋人失格",
+  "artist": "コレサワ",
+  "releaseYear": 2019
+ },
+ {
+  "id": "artist-2438",
+  "title": "最後の彼女になりたかった",
+  "artist": "コレサワ",
+  "releaseYear": 2020
+ },
+ {
+  "id": "artist-2436",
+  "title": "死ぬこと以外かすり傷",
+  "artist": "コレサワ",
+  "releaseYear": 2017
+ },
+ {
+  "id": "artist-2501",
+  "title": "101回目の呪い",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2014
+ },
+ {
+  "id": "artist-2498",
+  "title": "Dance My Generation",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2013
+ },
+ {
+  "id": "artist-2506",
+  "title": "また君に番号を聞けなかった",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2011
+ },
+ {
+  "id": "artist-2504",
+  "title": "もうバンドマンに恋なんてしない",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2009
+ },
+ {
+  "id": "artist-2502",
+  "title": "デスメンタル",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2012
+ },
+ {
+  "id": "artist-2507",
+  "title": "トラウマキャバ嬢",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2008
+ },
+ {
+  "id": "artist-2499",
+  "title": "ローラの傷だらけ",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2014
+ },
+ {
+  "id": "artist-2510",
+  "title": "令和",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2019
+ },
+ {
+  "id": "artist-2497",
+  "title": "女々しくて",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2009
+ },
+ {
+  "id": "artist-2503",
+  "title": "抱きしめてシュヴァルツ",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2008
+ },
+ {
+  "id": "artist-2511",
+  "title": "死 ん だ 妻 に 似 て い る",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2015
+ },
+ {
+  "id": "artist-2500",
+  "title": "毒グモ女(萌え燃え編)",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2009
+ },
+ {
+  "id": "artist-2509",
+  "title": "綺麗になりたくて",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2009
+ },
+ {
+  "id": "artist-2505",
+  "title": "酔わせてモヒート",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2011
+ },
+ {
+  "id": "artist-2508",
+  "title": "首が痛い",
+  "artist": "ゴールデンボンバー",
+  "releaseYear": 2019
+ },
+ {
+  "id": "artist-1323",
+  "title": "Future is Yours",
+  "artist": "サンボマスター",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-1336",
+  "title": "あなたのことしか考えられない",
+  "artist": "サンボマスター",
+  "releaseYear": 2012
+ },
+ {
+  "id": "artist-1322",
+  "title": "できっこないを やらなくちゃ",
+  "artist": "サンボマスター",
+  "releaseYear": 2010
+ },
+ {
+  "id": "artist-1329",
+  "title": "オレたちのすすむ道を悲しみで閉ざさないで",
+  "artist": "サンボマスター",
+  "releaseYear": 2017
+ },
+ {
+  "id": "artist-1330",
+  "title": "ラブソング",
+  "artist": "サンボマスター",
+  "releaseYear": 2011
+ },
+ {
+  "id": "artist-1324",
+  "title": "世界はそれを愛と呼ぶんだぜ",
+  "artist": "サンボマスター",
+  "releaseYear": 2011
+ },
+ {
+  "id": "artist-1335",
+  "title": "可能性",
+  "artist": "サンボマスター",
+  "releaseYear": 2015
+ },
+ {
+  "id": "artist-1326",
+  "title": "君を守って君を愛して",
+  "artist": "サンボマスター",
+  "releaseYear": 2010
+ },
+ {
+  "id": "artist-1331",
+  "title": "希望の道",
+  "artist": "サンボマスター",
+  "releaseYear": 2011
+ },
+ {
+  "id": "artist-1332",
+  "title": "真夏の夜に",
+  "artist": "サンボマスター",
+  "releaseYear": 2026
+ },
+ {
+  "id": "artist-1333",
+  "title": "稲妻",
+  "artist": "サンボマスター",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-1327",
+  "title": "笑っておくれ",
+  "artist": "サンボマスター",
+  "releaseYear": 2023
+ },
+ {
+  "id": "artist-1334",
+  "title": "自分自身",
+  "artist": "サンボマスター",
+  "releaseYear": 2024
+ },
+ {
+  "id": "artist-1325",
+  "title": "輝きだして走ってく",
+  "artist": "サンボマスター",
+  "releaseYear": 2018
+ },
+ {
+  "id": "artist-1328",
+  "title": "青春狂騒曲",
+  "artist": "サンボマスター",
+  "releaseYear": 2004
+ },
+ {
+  "id": "artist-2581",
+  "title": "Tシャツに口紅",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1983
+ },
+ {
+  "id": "artist-2162",
+  "title": "め組のひと",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1983
+ },
+ {
+  "id": "artist-2579",
+  "title": "もしかして I LOVE YOU.",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1982
+ },
+ {
+  "id": "artist-2578",
+  "title": "サマー・ホリデー",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1982
+ },
+ {
+  "id": "artist-2572",
+  "title": "トゥナイト",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1980
+ },
+ {
+  "id": "artist-2574",
+  "title": "ハリケーン",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1981
+ },
+ {
+  "id": "artist-2576",
+  "title": "ラブ・ミー・ドゥ",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1981
+ },
+ {
+  "id": "artist-2571",
+  "title": "ランナウェイ",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1980
+ },
+ {
+  "id": "artist-2582",
+  "title": "今夜はフィジカル",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1983
+ },
+ {
+  "id": "artist-2570",
+  "title": "夢で逢えたら",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1996
+ },
+ {
+  "id": "artist-2583",
+  "title": "夢見る16歳",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1981
+ },
+ {
+  "id": "artist-2577",
+  "title": "憧れのスレンダー・ガール",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1982
+ },
+ {
+  "id": "artist-2575",
+  "title": "涙のスウィート・チェリー",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1981
+ },
+ {
+  "id": "artist-2573",
+  "title": "街角トワイライト",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1981
+ },
+ {
+  "id": "artist-2580",
+  "title": "週末ダイナマイト",
+  "artist": "ラッツ&スター",
+  "releaseYear": 1982
+ },
+ {
+  "id": "artist-2560",
+  "title": "FIND THE WAY",
+  "artist": "中島美嘉",
+  "releaseYear": 2003
+ },
+ {
+  "id": "artist-2556",
+  "title": "GLAMOROUS SKY",
+  "artist": "中島美嘉",
+  "releaseYear": 2005
+ },
+ {
+  "id": "artist-2557",
+  "title": "ORION",
+  "artist": "中島美嘉",
+  "releaseYear": 2008
+ },
+ {
+  "id": "artist-2562",
+  "title": "STARS",
+  "artist": "中島美嘉",
+  "releaseYear": 2001
+ },
+ {
+  "id": "artist-2563",
+  "title": "WILL",
+  "artist": "中島美嘉",
+  "releaseYear": 2002
+ },
+ {
+  "id": "artist-2564",
+  "title": "ひとり",
+  "artist": "中島美嘉",
+  "releaseYear": 2005
+ },
+ {
+  "id": "artist-2561",
+  "title": "一番綺麗な私を",
+  "artist": "中島美嘉",
+  "releaseYear": 2010
+ },
+ {
+  "id": "artist-2559",
+  "title": "僕が死のうと思ったのは",
+  "artist": "中島美嘉",
+  "releaseYear": 2013
+ },
+ {
+  "id": "artist-2567",
+  "title": "恋しくて",
+  "artist": "中島美嘉",
+  "releaseYear": 2006
+ },
+ {
+  "id": "artist-2565",
+  "title": "愛してる",
+  "artist": "中島美嘉",
+  "releaseYear": 2003
+ },
+ {
+  "id": "artist-2569",
+  "title": "接吻",
+  "artist": "中島美嘉",
+  "releaseYear": 2003
+ },
+ {
+  "id": "artist-2568",
+  "title": "明日世界が終わるなら",
+  "artist": "中島美嘉",
+  "releaseYear": 2012
+ }
+]
