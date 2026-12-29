@@ -277,6 +277,68 @@
     };
   }
 
+  // 「この曲はキー○でちょうどいい」から音域を推定する（2026-12-29、フォーム要望）。
+  // song: 音域データのある曲、shift: キー変更（半音、-6〜+6）、
+  // comfort: "easy"（余裕）| "just"（ちょうど）| "giri"（ギリギリ）
+  // 考え方: キー変更後の最高音が、その感覚で出せた音。
+  //   余裕     -> まだ上が出るはずなので余裕上限は少し上、限界はさらに上
+  //   ちょうど -> 最高音の頻出度で余裕上限を割り引く（単発の高音なら余裕上限は下）
+  //   ギリギリ -> その音が限界、余裕上限は少し下
+  // 最低音も同じ考え方で目安を出すが、キー選択は高音側で決まることが多いため
+  // あくまで目安（登録前に調整可能にする前提）。裏声は触らない。
+  // 戻り値: { profile: {chestLow, chestHigh, chestLimit}, shifted: {chestLow, chestHigh}, notes: [] } | null
+  function estimateFromKey(song, shift, comfort) {
+    if (!song || song.chestLow == null || song.chestHigh == null) return null;
+    if (["easy", "just", "giri"].indexOf(comfort) === -1) comfort = "just";
+    shift = Math.max(-6, Math.min(6, Math.round(shift || 0)));
+    var shiftedHigh = song.chestHigh + shift;
+    var shiftedLow = song.chestLow + shift;
+    // 最高音の頻出度による割り引き（estimateProfile と同じ考え方）
+    var freqAdj = song.highFreq === "frequent" ? 0 : song.highFreq === "rare" ? -2 : -1;
+    var chestHigh, chestLimit, chestLow;
+    if (comfort === "easy") {
+      chestHigh = shiftedHigh + freqAdj + 2;
+      chestLimit = shiftedHigh + 3;
+      chestLow = shiftedLow - 2;
+    } else if (comfort === "giri") {
+      chestHigh = shiftedHigh + freqAdj - 1;
+      chestLimit = shiftedHigh;
+      chestLow = shiftedLow;
+    } else { // just
+      chestHigh = shiftedHigh + freqAdj;
+      chestLimit = shiftedHigh + 1;
+      chestLow = shiftedLow - 1;
+    }
+    function clamp(v) { return Math.max(36, Math.min(84, v)); }
+    chestLow = clamp(chestLow);
+    chestHigh = clamp(chestHigh);
+    chestLimit = clamp(chestLimit);
+    if (chestHigh < chestLow) chestHigh = chestLow;
+    if (chestLimit < chestHigh) chestLimit = chestHigh;
+
+    var shiftLabel = shift === 0 ? "原曲キー" : "キー" + (shift > 0 ? "+" + shift : shift);
+    var comfortLabel = { easy: "余裕", just: "ちょうどいい", giri: "ギリギリ" }[comfort];
+    var notes = [
+      "「" + song.title + "」の最高音は " + karaokeName(song.chestHigh) + "。" +
+        shiftLabel + "では " + karaokeName(shiftedHigh) + " で、それが" + comfortLabel +
+        "なら、あなたの地声最高音（余裕）は " + karaokeName(chestHigh) + " 前後、" +
+        "単発の限界は " + karaokeName(chestLimit) + " 前後という目安になるよ",
+      "最低音は " + shiftLabel + "で " + karaokeName(shiftedLow) + " になる曲やから、" +
+        "あなたの地声最低音は " + karaokeName(chestLow) + " 前後と見積もったよ。" +
+        "キーは高音側で決めることが多いから、最低音は特に目安として見てね"
+    ];
+    if (song.highFreq === "rare") {
+      notes.push("この曲の最高音は単発（頻出しない）やから、余裕上限は少し低めに見積もってるよ");
+    } else if (song.highFreq === "frequent") {
+      notes.push("この曲は最高音付近が頻出するから、余裕上限の見積もりは比較的当てになるよ");
+    }
+    return {
+      profile: { chestLow: chestLow, chestHigh: chestHigh, chestLimit: chestLimit },
+      shifted: { chestLow: shiftedLow, chestHigh: shiftedHigh },
+      notes: notes
+    };
+  }
+
   // 実際に歌った感想（余裕/ギリギリ/無理）と判定の食い違いから、
   // 音域プロフィールの微調整を1件だけ提案する。判定ロジック自体は変えない。
   // 誤提案を避けるため、食い違いが3曲以上・強い食い違い（無理/余裕）が2曲以上・
@@ -472,6 +534,7 @@
     judgeAtShift: judgeAtShift,
     judgeSong: judgeSong,
     estimateProfile: estimateProfile,
+    estimateFromKey: estimateFromKey,
     suggestProfileTune: suggestProfileTune
   };
 

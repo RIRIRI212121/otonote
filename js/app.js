@@ -274,7 +274,8 @@
     "竹内まりや": "たけうちまりや",
     "山口百恵": "やまぐちももえ",
     "中島美嘉": "なかしまみか",
-    "徳永英明": "とくながひであき"
+    "徳永英明": "とくながひであき",
+    "SIX LOUNGE": "シックスラウンジ しっくすらうんじ"
   };
   function songMatches(song, normalizedQuery) {
     if (!normalizedQuery) return true;
@@ -1006,6 +1007,98 @@
     renderAll();
   }
 
+  // ---------- キーから推定（2026-12-29、フォーム要望） ----------
+  // 「この曲はキー-2でちょうど」から音域を推定する。音域データのある曲のみ対象。
+  var keyEst = { songId: null, shift: 0, comfort: "just", draft: null };
+  function keyShiftLabel(shift) {
+    return shift === 0 ? "原曲キー" : "キー" + (shift > 0 ? "+" + shift : shift);
+  }
+  function renderKeyEstResults() {
+    var input = document.getElementById("key-est-search");
+    var box = document.getElementById("key-est-results");
+    if (!input || !box) return;
+    var q = normalizeText(input.value);
+    if (!q) { box.innerHTML = ""; return; }
+    var songs = allSongs().filter(function (s) {
+      return s.chestLow != null && s.chestHigh != null && songMatches(s, q);
+    }).slice(0, 8);
+    if (!songs.length) {
+      box.innerHTML = '<p class="empty-box">音域データのある曲が見つからへんかった。別の曲名・アーティスト名で探してみて。</p>';
+      return;
+    }
+    box.innerHTML = songs.map(function (s) {
+      return '<button type="button" class="key-est-item' +
+        (keyEst.songId === s.id ? " selected" : "") + '" data-key-song="' + esc(s.id) + '">' +
+        '<span><span class="cal-title">' + esc(s.title) + "</span> " +
+        '<span class="cal-artist">' + esc(s.artist) + " / 地声 " + L.karaokeName(s.chestLow) +
+        "〜" + L.karaokeName(s.chestHigh) + "</span></span></button>";
+    }).join("");
+  }
+  function renderKeyEstForm() {
+    var form = document.getElementById("key-est-form");
+    var song = keyEst.songId ? songById(keyEst.songId) : null;
+    if (!form) return;
+    form.hidden = !song;
+    if (!song) return;
+    document.getElementById("key-est-selected").innerHTML =
+      esc(song.title) + ' <span class="cal-artist">' + esc(song.artist) + " / 地声 " +
+      L.karaokeName(song.chestLow) + "〜" + L.karaokeName(song.chestHigh) + "</span>";
+    document.getElementById("key-est-shift").textContent = keyShiftLabel(keyEst.shift);
+    document.querySelectorAll("[data-key-step]").forEach(function (btn) {
+      var next = keyEst.shift + parseInt(btn.dataset.keyStep, 10);
+      btn.disabled = next < -6 || next > 6;
+    });
+    document.querySelectorAll("[data-key-comfort]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.keyComfort === keyEst.comfort);
+    });
+  }
+  function renderKeyEstResult() {
+    var box = document.getElementById("key-est-result");
+    if (!box) return;
+    if (!keyEst.draft) { box.hidden = true; box.innerHTML = ""; return; }
+    var d = keyEst.draft;
+    function adjustRow(field, label) {
+      return '<div class="key-est-adjust-row"><span class="key-est-label">' + label + "</span>" +
+        '<button type="button" class="key-est-step" data-key-adjust="' + field + '" data-key-delta="-1" aria-label="' + label + 'を半音下げる">−</button>' +
+        '<span class="key-est-adjust-val">' + L.fullNoteLabel(d[field]) + "</span>" +
+        '<button type="button" class="key-est-step" data-key-adjust="' + field + '" data-key-delta="1" aria-label="' + label + 'を半音上げる">＋</button></div>';
+    }
+    box.hidden = false;
+    box.innerHTML = "<b>推定結果</b><ul>" +
+      d.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
+      adjustRow("chestLow", "地声 最低音") +
+      adjustRow("chestHigh", "地声 最高音（余裕）") +
+      adjustRow("chestLimit", "地声 限界（単発）") +
+      '<p class="small">裏声は今の設定のまま。登録後に下のピアノ鍵盤でも直せるよ。</p>' +
+      '<button type="button" id="key-est-register-btn" class="primary-btn">この音域で登録する</button>' +
+      '<p class="small" id="key-est-done" hidden>✓ 登録したよ。おすすめの判定が更新されてるはず。</p>';
+    var regBtn = document.getElementById("key-est-register-btn");
+    if (regBtn) regBtn.addEventListener("click", registerKeyEstimate);
+  }
+  function runKeyEstimate() {
+    var song = keyEst.songId ? songById(keyEst.songId) : null;
+    var result = song ? L.estimateFromKey(song, keyEst.shift, keyEst.comfort) : null;
+    if (!result) return;
+    keyEst.draft = Object.assign({}, result.profile, { notes: result.notes });
+    A.track("key_estimate_complete", { comfort: keyEst.comfort, shift: keyEst.shift });
+    renderKeyEstResult();
+  }
+  function registerKeyEstimate() {
+    if (!keyEst.draft) return;
+    var d = keyEst.draft;
+    state.profile.chestLow = d.chestLow;
+    state.profile.chestHigh = d.chestHigh;
+    state.profile.chestLimit = d.chestLimit;
+    if (state.profile.chestHigh < state.profile.chestLow) state.profile.chestHigh = state.profile.chestLow;
+    if (state.profile.chestLimit < state.profile.chestHigh) state.profile.chestLimit = state.profile.chestHigh;
+    saveState();
+    A.track("key_estimate_register", { comfort: keyEst.comfort, shift: keyEst.shift });
+    renderAll();
+    renderKeyEstResult();
+    var done = document.getElementById("key-est-done");
+    if (done) done.hidden = false;
+  }
+
   // ---------- マイノート ----------
   var noteFilter = "all";
   var ratingFilter = "all";
@@ -1308,6 +1401,55 @@
     if (q) A.trackSearch("calibration", calSearch.value,
       allSongs().filter(function (x) { return x.chestLow != null && songMatches(x, q); }).length);
   });
+  var keyEstSearch = document.getElementById("key-est-search");
+  if (keyEstSearch) keyEstSearch.addEventListener("input", function () {
+    renderKeyEstResults();
+    var q = normalizeText(keyEstSearch.value);
+    if (q) A.trackSearch("key_estimate", keyEstSearch.value,
+      allSongs().filter(function (x) {
+        return x.chestLow != null && x.chestHigh != null && songMatches(x, q);
+      }).length);
+  });
+  document.querySelectorAll("[data-key-step]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      keyEst.shift = Math.max(-6, Math.min(6, keyEst.shift + parseInt(btn.dataset.keyStep, 10)));
+      renderKeyEstForm();
+    });
+  });
+  document.querySelectorAll("[data-key-comfort]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      keyEst.comfort = btn.dataset.keyComfort;
+      renderKeyEstForm();
+    });
+  });
+  var keyEstBtn = document.getElementById("key-est-btn");
+  if (keyEstBtn) keyEstBtn.addEventListener("click", runKeyEstimate);
+  document.addEventListener("click", function (ev) {
+    var songBtn = ev.target.closest ? ev.target.closest("[data-key-song]") : null;
+    if (songBtn) {
+      keyEst.songId = songBtn.dataset.keySong;
+      keyEst.draft = null;
+      renderKeyEstResults();
+      renderKeyEstForm();
+      renderKeyEstResult();
+      return;
+    }
+    var adjBtn = ev.target.closest ? ev.target.closest("[data-key-adjust]") : null;
+    if (adjBtn && keyEst.draft) {
+      var field = adjBtn.dataset.keyAdjust;
+      var delta = parseInt(adjBtn.dataset.keyDelta, 10);
+      keyEst.draft[field] = Math.max(36, Math.min(84, keyEst.draft[field] + delta));
+      if (keyEst.draft.chestHigh < keyEst.draft.chestLow) {
+        if (field === "chestLow") keyEst.draft.chestHigh = keyEst.draft.chestLow;
+        else keyEst.draft.chestLow = keyEst.draft.chestHigh;
+      }
+      if (keyEst.draft.chestLimit < keyEst.draft.chestHigh) {
+        if (field === "chestHigh") keyEst.draft.chestLimit = keyEst.draft.chestHigh;
+        else keyEst.draft.chestHigh = keyEst.draft.chestLimit;
+      }
+      renderKeyEstResult();
+    }
+  });
   var singableSearch = document.getElementById("singable-search");
   if (singableSearch) singableSearch.addEventListener("input", function () {
     searchLimit = 30; renderSingable();
@@ -1528,9 +1670,11 @@
     });
     document.getElementById("range-method-voice").hidden = method !== "voice";
     document.getElementById("range-method-estimate").hidden = method !== "estimate";
+    document.getElementById("range-method-key").hidden = method !== "key";
     if (method !== "voice" && voiceMeasure) voiceMeasure.stop();
     if (method === "voice" && voiceMeasure) voiceMeasure.refreshGender();
     if (method === "estimate") renderCalibration();
+    if (method === "key") { renderKeyEstResults(); renderKeyEstForm(); }
   }
   document.querySelectorAll("[data-range-method]").forEach(function (card) {
     card.addEventListener("click", function () { setRangeMethod(card.dataset.rangeMethod); });

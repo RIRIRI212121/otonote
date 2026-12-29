@@ -229,4 +229,43 @@ const unknownOnly = L.artistRangeSummary(
 assert.strictEqual(unknownOnly.rangedSongs, 0, "サマリー: 全曲不明なら対象0曲");
 assert.strictEqual(unknownOnly.chestHigh, null);
 
+// 曲＋キーから音域推定（estimateFromKey）
+// 例: さよならエレジー（地声49〜68、最高音は単発=rare）をキー-2でちょうど
+const elegy = { title: "さよならエレジー", artist: "菅田将暉", chestLow: 49, chestHigh: 68, highFreq: "rare" };
+const ke = L.estimateFromKey(elegy, -2, "just");
+assert.strictEqual(ke.shifted.chestHigh, 66, "キー-2後の最高音は66");
+assert.strictEqual(ke.shifted.chestLow, 47, "キー-2後の最低音は47");
+assert.strictEqual(ke.profile.chestHigh, 64, "単発の高音なので余裕上限は66-2=64");
+assert.strictEqual(ke.profile.chestLimit, 67, "ちょうどなら限界は最高音+1");
+assert.strictEqual(ke.profile.chestLow, 46, "最低音の目安は47-1=46");
+assert.ok(ke.notes[0].indexOf("さよならエレジー") !== -1, "根拠に曲名が入る");
+// 余裕なら上、ギリギリなら下にずれる
+const keEasy = L.estimateFromKey(elegy, -2, "easy");
+const keGiri = L.estimateFromKey(elegy, -2, "giri");
+assert.ok(keEasy.profile.chestHigh > ke.profile.chestHigh, "余裕なら余裕上限は上");
+assert.ok(keEasy.profile.chestLimit > ke.profile.chestLimit, "余裕なら限界も上");
+assert.ok(keEasy.profile.chestLow < ke.profile.chestLow, "余裕なら最低音は下");
+assert.ok(keGiri.profile.chestHigh < ke.profile.chestHigh, "ギリギリなら余裕上限は下");
+assert.strictEqual(keGiri.profile.chestLimit, 66, "ギリギリなら限界はその音そのまま");
+assert.strictEqual(keGiri.profile.chestLow, 47, "ギリギリなら最低音はその音そのまま");
+// 頻出する高音の曲は割り引かない
+const freqSong = { title: "頻出曲", chestLow: 48, chestHigh: 69, highFreq: "frequent" };
+assert.strictEqual(L.estimateFromKey(freqSong, 0, "just").profile.chestHigh, 69, "頻出曲は原曲キーちょうどで余裕上限=最高音");
+// 音域データなし・不正入力は null / 既定値
+assert.strictEqual(L.estimateFromKey({ title: "x", chestLow: null, chestHigh: null }, 0, "just"), null);
+assert.strictEqual(L.estimateFromKey(null, 0, "just"), null);
+assert.strictEqual(L.estimateFromKey(elegy, -99, "just").shifted.chestHigh, 62, "shiftは-6にクランプ");
+assert.strictEqual(L.estimateFromKey(elegy, 99, "just").shifted.chestHigh, 74, "shiftは+6にクランプ");
+assert.deepStrictEqual(L.estimateFromKey(elegy, -2, "unknown").profile, ke.profile, "未知のcomfortはjust扱い");
+// 整合性: chestLow <= chestHigh <= chestLimit
+[elegy, freqSong].forEach(function (s) {
+  [-6, -2, 0, 3, 6].forEach(function (sh) {
+    ["easy", "just", "giri"].forEach(function (c) {
+      const r = L.estimateFromKey(s, sh, c);
+      assert.ok(r.profile.chestLow <= r.profile.chestHigh && r.profile.chestHigh <= r.profile.chestLimit,
+        "整合性 " + s.title + " shift=" + sh + " " + c);
+    });
+  });
+});
+
 console.log("all tests passed");

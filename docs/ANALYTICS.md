@@ -13,6 +13,8 @@
 | onboarding_method_select | 初回設定で音域の決め方を選択 | method: ratings（曲から推定）/ voice（歌声で測る）, entry: choice / voice_switch（測定をやめて曲推定へ切替） |
 | onboarding_complete | 初回設定の完了 | method: ratings / voice / preset / skip, rated_count |
 | range_estimate | 曲評価から音域推定を実行 | rated_count |
+| key_estimate_complete | 曲＋キーから音域推定を実行（2026-12-29追加） | comfort: easy（余裕）/ just（ちょうど）/ giri（ギリギリ）, shift: キー変更（-6〜+6） |
+| key_estimate_register | キー推定の結果を音域に登録 | comfort, shift（同上） |
 | profile_tune_suggest | 歌った感想と判定の食い違いから音域微調整を提案（音域タブ表示、同一提案はセッション1回） | field: chestLow / chestHigh / chestLimit / falsettoHigh, action: up / down, count（根拠曲数） |
 | profile_tune_apply | 微調整提案を適用 | field, action, count |
 | profile_tune_dismiss | 微調整提案を断る（30日間再提案しない） | field, action, count |

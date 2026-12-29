@@ -107,6 +107,10 @@
         <span class="range-method-title">🎵 選んだ歌から推定</span>
         <span class="range-method-desc">歌える曲・無理な曲を選ぶと、音域を推定します</span>
       </button>
+      <button class="range-method-card" data-range-method="key" role="tab" aria-selected="false">
+        <span class="range-method-title">🔑 キーから推定</span>
+        <span class="range-method-desc">「この曲はキー-2でちょうど」から音域を推定します</span>
+      </button>
     </div>
 
     <!-- 歌声で測る -->
@@ -179,6 +183,32 @@
       <div id="calibration-list"></div>
       <button id="estimate-btn" class="primary-btn">この評価から音域を推定する</button>
       <div id="estimate-result" class="estimate-result" hidden></div>
+    </div>
+
+    <!-- キーから推定 -->
+    <div id="range-method-key" hidden>
+      <p class="small">「この曲はキー-2がちょうどいい」みたいに、自分に合うキーが分かってる曲から音域を推定するよ。曲を選んで、キーと歌った感覚を教えてね。</p>
+      <input type="search" id="key-est-search" class="search-input" placeholder="曲名・アーティスト名で検索">
+      <div id="key-est-results"></div>
+      <div id="key-est-form" hidden>
+        <div class="key-est-selected" id="key-est-selected"></div>
+        <div class="key-est-row">
+          <span class="key-est-label">キー</span>
+          <button type="button" class="key-est-step" data-key-step="-1" aria-label="キーを1つ下げる">−</button>
+          <span class="key-est-shift" id="key-est-shift">原曲キー</span>
+          <button type="button" class="key-est-step" data-key-step="1" aria-label="キーを1つ上げる">＋</button>
+        </div>
+        <div class="key-est-row">
+          <span class="key-est-label">感覚</span>
+          <div class="rating-btns key-est-comfort">
+            <button type="button" class="rating-btn" data-key-comfort="easy">余裕</button>
+            <button type="button" class="rating-btn active" data-key-comfort="just">ちょうど</button>
+            <button type="button" class="rating-btn" data-key-comfort="giri">ギリギリ</button>
+          </div>
+        </div>
+        <button id="key-est-btn" class="primary-btn">このキーから音域を推定する</button>
+      </div>
+      <div id="key-est-result" class="estimate-result" hidden></div>
     </div>
 
     <h2>ピアノ鍵盤で登録・微調整</h2>

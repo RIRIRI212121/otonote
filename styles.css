@@ -321,6 +321,34 @@ main {
 }
 .estimate-result ul { margin: 8px 0; padding-left: 20px; }
 
+/* キーから推定 */
+.key-est-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  border: none; border-bottom: 1px solid var(--border);
+  background: transparent; padding: 10px 2px; text-align: left;
+  cursor: pointer; font: inherit; color: var(--ink); min-height: 44px;
+}
+.key-est-item .cal-title { font-weight: 700; }
+.key-est-item .cal-artist { color: var(--muted); font-size: 0.84rem; }
+.key-est-item.selected { background: var(--accent-soft); }
+.key-est-selected { font-weight: 700; margin: 12px 0 4px; }
+.key-est-selected .cal-artist { color: var(--muted); font-weight: 400; font-size: 0.84rem; }
+.key-est-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+.key-est-label { font-weight: 700; min-width: 3em; }
+.key-est-step {
+  border: 1px solid var(--border); background: #fff; border-radius: 999px;
+  width: 44px; height: 44px; font-size: 1.1rem; cursor: pointer;
+}
+.key-est-step:disabled { opacity: 0.35; cursor: default; }
+.key-est-shift { font-weight: 800; font-size: 1.05rem; min-width: 5.5em; text-align: center; }
+.key-est-comfort { margin-left: 0; }
+.rating-btn.active[data-key-comfort="easy"] { background: var(--easy); border-color: var(--easy); }
+.rating-btn.active[data-key-comfort="just"] { background: var(--accent); border-color: var(--accent); }
+.rating-btn.active[data-key-comfort="giri"] { background: var(--challenge); border-color: var(--challenge); }
+.key-est-adjust-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+.key-est-adjust-row .key-est-label { min-width: 9em; }
+.key-est-adjust-val { font-weight: 800; min-width: 8em; text-align: center; }
+
 /* マイノート */
 .note-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
 .note-controls select, .note-controls input {
@@ -750,8 +778,11 @@ main { border-radius: var(--radius); margin-top: 14px; }
 .install-toast-yes { color: #ffb59d; }
 .install-toast-no { color: #cfc6b8; }
 
-/* 音域の決め方（歌声で測る / 選んだ歌から推定） */
-.range-method-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; }
+/* 音域の決め方（歌声で測る / 選んだ歌から推定 / キーから推定） */
+.range-method-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; }
+@media (max-width: 560px) {
+  .range-method-row { grid-template-columns: 1fr 1fr; }
+}
 .range-method-card {
   border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--bg); padding: 12px; text-align: left; cursor: pointer;
