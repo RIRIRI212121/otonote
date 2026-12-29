@@ -694,6 +694,9 @@
     var highMax = highEl && highEl.value ? parseInt(highEl.value, 10) : null;
     var anyTag = Object.keys(recommendTags).some(function (t) { return recommendTags[t]; });
     var filtered = judged.filter(function (x) {
+      // 検索中は絞り込み条件（判定・タグ・年代・最高音・歌手・無理評価）を無視して、
+      // 一致する曲を全部出す（条件が付いたまま検索して0件になる事故を防ぐ）
+      if (q) return songMatches(x.song, q);
       if (x.judged.original.level === "unknown") {
         // 音域データなし（検索専用）は通常のおすすめには出さないが、
         // 検索・歌手絞り込みのときは色分けカードで出す（探した曲が見つからない、を防ぐ）
@@ -730,7 +733,9 @@
     document.getElementById("recommend-note").textContent =
       songs.length + "曲を判定中（DAMランキング順→歌いやすさ順）。" +
       "①歌いやすい " + counts.easy + "曲 / ②挑戦 " + counts.challenge + "曲 / キー変更で歌える " + counts.key + "曲" +
-      ((q || highMax != null) ? "（絞り込み結果 " + filtered.length + "曲）" : "");
+      ((q || highMax != null) ? "（絞り込み結果 " + filtered.length + "曲）" : "") +
+      (q && (recommendFilter !== "all" || anyTag || recommendEra != null || highMax != null || selectedFavArtist)
+        ? "検索中は絞り込み条件を無視して表示しています。" : "");
     var chipBox = document.getElementById("active-filter-chips");
     if (chipBox) {
       var label = { easy: "① 歌いやすい", challenge: "② 挑戦すれば歌える", key: "キー変更で歌える", fav: "♥ 好きなアーティスト", all: "判定：全部" }[recommendFilter];
