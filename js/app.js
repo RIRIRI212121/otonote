@@ -137,7 +137,7 @@
     easy: "① 歌いやすい",
     challenge: "② 挑戦すれば歌える",
     hard: "原曲キーはきつい",
-    unknown: "音域データなし"
+    unknown: "音域データなし（検索専用）"
   };
   var BAR_MIN = 40, BAR_MAX = 79;
   function barPos(midi) {
@@ -316,12 +316,19 @@
       (inToday ? "✓ 今日のリスト入り" : "🎤 今日歌う曲に入れる") + "</button>";
   }
 
+  // 音域データがある曲かどうか（検索専用曲との色分け用）
+  function hasRangeData(song) {
+    return song.chestLow != null && song.chestHigh != null;
+  }
+
   function songCardHtml(song, opts) {
     opts = opts || {};
     var judged = L.judgeSong(state.profile, song);
     var level = judged.original.level;
     var isSaved = !!state.saved[song.id];
-    var html = '<article class="song-card" data-song-id="' + esc(song.id) + '">';
+    var hasRange = hasRangeData(song);
+    var html = '<article class="song-card ' + (hasRange ? "has-range" : "no-range") +
+      '" data-song-id="' + esc(song.id) + '" data-range-data="' + (hasRange ? "yes" : "no") + '">';
     html += '<div class="song-head">';
     var isFav = isFavoriteArtist(song.artist);
     html += '<div class="song-head-main"><div class="song-title">' + esc(song.title) + "</div>" +
@@ -687,7 +694,13 @@
     var highMax = highEl && highEl.value ? parseInt(highEl.value, 10) : null;
     var anyTag = Object.keys(recommendTags).some(function (t) { return recommendTags[t]; });
     var filtered = judged.filter(function (x) {
-      if (x.judged.original.level === "unknown") return false; // 音域未登録は検索のみ
+      if (x.judged.original.level === "unknown") {
+        // 音域データなし（検索専用）は通常のおすすめには出さないが、
+        // 検索・歌手絞り込みのときは色分けカードで出す（探した曲が見つからない、を防ぐ）
+        if (!q && !selectedFavArtist) return false;
+        if (recommendFilter === "easy" || recommendFilter === "challenge" ||
+            recommendFilter === "key") return false;
+      }
       if (state.calibration[x.song.id] === "muri") return false; // 無理と評価した曲はおすすめから隠す
       if (!songMatches(x.song, q)) return false;
       if (highMax != null && (x.song.chestHigh == null || x.song.chestHigh > highMax)) return false;
@@ -1048,7 +1061,7 @@
       return '<div class="today-key"><span class="today-key-main">キー' + (sh > 0 ? "+" + sh : sh) +
         '</span><span class="today-key-sub">おすすめキー</span></div>';
     }
-    var sub = { easy: "① 歌いやすい", challenge: "② 挑戦圏", hard: "原曲はきつめ", unknown: "音域データなし" }[judged.original.level];
+    var sub = { easy: "① 歌いやすい", challenge: "② 挑戦圏", hard: "原曲はきつめ", unknown: "音域データなし（検索専用）" }[judged.original.level];
     return '<div class="today-key"><span class="today-key-main">原曲キー</span>' +
       '<span class="today-key-sub">' + esc(sub) + "</span></div>";
   }
@@ -1081,14 +1094,16 @@
     } else {
       list.innerHTML = items.map(function (x, idx) {
         var s = x.song, done = x.it.done;
-        return '<div class="today-row' + (done ? " done" : "") + (x.it.id === nextId ? " next" : "") + '">' +
+        return '<div class="today-row ' + (hasRangeData(s) ? "has-range" : "no-range") +
+          (done ? " done" : "") + (x.it.id === nextId ? " next" : "") + '">' +
           '<button class="today-check" data-today-done="' + esc(s.id) + '" aria-pressed="' + done +
           '" aria-label="' + esc(s.title) + (done ? "のチェックを外す" : "を歌ったことにする") + '">' +
           (done ? "✓" : "") + "</button>" +
           '<div class="today-main">' +
             (x.it.id === nextId ? '<span class="today-next-badge">次はこれ</span>' : "") +
             '<div class="today-title">' + esc(s.title) + "</div>" +
-            '<div class="today-artist">' + esc(s.artist) + "</div>" +
+            '<div class="today-artist">' + esc(s.artist) +
+              (hasRangeData(s) ? "" : ' <span class="no-range-badge">音域データなし（検索専用）</span>') + "</div>" +
           "</div>" +
           todayKeyHtml(s) +
           '<div class="today-row-controls">' +

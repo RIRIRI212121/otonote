@@ -12,6 +12,9 @@
   --hard: #b0552f;
   --hard-soft: #f9ece5;
   --border: #e6dfd2;
+  --no-range: #4f6d8f;
+  --no-range-soft: #e8eef4;
+  --no-range-bg: #f2f5f8;
   --radius: 14px;
 }
 
@@ -96,6 +99,29 @@ main {
   padding: 14px 16px;
   background: #fffdf9;
 }
+/* 音域データの有無で色分け: あり=暖色アクセント、なし（検索専用）=青灰色＋破線。
+   判定バッジ（緑/黄/茶）と混同しないよう、カード全体の色味で区別する */
+.song-card.has-range { border-left: 5px solid var(--accent); }
+.song-card.no-range {
+  border: 1px dashed #b9c7d6;
+  border-left: 5px solid var(--no-range);
+  background: var(--no-range-bg);
+}
+.song-card.no-range .song-title { color: #41576e; }
+.no-range-badge {
+  display: inline-block;
+  background: var(--no-range-soft);
+  color: var(--no-range);
+  border: 1px solid #b9c7d6;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+.range-data-legend { font-size: 0.78rem; color: var(--muted); margin: 0 2px 4px; }
+.legend-has-range { background: #fffdf9; border: 1px solid var(--border); border-left: 5px solid var(--accent); }
+.legend-no-range { background: var(--no-range-bg); border: 1px dashed #b9c7d6; border-left: 5px solid var(--no-range); }
 .song-head { display: flex; align-items: flex-start; gap: 10px; }
 .rank-badge {
   flex: none;
@@ -133,7 +159,7 @@ main {
 .judge-easy { background: var(--easy-soft); color: var(--easy); }
 .judge-challenge { background: var(--challenge-soft); color: #a87414; }
 .judge-hard { background: var(--hard-soft); color: var(--hard); }
-.judge-unknown { background: #eee; color: var(--muted); }
+.judge-unknown { background: var(--no-range-soft); color: var(--no-range); border: 1px solid #b9c7d6; }
 .key-badge {
   border: 1px dashed var(--accent);
   color: var(--accent);
@@ -638,6 +664,12 @@ main { border-radius: var(--radius); margin-top: 14px; }
   display: flex; align-items: center; gap: 10px;
   border: 1px solid var(--border); border-radius: var(--radius);
   padding: 10px 12px; background: var(--bg);
+}
+.today-row.has-range { border-left: 5px solid var(--accent); }
+.today-row.no-range {
+  border: 1px dashed #b9c7d6;
+  border-left: 5px solid var(--no-range);
+  background: var(--no-range-bg);
 }
 .today-row.next { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
 .today-row.done { opacity: 0.45; }
