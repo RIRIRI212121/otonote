@@ -2498,10 +2498,21 @@
       return window.matchMedia("(display-mode: standalone)").matches || !!navigator.standalone;
     } catch (e) { return false; }
   }
+  // 実データ（登録曲・評価・音域など）があるか。onboardedフラグやCookieは
+  // Safariとホーム画面版で共有・混入しうるため、ここでは数えない。
+  function hasRealData() {
+    if (Object.keys(state.saved).length || Object.keys(state.calibration).length ||
+        state.manualSongs.length || state.favoriteArtists.length) return true;
+    if (state.gender) return true;
+    var p = state.profile || {};
+    return ["chestLow", "chestHigh", "chestLimit", "falsettoHigh"].some(function (k) {
+      return p[k] !== DEFAULT_PROFILE[k];
+    });
+  }
   function shouldShowTransferGuide() {
     if (FRESH || importCode) return false;
     if (!isStandalone()) return false;
-    if (hasHistory()) return false; // データがあるユーザーには出さない
+    if (hasRealData()) return false; // 実データがあるユーザーには出さない
     try { if (localStorage.getItem("otonote-transfer-guide-dismissed")) return false; } catch (e) {}
     return true;
   }
@@ -2568,7 +2579,10 @@
   }
 
   renderAll();
-  if (hasHistory()) { if (!state.onboarded) markOnboarded(); }
-  else if (shouldShowTransferGuide()) showTransferGuide();
+  // 引き継ぎ案内を最優先で判定する。Cookie共有でhasHistory()がtrueでも、
+  // ホーム画面版の実データが空なら案内を出す（案内を閉じたら通常の初回設定へ）。
+  if (shouldShowTransferGuide()) showTransferGuide();
+  else if (isStandalone() && !hasRealData()) startOnboarding(); // 案内を閉じた後・途中離脱時も初回設定へ
+  else if (hasHistory()) { if (!state.onboarded) markOnboarded(); }
   else startOnboarding();
 })();
