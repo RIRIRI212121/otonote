@@ -2,6 +2,174 @@
 window.OTO_CHANGELOG = [
  {
   "date": "2026-12-30",
+  "artist": "薫と友樹、たまにムック。",
+  "songs": [
+   "マル・マル・モリ・モリ！"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "Mrs. GREEN APPLE",
+  "songs": [
+   "GOOD DAY"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "MISIA",
+  "songs": [
+   "ラストダンスあなたと"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "福山雅治",
+  "songs": [
+   "邂逅"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "YOASOBI",
+  "songs": [
+   "咲き誇れ"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "小林旭",
+  "songs": [
+   "熱き心に"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "Ado",
+  "songs": [
+   "真夜中のドア〜Stay With Me"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "高田みづえ",
+  "songs": [
+   "私はピアノ"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "杏里",
+  "songs": [
+   "悲しみがとまらない"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "T.M.Revolution",
+  "songs": [
+   "HOT LIMIT"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "ちゃんみな",
+  "songs": [
+   "WORK HARD"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "渡辺美里",
+  "songs": [
+   "My Revolution"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "坂本冬美",
+  "songs": [
+   "夜桜お七"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "モナキ",
+  "songs": [
+   "ほんまやで☆なんでやねん☆しらんけど"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "純烈",
+  "songs": [
+   "プロポーズ"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "AKB48",
+  "songs": [
+   "好きish"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "さだまさし",
+  "songs": [
+   "北の国から〜遙かなる大地より〜"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "&TEAM",
+  "songs": [
+   "We on Fire"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "新浜レオン",
+  "songs": [
+   "愛のFIRE"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "BE:FIRST",
+  "songs": [
+   "I Want You Back"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "水森かおり",
+  "songs": [
+   "恋の終わりの名古屋にひとり"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "きゃりーぱみゅぱみゅ",
+  "songs": [
+   "PONPONPON"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "天童よしみ",
+  "songs": [
+   "ソーラン祭り節"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "artist": "Aぇ! group",
+  "songs": [
+   "でこぼこライフ"
+  ]
+ },
+ {
+  "date": "2026-12-30",
   "artist": "Chilli Beans.",
   "songs": [
    "rose feat. Vaundy"
