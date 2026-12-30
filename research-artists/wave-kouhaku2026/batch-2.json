@@ -1,0 +1,172 @@
+[
+  {
+    "title": "好きish",
+    "artist": "AKB48",
+    "album": null,
+    "damRank": null,
+    "chestLow": 57,
+    "chestHigh": 74,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": "rare",
+    "highPosition": "サビ",
+    "lowPosition": "不明",
+    "confidence": "中",
+    "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/768.html",
+    "note": "音域データ@wiki: 地声mid2A(A3=57)〜hiD(D5=74)、裏声欄空欄のためfalsettoHigh=null。hiDはサビの特定フレーズ、サビではhiA・hiBが連発と記載。グループ曲全体の音域。コード譜サイトの自動推定最高音B4(hiB)とは表記割れ（自動推定のため不採用）。2026年68枚目シングル。",
+    "releaseYear": 2026,
+    "moodTags": [
+      "hype"
+    ]
+  },
+  {
+    "title": "プロポーズ",
+    "artist": "純烈",
+    "album": null,
+    "damRank": null,
+    "chestLow": 50,
+    "chestHigh": 67,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": null,
+    "highPosition": "不明",
+    "lowPosition": "不明",
+    "confidence": "中",
+    "sourceUrl": "https://www.showbusiness-ranking.net/2020/04/02/post-16702/",
+    "note": "なとりの同名曲とは別曲（純烈2018年シングル）。出典表記D3〜G4（mid1D=50〜mid2G=67）。voice-keyでも地声最高音mid2G使用曲として一致し、裏声未使用と記載。地声/裏声内訳の明記がないため全体音域として記録しfalsettoHigh=null。コード譜サイト自動推定F3〜D#4とは割れるが自動推定のため不採用。グループ曲全体の音域。",
+    "releaseYear": 2018,
+    "moodTags": [
+      "known"
+    ]
+  },
+  {
+    "title": "ほんまやで☆なんでやねん☆しらんけど",
+    "artist": "モナキ",
+    "album": null,
+    "damRank": null,
+    "chestLow": 53,
+    "chestHigh": 66,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": "frequent",
+    "highPosition": "不明",
+    "lowPosition": "不明",
+    "confidence": "中",
+    "sourceUrl": "https://utasuma.com/songs/17835/",
+    "note": "うたスマ: 最低音mid1F(F3=53)〜最高音mid2F#(F#4=66)、最高音は3回出現。うたキー一覧でも通常版はmid1F〜mid2F#で一致。別バージョン<<HYPER TSUKKOMI ENERGY VIBES>>のAI推定mid2A〜hiEは対象外として除外。地声/裏声内訳の出典がないためfalsettoHigh=null、全体音域として記録。グループ曲全体の音域。2026年デビューシングル。",
+    "releaseYear": 2026,
+    "moodTags": [
+      "hype"
+    ]
+  },
+  {
+    "title": "夜桜お七",
+    "artist": "坂本冬美",
+    "album": "夜桜お七 ～冬美・いい歌やま盛り～",
+    "damRank": null,
+    "chestLow": 55,
+    "chestHigh": 72,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": null,
+    "highPosition": "不明",
+    "lowPosition": "不明",
+    "confidence": "中",
+    "sourceUrl": "https://hisatono.com/tono/%e5%a4%9c%e6%a1%9c%e3%81%8a%e4%b8%83-%e5%9d%82%e6%9c%ac%e5%86%ac%e7%be%8e%e3%81%ae%e3%82%ab%e3%83%a9%e3%82%aa%e3%82%b1dam%e9%9f%b3%e5%9f%9f%e3%81%a8%e6%ad%8c%e3%81%a3%e3%81%a6%e3%81%bf%e3%81%9f/",
+    "note": "Hisatono(DAM採点範囲): 最低音mid1G(G3=55)〜最高音hiC(C5=72)。showbusiness-rankingのG3〜C5と一致、KKTIも最高音hiC。うたキー機械解析はmid1F〜hiC、別サイトはmid1F〜hiDと最低音・最高音に表記割れあり、一致する2出典の値を採用。地声/裏声内訳の出典がないためfalsettoHigh=null。1994年シングル。",
+    "releaseYear": 1994,
+    "moodTags": [
+      "known"
+    ]
+  },
+  {
+    "title": "My Revolution",
+    "artist": "渡辺美里",
+    "album": "Lovin' you",
+    "damRank": null,
+    "chestLow": 54,
+    "chestHigh": 72,
+    "falsettoHigh": 75,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": "frequent",
+    "highPosition": "サビ",
+    "lowPosition": "不明",
+    "confidence": "中",
+    "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/search?andor=and&keyword=T.M.Revolution",
+    "note": "音域データ@wiki: 地声mid1F#(F#3=54)〜hiC(C5=72)、裏声hiD#(D#5=75)。サビで地声hiCが連発する旨の別出典あり。うたキーはmid1F〜hiCと最低音が半音割れ、裏声内訳のある@wiki値を採用。1986年シングル、初出アルバムLovin' you。",
+    "releaseYear": 1986,
+    "moodTags": [
+      "hype",
+      "known"
+    ]
+  },
+  {
+    "title": "WORK HARD",
+    "artist": "ちゃんみな",
+    "album": null,
+    "damRank": null,
+    "chestLow": 53,
+    "chestHigh": 65,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": null,
+    "highPosition": "不明",
+    "lowPosition": "不明",
+    "confidence": "低",
+    "sourceUrl": "https://utakey.jp/songs/19685/",
+    "note": "うたキー機械解析のみ: 最低音mid1F(F3=53)〜最高音mid2F(F4=65)。KKTI・音域データ@wiki等に実測値を確認できず、単一の機械解析値のためconfidence低。シャウト・コール部分の扱いと地声/裏声内訳は出典に記載がなくfalsettoHigh=null。2025年配信シングル。",
+    "releaseYear": 2025,
+    "moodTags": [
+      "hype"
+    ]
+  },
+  {
+    "title": "HOT LIMIT",
+    "artist": "T.M.Revolution",
+    "album": "The Force",
+    "damRank": null,
+    "chestLow": 54,
+    "chestHigh": 70,
+    "falsettoHigh": null,
+    "centerLow": 57,
+    "centerHigh": 66,
+    "highFreq": "frequent",
+    "highPosition": "サビ",
+    "lowPosition": "Aメロ",
+    "confidence": "高",
+    "sourceUrl": "https://kkti.app/key/songs/2225",
+    "note": "KKTI: 最低音mid1F#(F#3=54)〜最高音hiA#(A#4=70)、安定音域mid2A(A3=57)〜mid2F#(F#4=66)。うたスマ・うたキー・音域ブログ・カラオケ解説サイトもmid1F#〜hiA#で一致し、裏声なし、地声最高音は各サビ1回・曲全体5回、最低音はAメロと記載。1998年シングル、初収録アルバムThe Force。",
+    "releaseYear": 1998,
+    "moodTags": [
+      "hype",
+      "known"
+    ]
+  },
+  {
+    "title": "悲しみがとまらない",
+    "artist": "杏里",
+    "album": "Timely!!",
+    "damRank": null,
+    "chestLow": 57,
+    "chestHigh": 72,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": null,
+    "highPosition": "不明",
+    "lowPosition": "不明",
+    "confidence": "中",
+    "sourceUrl": "https://www.showbusiness-ranking.net/2019/09/10/__trashed-2/",
+    "note": "出典表記A3〜C5（mid2A=57〜hiC=72）。うたキー一覧のmid2A〜hiCと一致。地声/裏声内訳の出典がないためfalsettoHigh=null、全体音域として記録。終盤に半音転調あり。1983年シングル、アルバムTimely!!収録。",
+    "releaseYear": 1983,
+    "moodTags": [
+      "known"
+    ]
+  }
+]
