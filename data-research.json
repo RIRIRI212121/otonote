@@ -2180,6 +2180,28 @@
   ]
  },
  {
+  "title": "We on Fire",
+  "artist": "&TEAM",
+  "album": "We on Fire",
+  "damRank": null,
+  "chestLow": null,
+  "chestHigh": null,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "https://www.oricon.co.jp/news/2445616/full/",
+  "note": "検索専用。音域サイト（音域データ@wiki、KKTI、onkey、うたキー、voice-key.news、J-POP音域の沼）で音域データが見つからなかった。楽譜は移調された有料の管楽器譜のみ確認でき、公開楽譜/MIDIで主旋律音域を確認できなかったためnull。推測で埋めていない。グループ全体の音域として要再調査。2026年3rd EP『We on Fire』タイトル曲（出典URLは収録確認用）。",
+  "releaseYear": 2026,
+  "moodTags": [
+   "hype"
+  ],
+  "id": "artist-3162"
+ },
+ {
   "title": "第ゼロ感",
   "artist": "10-FEET",
   "album": null,
@@ -3006,6 +3028,28 @@
   ]
  },
  {
+  "title": "好きish",
+  "artist": "AKB48",
+  "album": null,
+  "damRank": null,
+  "chestLow": 57,
+  "chestHigh": 74,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "rare",
+  "highPosition": "サビ",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/768.html",
+  "note": "音域データ@wiki: 地声mid2A(A3=57)〜hiD(D5=74)、裏声欄空欄のためfalsettoHigh=null。hiDはサビの特定フレーズ、サビではhiA・hiBが連発と記載。グループ曲全体の音域。コード譜サイトの自動推定最高音B4(hiB)とは表記割れ（自動推定のため不採用）。2026年68枚目シングル。",
+  "releaseYear": 2026,
+  "moodTags": [
+   "hype"
+  ],
+  "id": "artist-3164"
+ },
+ {
   "title": "希望的リフレイン",
   "artist": "AKB48",
   "album": null,
@@ -3786,6 +3830,28 @@
   "releaseYear": 2026
  },
  {
+  "title": "真夜中のドア〜Stay With Me",
+  "artist": "Ado",
+  "album": null,
+  "damRank": null,
+  "chestLow": 60,
+  "chestHigh": 74,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "サビ（1番サビ最高はhiC、全体最高hiD）",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://www.showbusiness-ranking.net/2020/07/26/post-21944/",
+  "note": "Ado歌唱版として収録（2024年世界ツアー・2026紅白メドレーで歌唱）。音域値は松原みき原曲キー（1979年）の値を使用: showbusiness-ranking C4〜D5、utakey mid2C(C4=60)〜hiD(D5=74)で一致。地声/裏声区分の出典がないため全体を地声として記録しfalsettoHighはnull。Ado版のキー差は未確認。releaseYearは原曲発売年。",
+  "releaseYear": 1979,
+  "moodTags": [
+   "known"
+  ],
+  "id": "artist-3173"
+ },
+ {
   "album": "ウタの歌 ONE PIECE FILM RED",
   "artist": "Ado",
   "centerHigh": 72,
@@ -4369,6 +4435,26 @@
    "calm",
    "known"
   ]
+ },
+ {
+  "title": "でこぼこライフ",
+  "artist": "Aぇ! group",
+  "album": null,
+  "damRank": null,
+  "chestLow": 52,
+  "chestHigh": 73,
+  "falsettoHigh": 73,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "rare",
+  "highPosition": "1番Aメロ",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://voice-key.news/aegroup-key/",
+  "note": "voice-key.news:地低mid1E(E3=52)〜地高hiC#(C#5=73)、裏高hiC#(73)。地声hiC#は1番Aメロで使用、裏声hiC#はラスサビ、通常サビは地声hiA#(A#4=70)まで。グループ全体の音域。うたキーAI推定mid1A(A2)〜mid2E(E4)は大きく割れるため採用せず、単独出典のためconfidence中。2026年4thシングル表題曲（映画主題歌）。",
+  "releaseYear": 2026,
+  "moodTags": [],
+  "id": "artist-3156"
  },
  {
   "title": "ALONE",
@@ -5120,6 +5206,28 @@
   "note": "うたキー機械解析の全体音域mid1C(C3)〜hiD(D5)を地声範囲として記録（アーティスト一覧ページ）。地声・裏声判別出典は見つからず裏声最高はnull。主旋律パート基準、フェイク除外。2021年デビューシングル表題曲。",
   "releaseYear": 2021,
   "id": "artist-1944"
+ },
+ {
+  "title": "I Want You Back",
+  "artist": "BE:FIRST",
+  "album": "BE:ST",
+  "damRank": null,
+  "chestLow": null,
+  "chestHigh": null,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "https://www.musicman.co.jp/artist/696954",
+  "note": "検索専用。音域サイト（音域データ@wiki、KKTI、onkey、うたキー、voice-key.news、J-POP音域の沼）でBE:FIRST版の音域データが見つからなかった（TWICE版・Jackson 5原曲の値は別バージョンのため不採用）。楽譜はピアノ楽譜集『ピアノ・ソロ BE:FIRST BE:ST SELECTION』収録の有料譜のみ確認でき、公開楽譜/MIDIで主旋律音域を確認できなかったためnull。推測で埋めていない。The Jackson 5のリメイクカバー、2025年ベストアルバム『BE:ST』リード曲（出典URLは収録確認用）。",
+  "releaseYear": 2025,
+  "moodTags": [
+   "hype"
+  ],
+  "id": "artist-3160"
  },
  {
   "title": "Mainstream",
@@ -15935,6 +16043,26 @@
   ]
  },
  {
+  "title": "ラストダンスあなたと",
+  "artist": "MISIA",
+  "album": null,
+  "damRank": null,
+  "chestLow": 53,
+  "chestHigh": 75,
+  "falsettoHigh": 73,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "rare",
+  "highPosition": "終盤で1〜2回（うち1回は歌詞にないフェイク）",
+  "lowPosition": "Aメロで計3回",
+  "confidence": "高",
+  "sourceUrl": "https://vocal-range.com/archives/post-18067.html",
+  "note": "J-POP音域の沼: 地声mid1F(F3=53)〜hiD#(D#5=75)、裏声最高hiC#(C#5=73、頭サビで1回)。utakeyもmid1F〜hiD#で一致。次点の地声高音hiC#は全体で19回。2026年シングル、劇場版名探偵コナン主題歌。",
+  "releaseYear": 2026,
+  "moodTags": [],
+  "id": "artist-3177"
+ },
+ {
   "album": null,
   "artist": "MISIA",
   "centerHigh": null,
@@ -17518,6 +17646,28 @@
   "title": "Brand New",
   "id": "artist-32",
   "releaseYear": 2026
+ },
+ {
+  "title": "GOOD DAY",
+  "artist": "Mrs. GREEN APPLE",
+  "album": null,
+  "damRank": null,
+  "chestLow": 47,
+  "chestHigh": 71,
+  "falsettoHigh": 74,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "rare",
+  "highPosition": "ラストサビ（転調+2）で計3回程度",
+  "lowPosition": "不明",
+  "confidence": "高",
+  "sourceUrl": "https://vocal-range.com/archives/post-16826.html",
+  "note": "J-POP音域の沼: 地声mid1B(B2=47)〜hiB(B4=71)、裏声最高hiD(D5=74、Eメロで1回)。KKTIも最低mid1B・地声上限hiB・最高hiDは裏声で一致。グループ曲のため曲全体の音域。2025年9月28日配信シングル。",
+  "releaseYear": 2025,
+  "moodTags": [
+   "hype"
+  ],
+  "id": "artist-3178"
  },
  {
   "album": "ANTENNA",
@@ -26193,6 +26343,29 @@
   "id": "artist-2775"
  },
  {
+  "title": "HOT LIMIT",
+  "artist": "T.M.Revolution",
+  "album": "The Force",
+  "damRank": null,
+  "chestLow": 54,
+  "chestHigh": 70,
+  "falsettoHigh": null,
+  "centerLow": 57,
+  "centerHigh": 66,
+  "highFreq": "frequent",
+  "highPosition": "サビ",
+  "lowPosition": "Aメロ",
+  "confidence": "高",
+  "sourceUrl": "https://kkti.app/key/songs/2225",
+  "note": "KKTI: 最低音mid1F#(F#3=54)〜最高音hiA#(A#4=70)、安定音域mid2A(A3=57)〜mid2F#(F#4=66)。うたスマ・うたキー・音域ブログ・カラオケ解説サイトもmid1F#〜hiA#で一致し、裏声なし、地声最高音は各サビ1回・曲全体5回、最低音はAメロと記載。1998年シングル、初収録アルバムThe Force。",
+  "releaseYear": 1998,
+  "moodTags": [
+   "hype",
+   "known"
+  ],
+  "id": "artist-3170"
+ },
+ {
   "title": "TRAIN-TRAIN",
   "artist": "THE BLUE HEARTS",
   "album": null,
@@ -30165,6 +30338,28 @@
    "hype",
    "known"
   ]
+ },
+ {
+  "title": "咲き誇れ",
+  "artist": "YOASOBI",
+  "album": null,
+  "damRank": null,
+  "chestLow": 54,
+  "chestHigh": 78,
+  "falsettoHigh": null,
+  "centerLow": 62,
+  "centerHigh": 68,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "http://utasuma.com/songs/18278/",
+  "note": "うたスマ: 最低mid1F#(F#3=54)〜最高hiF#(F#5=78)。utakey最高音一覧もhiF#で一致（最低はmid1Eと食い違い）。onkeyはG3〜E5・中心D4(62)〜G#4(68)、utakey曲ページはAI推定でmid2A〜hiE・裏声hiGと大きく食い違うため自信度は低。地声/裏声区分は未確認でfalsettoHighはnull、中心音域はonkeyの値。2026年配信、NHK連続テレビ小説『ブラッサム』主題歌。",
+  "releaseYear": 2026,
+  "moodTags": [
+   "hype"
+  ],
+  "id": "artist-3175"
  },
  {
   "title": "夜に駆ける",
@@ -38488,6 +38683,29 @@
   "id": "artist-2526"
  },
  {
+  "title": "PONPONPON",
+  "artist": "きゃりーぱみゅぱみゅ",
+  "album": "ぱみゅぱみゅレボリューション",
+  "damRank": null,
+  "chestLow": 59,
+  "chestHigh": 71,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "frequent",
+  "highPosition": "サビ",
+  "lowPosition": "サビ2（サビ後）",
+  "confidence": "高",
+  "sourceUrl": "https://vocal-range.com/archives/16214739.html",
+  "note": "J-POP音域の沼:地声最低mid2B(B3=59、サビ2)〜地声最高hiB(B4=71、サビ)。出典表記のmid2BはC4=60換算でB3=59。うたキー（原曲確認済み）mid2B〜hiBと一致。裏声の記載なしのためfalsettoHigh=null。2011年先行配信、ミニアルバム『もしもし原宿』リード曲で2012年フルアルバム『ぱみゅぱみゅレボリューション』にも収録。",
+  "releaseYear": 2011,
+  "moodTags": [
+   "hype",
+   "known"
+  ],
+  "id": "artist-3158"
+ },
+ {
   "title": "はいよろこんで",
   "artist": "こっちのけんと",
   "album": null,
@@ -38554,6 +38772,29 @@
    "calm",
    "known"
   ]
+ },
+ {
+  "title": "北の国から〜遙かなる大地より〜",
+  "artist": "さだまさし",
+  "album": null,
+  "damRank": null,
+  "chestLow": 50,
+  "chestHigh": 64,
+  "falsettoHigh": 67,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "ラスサビ",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/414.html",
+  "note": "音域データ@wiki:地低mid1D(D3=50)〜地高mid2E(E4=64)、裏低mid2F#(F#4=66)〜裏高mid2G(G4=67)。最高音はラスサビ（転調前はキー2個下と備考あり）。単独出典のためconfidence中。歌詞のない主題歌でコーラス部分の音域。ドラマ放送は1981年、シングル発売は1982年。",
+  "releaseYear": 1982,
+  "moodTags": [
+   "calm",
+   "known"
+  ],
+  "id": "artist-3163"
  },
  {
   "title": "MILABO",
@@ -39185,6 +39426,28 @@
   "note": "KKTI: 最低mid2C(C4)・最高hiF(F5)まで地声、安定音域mid2D#(D#4)〜hiC#(C#5)。Bloom VocalもC4〜地声F5で一致し、裏声D5の併用を記載するため裏声最高74を記録。2026年配信、『推しの子』第3期OP。DAM2026年発売楽曲アニメ部門上位。",
   "releaseYear": 2026,
   "id": "artist-1729"
+ },
+ {
+  "title": "WORK HARD",
+  "artist": "ちゃんみな",
+  "album": null,
+  "damRank": null,
+  "chestLow": 53,
+  "chestHigh": 65,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "https://utakey.jp/songs/19685/",
+  "note": "うたキー機械解析のみ: 最低音mid1F(F3=53)〜最高音mid2F(F4=65)。KKTI・音域データ@wiki等に実測値を確認できず、単一の機械解析値のためconfidence低。シャウト・コール部分の扱いと地声/裏声内訳は出典に記載がなくfalsettoHigh=null。2025年配信シングル。",
+  "releaseYear": 2025,
+  "moodTags": [
+   "hype"
+  ],
+  "id": "artist-3169"
  },
  {
   "title": "^_^",
@@ -48409,6 +48672,28 @@
   "releaseYear": 2025
  },
  {
+  "title": "ほんまやで☆なんでやねん☆しらんけど",
+  "artist": "モナキ",
+  "album": null,
+  "damRank": null,
+  "chestLow": 53,
+  "chestHigh": 66,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "frequent",
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://utasuma.com/songs/17835/",
+  "note": "うたスマ: 最低音mid1F(F3=53)〜最高音mid2F#(F#4=66)、最高音は3回出現。うたキー一覧でも通常版はmid1F〜mid2F#で一致。別バージョン<<HYPER TSUKKOMI ENERGY VIBES>>のAI推定mid2A〜hiEは対象外として除外。地声/裏声内訳の出典がないためfalsettoHigh=null、全体音域として記録。グループ曲全体の音域。2026年デビューシングル。",
+  "releaseYear": 2026,
+  "moodTags": [
+   "hype"
+  ],
+  "id": "artist-3166"
+ },
+ {
   "album": null,
   "artist": "モーニング娘。",
   "centerHigh": null,
@@ -54066,6 +54351,28 @@
   ]
  },
  {
+  "title": "夜桜お七",
+  "artist": "坂本冬美",
+  "album": "夜桜お七 ～冬美・いい歌やま盛り～",
+  "damRank": null,
+  "chestLow": 55,
+  "chestHigh": 72,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://hisatono.com/tono/%e5%a4%9c%e6%a1%9c%e3%81%8a%e4%b8%83-%e5%9d%82%e6%9c%ac%e5%86%ac%e7%be%8e%e3%81%ae%e3%82%ab%e3%83%a9%e3%82%aa%e3%82%b1dam%e9%9f%b3%e5%9f%9f%e3%81%a8%e6%ad%8c%e3%81%a3%e3%81%a6%e3%81%bf%e3%81%9f/",
+  "note": "Hisatono(DAM採点範囲): 最低音mid1G(G3=55)〜最高音hiC(C5=72)。showbusiness-rankingのG3〜C5と一致、KKTIも最高音hiC。うたキー機械解析はmid1F〜hiC、別サイトはmid1F〜hiDと最低音・最高音に表記割れあり、一致する2出典の値を採用。地声/裏声内訳の出典がないためfalsettoHigh=null。1994年シングル。",
+  "releaseYear": 1994,
+  "moodTags": [
+   "known"
+  ],
+  "id": "artist-3167"
+ },
+ {
   "album": null,
   "artist": "夏川りみ",
   "centerHigh": null,
@@ -54155,6 +54462,28 @@
    "calm",
    "known"
   ]
+ },
+ {
+  "title": "ソーラン祭り節",
+  "artist": "天童よしみ",
+  "album": null,
+  "damRank": null,
+  "chestLow": null,
+  "chestHigh": null,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "https://www.oricon.co.jp/prof/238381/products/979431/2/",
+  "note": "検索専用。音域サイト（音域データ@wiki、KKTI、onkey、うたキー、voice-key.news、J-POP音域の沼）で音域データが見つからなかった。MIDI/メロディ楽譜はヤマハぷりんと楽譜の有料販売（https://www.print-gakufu.com/score/detail/139238/?type=cvs）のみ確認でき、公開範囲で全曲の主旋律音域を確認できなかったためnull。推測で埋めていない。2012年シングル（出典URLは発売確認用）。",
+  "releaseYear": 2012,
+  "moodTags": [
+   "hype"
+  ],
+  "id": "artist-3157"
  },
  {
   "title": "潮騒のメモリー",
@@ -55047,6 +55376,29 @@
   "moodTags": [
    "known"
   ]
+ },
+ {
+  "title": "熱き心に",
+  "artist": "小林旭",
+  "album": null,
+  "damRank": null,
+  "chestLow": 49,
+  "chestHigh": 65,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "rare",
+  "highPosition": "転調後のサビのみ（転調前はmid2Eが多め）",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html",
+  "note": "音域データ@wiki: 地声mid1C#(C#3=49)〜mid2F(F4=65)、裏声記載なし。showbusiness-ranking C#3〜F4とも一致。一部サイトはmid1B(B2)〜mid2F#(F#4)としており表記割れがあるため自信度は中。1985年シングル。",
+  "releaseYear": 1985,
+  "moodTags": [
+   "calm",
+   "known"
+  ],
+  "id": "artist-3174"
  },
  {
   "album": null,
@@ -59315,6 +59667,28 @@
   ]
  },
  {
+  "title": "愛のFIRE",
+  "artist": "新浜レオン",
+  "album": "New Beginning",
+  "damRank": null,
+  "chestLow": 54,
+  "chestHigh": 67,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "frequent",
+  "highPosition": "サビ",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/1280.html",
+  "note": "音域データ@wiki:地低mid1F#(F#3=54)〜地高mid2G(G4=67)、裏声なし（-表記）。mid2Gはサビで計8回、曲ラストでmid2F#(F#4=66)ロングトーン。うたキーAI推定loG(G2)〜mid2E(E4)は割れるため採用せず、単独出典のためconfidence中。2026年先行配信、1st EP『New Beginning』追撃盤収録（アニメ主題歌）。",
+  "releaseYear": 2026,
+  "moodTags": [
+   "hype"
+  ],
+  "id": "artist-3161"
+ },
+ {
   "title": "Kind of love",
   "artist": "日向坂46",
   "album": null,
@@ -59969,6 +60343,28 @@
    "hype",
    "known"
   ]
+ },
+ {
+  "title": "悲しみがとまらない",
+  "artist": "杏里",
+  "album": "Timely!!",
+  "damRank": null,
+  "chestLow": 57,
+  "chestHigh": 72,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://www.showbusiness-ranking.net/2019/09/10/__trashed-2/",
+  "note": "出典表記A3〜C5（mid2A=57〜hiC=72）。うたキー一覧のmid2A〜hiCと一致。地声/裏声内訳の出典がないためfalsettoHigh=null、全体音域として記録。終盤に半音転調あり。1983年シングル、アルバムTimely!!収録。",
+  "releaseYear": 1983,
+  "moodTags": [
+   "known"
+  ],
+  "id": "artist-3171"
  },
  {
   "album": null,
@@ -61079,6 +61475,26 @@
   ]
  },
  {
+  "title": "恋の終わりの名古屋にひとり",
+  "artist": "水森かおり",
+  "album": null,
+  "damRank": null,
+  "chestLow": 53,
+  "chestHigh": 74,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "https://utakey.jp/songs/560540/",
+  "note": "うたキー機械解析のみ:最低mid1F(F3=53)〜最高hiD(D5=74)。地声/裏声の区別が確認できないため全体音域をchestLow/chestHighに入れfalsettoHigh=null。機械解析のみのためconfidence低。2026年シングル。",
+  "releaseYear": 2026,
+  "moodTags": [],
+  "id": "artist-3159"
+ },
+ {
   "title": "酒と泪と男と女",
   "artist": "河島英五",
   "album": "人類",
@@ -62139,6 +62555,29 @@
   ]
  },
  {
+  "title": "My Revolution",
+  "artist": "渡辺美里",
+  "album": "Lovin' you",
+  "damRank": null,
+  "chestLow": 54,
+  "chestHigh": 72,
+  "falsettoHigh": 75,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "frequent",
+  "highPosition": "サビ",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/search?andor=and&keyword=T.M.Revolution",
+  "note": "音域データ@wiki: 地声mid1F#(F#3=54)〜hiC(C5=72)、裏声hiD#(D#5=75)。サビで地声hiCが連発する旨の別出典あり。うたキーはmid1F〜hiCと最低音が半音割れ、裏声内訳のある@wiki値を採用。1986年シングル、初出アルバムLovin' you。",
+  "releaseYear": 1986,
+  "moodTags": [
+   "hype",
+   "known"
+  ],
+  "id": "artist-3168"
+ },
+ {
   "title": "JUNK LAND",
   "artist": "玉置浩二",
   "album": "JUNK LAND",
@@ -62931,6 +63370,28 @@
   "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/?cmd=backup&action=nowdiff&pageid=271&id=10193",
   "title": "道標",
   "id": "artist-2681"
+ },
+ {
+  "title": "邂逅",
+  "artist": "福山雅治",
+  "album": "超新星",
+  "damRank": null,
+  "chestLow": null,
+  "chestHigh": null,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "https://ja.wikipedia.org/wiki/%E9%82%82%E9%80%85_(%E7%A6%8F%E5%B1%B1%E9%9B%85%E6%B2%BB%E3%81%AE%E6%9B%B2)",
+  "note": "音域サイト（atwiki/KKTI/utakey/onkey等）に掲載を確認できず、MIDI・楽譜は有料販売のみで公開楽譜から音域を確認できなかったためchestLow/chestHighともnull・検索専用。コード譜サイトの自動推定最高音D5は福山の地声域と整合せず採用していない。2026年8月10日配信、アルバム『超新星』収録（出典は曲情報確認用）。",
+  "releaseYear": 2026,
+  "moodTags": [
+   "calm"
+  ],
+  "id": "artist-3176"
  },
  {
   "title": "千の風になって",
@@ -64453,6 +64914,28 @@
   "moodTags": [
    "known"
   ]
+ },
+ {
+  "title": "プロポーズ",
+  "artist": "純烈",
+  "album": null,
+  "damRank": null,
+  "chestLow": 50,
+  "chestHigh": 67,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://www.showbusiness-ranking.net/2020/04/02/post-16702/",
+  "note": "なとりの同名曲とは別曲（純烈2018年シングル）。出典表記D3〜G4（mid1D=50〜mid2G=67）。voice-keyでも地声最高音mid2G使用曲として一致し、裏声未使用と記載。地声/裏声内訳の明記がないため全体音域として記録しfalsettoHigh=null。コード譜サイト自動推定F3〜D#4とは割れるが自動推定のため不採用。グループ曲全体の音域。",
+  "releaseYear": 2018,
+  "moodTags": [
+   "known"
+  ],
+  "id": "artist-3165"
  },
  {
   "title": "にじいろ",
@@ -66088,6 +66571,29 @@
   "moodTags": [
    "hype"
   ]
+ },
+ {
+  "title": "マル・マル・モリ・モリ！",
+  "artist": "薫と友樹、たまにムック。",
+  "album": null,
+  "damRank": null,
+  "chestLow": null,
+  "chestHigh": null,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%AB%E3%83%BB%E3%83%9E%E3%83%AB%E3%83%BB%E3%83%A2%E3%83%AA%E3%83%BB%E3%83%A2%E3%83%AA!",
+  "note": "曲全体の音域出典を確認できなかったためchestLow/chestHighともnull・検索専用。鬼レンチャンWikiに1番サビ想定範囲として地声mid2B(B3=59)〜hiB(B4=71)があるが、サビ区間のみの値で曲全体（転調部含む）とは確認できないため採用していない。MIDI・楽譜は有料販売のみ。グループ曲。2011年5月25日発売（出典は曲情報確認用）。",
+  "releaseYear": 2011,
+  "moodTags": [
+   "hype",
+   "known"
+  ],
+  "id": "artist-3179"
  },
  {
   "title": "セーラー服と機関銃“夢の途中”",
@@ -68167,6 +68673,29 @@
    "hype",
    "known"
   ]
+ },
+ {
+  "title": "私はピアノ",
+  "artist": "高田みづえ",
+  "album": null,
+  "damRank": null,
+  "chestLow": 53,
+  "chestHigh": 72,
+  "falsettoHigh": 74,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/479.html",
+  "note": "音域データ@wikiのサザン版（原由子Vo）地声mid1E(E3=52)〜hiB(B4=71)・裏声hiC# (C#5=73)、高田みづえverはキー1個上げとの記載から半音上げて地声mid1F(F3=53)〜hiC(C5=72)・裏声hiD(D5=74)。utakey（mid1F〜hiD）とshowbusiness-ranking（F3〜D5）の全体範囲とも一致。地声/裏声区分はサザン版からの換算のため自信度は中。1980年シングル。",
+  "releaseYear": 1980,
+  "moodTags": [
+   "calm",
+   "known"
+  ],
+  "id": "artist-3172"
  },
  {
   "title": "=LOVE",
