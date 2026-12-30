@@ -1,0 +1,171 @@
+[
+ {
+  "title": "私はピアノ",
+  "artist": "高田みづえ",
+  "album": null,
+  "damRank": null,
+  "chestLow": 53,
+  "chestHigh": 72,
+  "falsettoHigh": 74,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/479.html",
+  "note": "音域データ@wikiのサザン版（原由子Vo）地声mid1E(E3=52)〜hiB(B4=71)・裏声hiC# (C#5=73)、高田みづえverはキー1個上げとの記載から半音上げて地声mid1F(F3=53)〜hiC(C5=72)・裏声hiD(D5=74)。utakey（mid1F〜hiD）とshowbusiness-ranking（F3〜D5）の全体範囲とも一致。地声/裏声区分はサザン版からの換算のため自信度は中。1980年シングル。",
+  "releaseYear": 1980,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
+ },
+ {
+  "title": "真夜中のドア〜Stay With Me",
+  "artist": "Ado",
+  "album": null,
+  "damRank": null,
+  "chestLow": 60,
+  "chestHigh": 74,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "サビ（1番サビ最高はhiC、全体最高hiD）",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://www.showbusiness-ranking.net/2020/07/26/post-21944/",
+  "note": "Ado歌唱版として収録（2024年世界ツアー・2026紅白メドレーで歌唱）。音域値は松原みき原曲キー（1979年）の値を使用: showbusiness-ranking C4〜D5、utakey mid2C(C4=60)〜hiD(D5=74)で一致。地声/裏声区分の出典がないため全体を地声として記録しfalsettoHighはnull。Ado版のキー差は未確認。releaseYearは原曲発売年。",
+  "releaseYear": 1979,
+  "moodTags": [
+   "known"
+  ]
+ },
+ {
+  "title": "熱き心に",
+  "artist": "小林旭",
+  "album": null,
+  "damRank": null,
+  "chestLow": 49,
+  "chestHigh": 65,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "rare",
+  "highPosition": "転調後のサビのみ（転調前はmid2Eが多め）",
+  "lowPosition": "不明",
+  "confidence": "中",
+  "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/397.html",
+  "note": "音域データ@wiki: 地声mid1C#(C#3=49)〜mid2F(F4=65)、裏声記載なし。showbusiness-ranking C#3〜F4とも一致。一部サイトはmid1B(B2)〜mid2F#(F#4)としており表記割れがあるため自信度は中。1985年シングル。",
+  "releaseYear": 1985,
+  "moodTags": [
+   "calm",
+   "known"
+  ]
+ },
+ {
+  "title": "咲き誇れ",
+  "artist": "YOASOBI",
+  "album": null,
+  "damRank": null,
+  "chestLow": 54,
+  "chestHigh": 78,
+  "falsettoHigh": null,
+  "centerLow": 62,
+  "centerHigh": 68,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "http://utasuma.com/songs/18278/",
+  "note": "うたスマ: 最低mid1F#(F#3=54)〜最高hiF#(F#5=78)。utakey最高音一覧もhiF#で一致（最低はmid1Eと食い違い）。onkeyはG3〜E5・中心D4(62)〜G#4(68)、utakey曲ページはAI推定でmid2A〜hiE・裏声hiGと大きく食い違うため自信度は低。地声/裏声区分は未確認でfalsettoHighはnull、中心音域はonkeyの値。2026年配信、NHK連続テレビ小説『ブラッサム』主題歌。",
+  "releaseYear": 2026,
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "title": "邂逅",
+  "artist": "福山雅治",
+  "album": "超新星",
+  "damRank": null,
+  "chestLow": null,
+  "chestHigh": null,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "https://ja.wikipedia.org/wiki/%E9%82%82%E9%80%85_(%E7%A6%8F%E5%B1%B1%E9%9B%85%E6%B2%BB%E3%81%AE%E6%9B%B2)",
+  "note": "音域サイト（atwiki/KKTI/utakey/onkey等）に掲載を確認できず、MIDI・楽譜は有料販売のみで公開楽譜から音域を確認できなかったためchestLow/chestHighともnull・検索専用。コード譜サイトの自動推定最高音D5は福山の地声域と整合せず採用していない。2026年8月10日配信、アルバム『超新星』収録（出典は曲情報確認用）。",
+  "releaseYear": 2026,
+  "moodTags": [
+   "calm"
+  ]
+ },
+ {
+  "title": "ラストダンスあなたと",
+  "artist": "MISIA",
+  "album": null,
+  "damRank": null,
+  "chestLow": 53,
+  "chestHigh": 75,
+  "falsettoHigh": 73,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "rare",
+  "highPosition": "終盤で1〜2回（うち1回は歌詞にないフェイク）",
+  "lowPosition": "Aメロで計3回",
+  "confidence": "高",
+  "sourceUrl": "https://vocal-range.com/archives/post-18067.html",
+  "note": "J-POP音域の沼: 地声mid1F(F3=53)〜hiD#(D#5=75)、裏声最高hiC#(C#5=73、頭サビで1回)。utakeyもmid1F〜hiD#で一致。次点の地声高音hiC#は全体で19回。2026年シングル、劇場版名探偵コナン主題歌。",
+  "releaseYear": 2026,
+  "moodTags": []
+ },
+ {
+  "title": "GOOD DAY",
+  "artist": "Mrs. GREEN APPLE",
+  "album": null,
+  "damRank": null,
+  "chestLow": 47,
+  "chestHigh": 71,
+  "falsettoHigh": 74,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": "rare",
+  "highPosition": "ラストサビ（転調+2）で計3回程度",
+  "lowPosition": "不明",
+  "confidence": "高",
+  "sourceUrl": "https://vocal-range.com/archives/post-16826.html",
+  "note": "J-POP音域の沼: 地声mid1B(B2=47)〜hiB(B4=71)、裏声最高hiD(D5=74、Eメロで1回)。KKTIも最低mid1B・地声上限hiB・最高hiDは裏声で一致。グループ曲のため曲全体の音域。2025年9月28日配信シングル。",
+  "releaseYear": 2025,
+  "moodTags": [
+   "hype"
+  ]
+ },
+ {
+  "title": "マル・マル・モリ・モリ！",
+  "artist": "薫と友樹、たまにムック。",
+  "album": null,
+  "damRank": null,
+  "chestLow": null,
+  "chestHigh": null,
+  "falsettoHigh": null,
+  "centerLow": null,
+  "centerHigh": null,
+  "highFreq": null,
+  "highPosition": "不明",
+  "lowPosition": "不明",
+  "confidence": "低",
+  "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%AB%E3%83%BB%E3%83%9E%E3%83%AB%E3%83%BB%E3%83%A2%E3%83%AA%E3%83%BB%E3%83%A2%E3%83%AA!",
+  "note": "曲全体の音域出典を確認できなかったためchestLow/chestHighともnull・検索専用。鬼レンチャンWikiに1番サビ想定範囲として地声mid2B(B3=59)〜hiB(B4=71)があるが、サビ区間のみの値で曲全体（転調部含む）とは確認できないため採用していない。MIDI・楽譜は有料販売のみ。グループ曲。2011年5月25日発売（出典は曲情報確認用）。",
+  "releaseYear": 2011,
+  "moodTags": [
+   "hype",
+   "known"
+  ]
+ }
+]
