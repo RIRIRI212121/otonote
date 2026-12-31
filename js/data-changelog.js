@@ -1,6 +1,27 @@
 // 最近追加された曲の履歴（元データ: data-changelog.json、tools/update_changelog.py で生成）
 window.OTO_CHANGELOG = [
  {
+  "date": "2026-12-31",
+  "artist": "THE YELLOW MONKEY",
+  "songs": [
+   "JAM",
+   "楽園",
+   "バラ色の日々",
+   "SPARK",
+   "LOVE LOVE SHOW",
+   "太陽が燃えている",
+   "悲しきASIAN BOY",
+   "天国旅行",
+   "球根",
+   "パール",
+   "BRILLIANT WORLD",
+   "未来はみないで",
+   "SUCK OF LIFE",
+   "プライマル。",
+   "Romantist Taste"
+  ]
+ },
+ {
   "date": "2026-12-30",
   "artist": "薫と友樹、たまにムック。",
   "songs": [
