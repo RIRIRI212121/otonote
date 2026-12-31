@@ -280,9 +280,11 @@
   function songMatches(song, normalizedQuery) {
     if (!normalizedQuery) return true;
     var alias = ARTIST_ALIASES[song.artist] || "";
-    // 曲名のひらがな読みでも当たるようにする（追加条件のみ、既存検索は減らない）
+    // 曲名・アーティスト名のひらがな読みでも当たるようにする（追加条件のみ、既存検索は減らない）
+    // 例:「ふじいかぜ」→藤井風（2026-12-31の0件検索対策）
     var reading = (window.OTO_TITLE_READINGS || {})[song.title] || "";
-    return normalizeText(song.title + song.artist + alias + reading).indexOf(normalizedQuery) !== -1;
+    var artistReading = (window.OTO_ARTIST_READINGS || {})[song.artist] || "";
+    return normalizeText(song.title + song.artist + alias + reading + artistReading).indexOf(normalizedQuery) !== -1;
   }
 
   function rangeBarHtml(song) {
