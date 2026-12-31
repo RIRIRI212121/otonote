@@ -1,0 +1,174 @@
+[
+  {
+    "title": "JAM",
+    "artist": "THE YELLOW MONKEY",
+    "album": null,
+    "damRank": null,
+    "chestLow": 48,
+    "chestHigh": 65,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": "frequent",
+    "highPosition": "サビ",
+    "lowPosition": "1番Aメロ",
+    "confidence": "高",
+    "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/200.html",
+    "note": "音域データ@wiki: 地声mid1C(C3=48)〜mid2F(F4=65)、裏声記載なし。KKTI・うたキー・vocal系記事も同値で一致（karaokemsのみ最低mid1E）。最高音mid2Fとmid2Eが頻出との出典あり。1996年シングル。",
+    "releaseYear": 1996,
+    "moodTags": [
+      "known"
+    ]
+  },
+  {
+    "title": "楽園",
+    "artist": "THE YELLOW MONKEY",
+    "album": "SICKS",
+    "damRank": null,
+    "chestLow": 52,
+    "chestHigh": 66,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": "rare",
+    "highPosition": "Bメロほか（全体で3回、サビ最高はmid2E）",
+    "lowPosition": "Bメロほか",
+    "confidence": "高",
+    "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/200.html",
+    "note": "音域データ@wiki: 地声mid1E(E3=52)〜mid2F#(F#4=66)、裏声記載なし。vocal-range.com・KKTI・うたキーも一致。1996年シングル、SICKS収録。",
+    "releaseYear": 1996,
+    "moodTags": [
+      "known"
+    ]
+  },
+  {
+    "title": "バラ色の日々",
+    "artist": "THE YELLOW MONKEY",
+    "album": "8",
+    "damRank": null,
+    "chestLow": 55,
+    "chestHigh": 69,
+    "falsettoHigh": null,
+    "centerLow": 59,
+    "centerHigh": 63,
+    "highFreq": "rare",
+    "highPosition": "1番メロとラストサビ（計3回）",
+    "lowPosition": "不明",
+    "confidence": "高",
+    "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/200.html",
+    "note": "音域データ@wiki: 地声mid1G(G3=55)〜hiA(A4=69)、裏声記載なし。voice-key.news・うたキー・onkey.fm(G3〜A4)も一致。centerはonkey.fmの中心音域B3〜D#4。1999年シングル、アルバム『8』収録。",
+    "releaseYear": 1999,
+    "moodTags": [
+      "calm",
+      "known"
+    ]
+  },
+  {
+    "title": "SPARK",
+    "artist": "THE YELLOW MONKEY",
+    "album": null,
+    "damRank": null,
+    "chestLow": 52,
+    "chestHigh": 66,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": "rare",
+    "highPosition": "サビ（各サビ1回、全体で2回）",
+    "lowPosition": "Aメロ",
+    "confidence": "高",
+    "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/200.html",
+    "note": "音域データ@wiki: 地声mid1E(E3=52)〜mid2F#(F#4=66)、裏声記載なし。vocal-range.com・うたキー・karaokemsも一致。1996年シングル。",
+    "releaseYear": 1996,
+    "moodTags": [
+      "hype",
+      "known"
+    ]
+  },
+  {
+    "title": "LOVE LOVE SHOW",
+    "artist": "THE YELLOW MONKEY",
+    "album": null,
+    "damRank": null,
+    "chestLow": 52,
+    "chestHigh": 66,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": "rare",
+    "highPosition": "2番で1回のみ",
+    "lowPosition": "不明",
+    "confidence": "中",
+    "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/200.html",
+    "note": "音域データ@wiki: 地声mid1E(E3=52)〜mid2F#(F#4=66)、裏声記載なし。karaokemsも一致。うたキーの機械解析値mid1D〜hiBやE3〜G#4とする出典はシャウト/フェイク・機械解析由来とみて不採用（除外）。1997年シングル。",
+    "releaseYear": 1997,
+    "moodTags": [
+      "hype",
+      "known"
+    ]
+  },
+  {
+    "title": "太陽が燃えている",
+    "artist": "THE YELLOW MONKEY",
+    "album": "FOUR SEASONS",
+    "damRank": null,
+    "chestLow": 52,
+    "chestHigh": 64,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": "frequent",
+    "highPosition": "サビほか（登場回数多い）",
+    "lowPosition": "Aメロ",
+    "confidence": "高",
+    "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/200.html",
+    "note": "音域データ@wiki: 地声mid1E(E3=52)〜mid2E(E4=64)、裏声記載なし。vocal-range.com・KKTI・うたキーも一致。1995年シングル、FOUR SEASONS収録。",
+    "releaseYear": 1995,
+    "moodTags": [
+      "hype",
+      "known"
+    ]
+  },
+  {
+    "title": "悲しきASIAN BOY",
+    "artist": "THE YELLOW MONKEY",
+    "album": "jaguar hard pain 1944-1994",
+    "damRank": null,
+    "chestLow": 54,
+    "chestHigh": 64,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": "frequent",
+    "highPosition": "各所",
+    "lowPosition": "不明",
+    "confidence": "中",
+    "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/200.html",
+    "note": "音域データ@wiki: 地声mid1F#(F#3=54)〜mid2E(E4=64)、裏声記載なし。karaokems・voice-key.newsも一致。うたキーの機械解析最高hiC#はシャウト/機械解析由来とみて不採用（除外）。1994年シングル。",
+    "releaseYear": 1994,
+    "moodTags": [
+      "hype"
+    ]
+  },
+  {
+    "title": "天国旅行",
+    "artist": "THE YELLOW MONKEY",
+    "album": "SICKS",
+    "damRank": null,
+    "chestLow": 56,
+    "chestHigh": 65,
+    "falsettoHigh": null,
+    "centerLow": null,
+    "centerHigh": null,
+    "highFreq": null,
+    "highPosition": "不明",
+    "lowPosition": "不明",
+    "confidence": "中",
+    "sourceUrl": "https://w.atwiki.jp/saikouon_dokoda/pages/200.html",
+    "note": "音域データ@wiki: 地声mid1G#(G#3=56)〜mid2F(F4=65)、裏声記載なし。シャウトでhiC(C5=72)ありと明記され、シャウトは除外。うたキーの機械解析値mid1E〜hiCはシャウト含む機械解析とみて不採用。1997年アルバム『SICKS』収録（初出）。",
+    "releaseYear": 1997,
+    "moodTags": [
+      "calm"
+    ]
+  }
+]
