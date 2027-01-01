@@ -31,6 +31,7 @@
 | note_status_change | 歌ってみたい／歌った／お気に入り変更 | status |
 | changelog_open | おすすめ上部「最近の追加」を開く | count（前回確認以降の新着曲数） |
 | changelog_song_click | 「最近の追加」の曲名をタップして曲検索へ | artist_name |
+| artist_page_click | アーティスト絞り込み時の音域カードからアーティスト別音域ページ（/artist/<slug>.html）へ | artist_name |
 | today_mode_open | マイノート上部「今日歌う曲」を開く | count（リストの曲数） |
 | today_list_add | 今日歌う曲リストに追加 | area: recommend / profile / mynote / today（当日パネル内の追加）, count |
 | today_list_remove | 今日歌う曲リストから外す | area: recommend / profile / mynote / today |

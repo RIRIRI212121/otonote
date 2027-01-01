@@ -5,6 +5,7 @@
 //   artist/index.html        アーティスト一覧
 //   artist/<slug>.html       アーティスト別 音域・最高音ページ（全収録アーティスト）
 //   season/sotsugyo.html     卒業・送別会で歌える曲 特集
+//   js/artist-slugs.js       アーティスト名→slug対応表（アプリ内リンク用）
 //   sitemap.xml              上記全ページ入りで再生成
 //
 // 曲・アーティストを追加したら、このスクリプトを1回実行して再生成し、
@@ -287,6 +288,16 @@ for (const name of artists) {
   usedSlugs.add(slug);
   slugOf.set(name, slug);
 }
+
+// アプリ内（アーティスト絞り込み時の音域カード）からSEOページへリンクするための対応表。
+// slug生成はこのスクリプトが唯一の正で、アプリ側はこの表を引くだけにする。
+const slugMap = {};
+for (const name of artists) slugMap[name] = slugOf.get(name);
+fs.writeFileSync(
+  path.join(ROOT, "js", "artist-slugs.js"),
+  "// アーティスト名→SEOページslug対応表。tools/gen_seo_pages.js が生成する。手で編集しない。\n" +
+    "window.OTO_ARTIST_SLUGS = " + JSON.stringify(slugMap) + ";\n"
+);
 
 fs.mkdirSync(path.join(ROOT, "artist"), { recursive: true });
 fs.mkdirSync(path.join(ROOT, "season"), { recursive: true });

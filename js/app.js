@@ -583,12 +583,20 @@
     if (!rows.length) {
       rows.push('<div class="artist-range-row">音域データのある収録曲がまだありません</div>');
     }
+    // アーティスト別SEOページへの導線。slugは生成スクリプトが出す対応表を引く
+    // （対応表に無いアーティスト＝ページ未生成の場合はリンクを出さない）。
+    var slug = (window.OTO_ARTIST_SLUGS || {})[selectedFavArtist];
+    var pageLink = slug
+      ? '<a class="artist-range-link" href="/artist/' + slug + '.html" data-artist-page-link="' +
+        esc(selectedFavArtist) + '">' + esc(selectedFavArtist) + "の音域ページを見る ›</a>"
+      : "";
     box.hidden = false;
     box.innerHTML =
       '<div class="artist-range-title">🎤 ' + esc(selectedFavArtist) + "の音域（収録曲から）</div>" +
       rows.join("") +
       '<div class="artist-range-note">収録' + sum.totalSongs + "曲中、音域データのある" +
-      sum.rangedSongs + "曲から集計。収録曲の中での最高・最低で、実際の音域そのものではありません。</div>";
+      sum.rangedSongs + "曲から集計。収録曲の中での最高・最低で、実際の音域そのものではありません。</div>" +
+      pageLink;
   }
 
   // ---------- 最近追加された曲 ----------
@@ -2522,6 +2530,8 @@
   document.addEventListener("click", function (ev) {
     var contactLink = ev.target.closest(".contact-link");
     if (contactLink) A.track("contact_form_click", { source: contactLink.dataset.requestSource || "settings" });
+    var artistPageLink = ev.target.closest("[data-artist-page-link]");
+    if (artistPageLink) A.track("artist_page_click", { artist_name: artistPageLink.dataset.artistPageLink });
   });
 
   if (FRESH) {
