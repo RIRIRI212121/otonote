@@ -1945,7 +1945,8 @@
         '<button class="ob-choice' + (ob.aptitude === "good" ? " selected" : "") + '" data-ob-apt="good">得意<small>高音も気持ちよく出る</small></button>' +
         '<button class="ob-choice' + (ob.aptitude === "normal" && ob.aptChosen ? " selected" : "") + '" data-ob-apt="normal">普通<small>曲によってはきつい</small></button>' +
         '<button class="ob-choice' + (ob.aptitude === "weak" ? " selected" : "") + '" data-ob-apt="weak">苦手<small>高音はすぐ裏返る・出ない</small></button>' +
-        '</div>';
+        '</div>' +
+        '<button class="ob-skip" data-ob="back-to-method">← 音域の決め方に戻る</button>';
     } else if (ob.step === 3) {
       body = '<h2 class="ob-title">音域の決め方は？</h2>' +
         '<p class="ob-text">好きな方を選んでください。あとから音域タブでやり直せます。</p>' +
@@ -1958,7 +1959,8 @@
       body = '<h2 class="ob-title">実際に歌声で測ろう</h2>' +
         '<p class="ob-text">ガイド音に合わせて歌うだけです。途中でやめたくなったら、下のボタンで曲からの推定に切り替えられます。</p>' +
         '<div id="ob-voice-slot"></div>' +
-        '<button class="ob-skip" data-ob="voice-to-ratings">やめて曲から推定する</button>';
+        '<button class="ob-skip" data-ob="voice-to-ratings">やめて曲から推定する</button>' +
+        '<button class="ob-skip" data-ob="back-to-method">← 音域の決め方に戻る</button>';
     } else if (ob.step === 5) {
       var songs = obSongs();
       var rated = Object.keys(ob.ratings).filter(function (id) { return ob.ratings[id] !== "unknown"; }).length;
@@ -1977,7 +1979,8 @@
         }).join("") +
         '<button class="primary-btn ob-main-btn" data-ob="finish"' + (rated >= 3 ? "" : " disabled") +
         '>音域を決める（あと' + Math.max(0, 3 - rated) + '曲）</button>' +
-        '<button class="ob-skip" data-ob="finish-preset">曲の回答をスキップする</button>';
+        '<button class="ob-skip" data-ob="finish-preset">曲の回答をスキップする</button>' +
+        '<button class="ob-skip" data-ob="back-to-method">← 音域の決め方に戻る</button>';
     } else if (ob.step === 6) {
       var p = state.profile;
       var counts = { easy: 0, challenge: 0 };
@@ -2110,7 +2113,8 @@
         state.gender = ob.gender;
         state.profile = Object.assign({}, OB_PRESETS[ob.gender].normal);
       }
-      ob.step = 4; // 歌声で測る→測定へ直接、曲から推定→得意度質問へ
+      // 歌声で測る→測定へ直接、曲から推定→得意度質問へ（回答済みなら曲評価へ直接）
+      ob.step = (ob.method === "ratings" && ob.aptChosen) ? 5 : 4;
       renderOnboarding();
       return;
     }
@@ -2127,6 +2131,11 @@
     else if (kind === "back") {
       if (ob.step === 4 && ob.method === "voice" && voiceMeasure) voiceMeasure.stop();
       ob.step = Math.max(1, ob.step - 1); renderOnboarding();
+    }
+    else if (kind === "back-to-method") {
+      // 方法選択へ戻る。性別・得意度・回答済み評価・選択中の方式は保持する
+      if (voiceMeasure) voiceMeasure.stop();
+      ob.step = 3; renderOnboarding();
     }
     else if (kind === "voice-to-ratings") {
       if (voiceMeasure) voiceMeasure.stop();
