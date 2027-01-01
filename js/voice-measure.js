@@ -276,6 +276,11 @@
     function startPhase(idx) {
       st.phaseIdx = idx;
       var ph = phases[idx];
+      // フェーズ到達のステップ計測（オンボーディング外では呼び出し側で捨てる）
+      if (opts.track) opts.track("onboarding_step", {
+        field: ph.key === "chestHigh" ? "voice_phase_chest_high"
+          : ph.key === "chestLow" ? "voice_phase_chest_low" : "voice_phase_falsetto"
+      });
       if (ph.key === "falsetto") {
         // 地声限界の次の自然音から（測れなかったらファ=65から）
         ph.start = st.results.chestHigh != null ? nextNatural(st.results.chestHigh, 1) : 65;
@@ -488,12 +493,15 @@
     }
 
     function start() {
+      // 「測定をはじめる」押下＝マイク許可ダイアログ直前。許可後が voice_measure_start
+      if (opts.track) opts.track("onboarding_step", { field: "voice_mic_request" });
       unlockAudio(); // ボタン操作の流れで解錠し、以降の自動ガイド音を通す
       var err = $("vm-mic-error");
       err.hidden = true;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         err.textContent = "このブラウザではマイクが使えへんみたい。SafariかChromeの最新版で開いてみて。曲から推定する方法に切り替えても大丈夫やよ。";
         err.hidden = false;
+        if (opts.track) opts.track("onboarding_step", { field: "voice_mic_error" });
         if (opts.onMicError) opts.onMicError();
         return;
       }
@@ -517,6 +525,7 @@
       }).catch(function () {
         err.textContent = "マイクの許可がもらえへんかった。ブラウザの設定でこのサイトのマイクを許可してから、もう一度押してみて。録音はどこにも送らへんよ。許可が難しいときは、曲から推定する方法に切り替えても大丈夫やよ。";
         err.hidden = false;
+        if (opts.track) opts.track("onboarding_step", { field: "voice_mic_error" });
         if (opts.onMicError) opts.onMicError();
       });
     }

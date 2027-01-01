@@ -12,6 +12,7 @@
 | onboarding_start | 初回設定の開始 | entry: first / redo / fresh（?fresh=1お試しモード） |
 | onboarding_method_select | 初回設定で音域の決め方を選択 | method: ratings（曲から推定）/ voice（歌声で測る）, entry: choice / voice_switch（測定をやめて曲推定へ切替） |
 | onboarding_complete | 初回設定の完了 | method: ratings / voice / preset / skip, rated_count |
+| onboarding_step | 初回設定の各画面表示（2027-01-01追加。離脱箇所の特定用。同一画面の再描画では送らず、戻る操作で再表示された場合は再度送る） | field: welcome / gender / method_choice / aptitude（得意度質問）/ ratings（曲評価）/ voice_intro（測定開始画面）/ voice_mic_request（測定開始ボタン押下＝マイク許可直前）/ voice_mic_error（マイク不可・不許可）/ voice_phase_chest_high（地声高音）/ voice_phase_chest_low（地声低音）/ voice_phase_falsetto（裏声）/ result（結果画面）, method: ratings / voice / none（方式未選択）, entry: first / redo / fresh（歌声測定内は onboarding） |
 | range_estimate | 曲評価から音域推定を実行 | rated_count |
 | key_estimate_complete | 曲＋キーから音域推定を実行（2026-12-29追加） | comfort: easy（余裕）/ just（ちょうど）/ giri（ギリギリ）, shift: キー変更（-6〜+6） |
 | key_estimate_register | キー推定の結果を音域に登録 | comfort, shift（同上） |
@@ -48,6 +49,7 @@
 `?fresh=1`（初期状態で試せるお試しモード、保存されない）で開いた場合、全カスタムイベントに `fresh_mode: 1` が付く。通常利用の集計からは除外して読む。
 
 読み方: page_view → onboarding_start → onboarding_complete が新規ユーザーのファネル。
+オンボーディング内の離脱は onboarding_step を field 別に並べると分かる（welcome → gender → method_choice → aptitude → ratings → result、歌声測定は method_choice → voice_intro → voice_mic_request → voice_measure_start（マイク許可後）→ voice_phase_* → voice_measure_complete（結果表示）→ result）。field / method / entry は登録済みカスタムディメンションなので、GA側の追加登録は不要。
 song_rating / note_save が「使われている」証拠、search_no_results が曲追加の優先順位の材料になる。
 
 イベントスコープのカスタムディメンションは2026-12-27に登録済み（14件）:

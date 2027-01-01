@@ -1654,8 +1654,12 @@
         return false;
       },
       track: function (name, params) {
+        var inOnboarding = !!(ob && ob.method === "voice");
+        // ステップ計測はオンボーディングの離脱特定用。音域タブでの測定では送らない
+        if (name === "onboarding_step" && !inOnboarding) return;
         var p = Object.assign({}, params || {});
-        p.entry = (ob && ob.method === "voice") ? "onboarding" : "profile";
+        p.entry = inOnboarding ? "onboarding" : "profile";
+        if (name === "onboarding_step") p.method = "voice";
         A.track(name, p);
       }
     });
@@ -1989,6 +1993,22 @@
         '<p class="ob-text">音域は「音域設定」タブでいつでも微調整できます。</p>' +
         '<button class="primary-btn ob-main-btn" data-ob="done">では、見てみましょう</button>';
     }
+    // ステップ計測: 画面が切り替わったときだけ送る（曲評価の再描画等では送らない）。
+    // field=画面名（既存カスタムディメンションで読める形）、method=選択中の方式
+    var stepName = ob.step === 1 ? "welcome"
+      : ob.step === 2 ? "gender"
+      : ob.step === 3 ? "method_choice"
+      : ob.step === 4 ? (ob.method === "voice" ? "voice_intro" : "aptitude")
+      : ob.step === 5 ? "ratings"
+      : ob.step === 6 ? "result" : null;
+    if (stepName && ob.trackedStep !== stepName) {
+      ob.trackedStep = stepName;
+      A.track("onboarding_step", {
+        field: stepName,
+        method: ob.method || "none",
+        entry: ob.entry || "first"
+      });
+    }
     var back = (ob.step >= 2 && ob.step <= 5)
       ? '<button class="ob-back" data-ob="back">← 戻る</button>' : "";
     var prevScroll = box.scrollTop;
@@ -2022,11 +2042,12 @@
   }
 
   function startOnboarding() {
-    A.track("onboarding_start", { entry: FRESH ? "fresh" : (hasHistory() ? "redo" : "first") });
+    var entry = FRESH ? "fresh" : (hasHistory() ? "redo" : "first");
+    A.track("onboarding_start", { entry: entry });
     var sheet = document.getElementById("settings-sheet");
     if (sheet) sheet.hidden = true;
     if (voiceMeasure) voiceMeasure.stop();
-    ob = { step: 1, gender: "other", aptitude: "normal", ratings: {}, method: null };
+    ob = { step: 1, gender: "other", aptitude: "normal", ratings: {}, method: null, entry: entry };
     renderOnboarding();
   }
 
