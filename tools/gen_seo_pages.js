@@ -164,29 +164,51 @@ const HEAD_TAGS = `<!-- GA4計測（トップページと同じ直接タグ） -
 const CSS = `
   :root{--bg:#f7f5f0;--card:#fff;--ink:#2b2620;--muted:#7a7264;--accent:#e2603f;--accent-soft:#fdeee8;--border:#e6dfd2;--no-range:#4f6d8f;--no-range-soft:#e8eef4}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;overflow-wrap:break-word}
   .wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
   header.site{text-align:center;padding:8px 0 4px}
-  header.site a{color:var(--ink);text-decoration:none;font-weight:bold;font-size:1.3rem;letter-spacing:.04em}
+  header.site a{display:inline-block;padding:6px 4px;color:var(--ink);text-decoration:none;font-weight:bold;font-size:1.3rem;letter-spacing:.04em}
   header.site p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
-  h1{font-size:1.45rem;line-height:1.4;margin:18px 0 8px}
-  h2{font-size:1.1rem;margin:26px 0 8px}
+  h1{font-size:1.45rem;line-height:1.4;margin:18px 0 8px;overflow-wrap:anywhere}
+  h2{font-size:1.1rem;margin:26px 0 8px;overflow-wrap:anywhere}
   .lead{color:var(--muted);font-size:.95rem}
   .summary{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:16px 0}
   .summary ul{margin:0;padding-left:1.2em}
-  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:.92rem}
-  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-  th{background:var(--accent-soft);font-size:.82rem;white-space:nowrap}
+  .summary li{overflow-wrap:anywhere}
+  table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:.92rem}
+  th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--accent-soft);font-size:.82rem;line-height:1.35}
+  th:first-child{width:40%}
+  th:nth-child(2),th:nth-child(3),th:nth-child(4){width:20%}
   tr:last-child td{border-bottom:none}
-  td.note{white-space:nowrap;font-weight:bold}
+  td:first-child{overflow-wrap:anywhere}
+  td small{color:var(--muted)}
+  td.note{font-weight:bold;overflow-wrap:anywhere}
   .norange td{color:var(--no-range)}
-  .cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:bold;border-radius:999px;padding:14px 18px;margin:24px 0 8px}
+  .cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:bold;border-radius:999px;padding:15px 18px;margin:24px 0 8px;min-height:52px}
   .cta-sub{text-align:center;color:var(--muted);font-size:.85rem;margin:0}
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-  .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none;font-size:.92rem}
+  .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
-  footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.82rem}
-  footer a{color:var(--accent)}
+  footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--accent);display:inline-block;padding:8px 2px}
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 36px}
+    h1{font-size:1.28rem;margin-top:12px}
+    h2{font-size:1.05rem;margin-top:22px}
+    .lead{font-size:.92rem}
+    .summary{padding:12px 14px;border-radius:12px}
+    table{font-size:.9rem;border-radius:12px}
+    th,td{padding:9px 6px}
+    th{font-size:.76rem}
+    th:first-child{width:38%}
+    th:nth-child(2),th:nth-child(3),th:nth-child(4){width:20.66%}
+    td.note{font-size:.88rem}
+    .artist-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .artist-list a{padding:12px 10px}
+    .cta{padding:15px 12px}
+  }
 `;
 function pageHtml({ title, description, canonical, body }) {
   return `<!DOCTYPE html>
