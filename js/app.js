@@ -1946,8 +1946,8 @@
       body = '<h2 class="ob-title">音域の決め方は？</h2>' +
         '<p class="ob-text">好きな方を選んでください。あとから音域タブでやり直せます。</p>' +
         '<div class="ob-choices">' +
-        '<button class="ob-choice' + (ob.method === "ratings" ? " selected" : "") + '" data-ob-method="ratings">🎵 曲から音域を推定する<small>知ってる曲を「余裕／ギリギリ／無理」で答えるだけ。声を出さなくてOK</small></button>' +
-        '<button class="ob-choice' + (ob.method === "voice" ? " selected" : "") + '" data-ob-method="voice">🎤 実際に歌声で測る<small>ガイド音に合わせて歌って、どこまで出るか実際に測る。マイクを使います（録音は送りません）。かなり声を出すので、家でやるのがおすすめ</small></button>' +
+        '<button class="ob-choice' + (ob.method === "ratings" ? " selected" : "") + '" data-ob-method="ratings">🎵 曲から音域を推定する<small>知ってる曲を「余裕／ギリギリ／無理」で答えるだけ（約30秒）。声を出さなくてOK</small></button>' +
+        '<button class="ob-choice' + (ob.method === "voice" ? " selected" : "") + '" data-ob-method="voice">🎤 実際に歌声で測る<small>ガイド音に合わせて歌って、どこまで出るか実際に測る（約2分）。マイクを使います（録音は送りません）。かなり声を出すので、家でやるのがおすすめ</small></button>' +
         '</div>' +
         '<button class="ob-skip" data-ob="finish-preset">どちらもせず、目安だけで始める</button>';
     } else if (ob.step === 4 && ob.method === "voice") {
