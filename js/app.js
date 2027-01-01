@@ -149,9 +149,13 @@
     });
   }
 
-  // 検索の表記ゆれ吸収: カタカナ→ひらがな、全角英数→半角、空白・記号除去、小文字化
+  // 検索の表記ゆれ吸収: カタカナ→ひらがな、全角英数→半角、空白・記号除去、小文字化、送り仮名・異体字の統一
   function normalizeText(s) {
-    return String(s == null ? "" : s)
+    var t = String(s == null ? "" : s);
+    [["終わ", "終"], ["逢", "会"], ["唄", "歌"], ["云", "言"], ["櫻", "桜"],
+     ["龍", "竜"], ["嶋", "島"], ["泪", "涙"], ["噂", "うわさ"], ["薔薇", "ばら"]
+    ].forEach(function (pair) { t = t.split(pair[0]).join(pair[1]); });
+    return t
       .replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); })
       .replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
       .toLowerCase()
