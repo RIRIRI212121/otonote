@@ -56,6 +56,24 @@
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
   td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .range-chart{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px 10px;margin:16px 0}
+  .range-chart h2{margin:0 0 4px;font-size:1rem}
+  .rc-labels{position:relative;height:1.5em;font-size:.8rem;font-weight:bold}
+  .rc-labels span{position:absolute;transform:translateX(-50%);white-space:nowrap;background:var(--card);padding:0 3px}
+  .rc-labels .rc-fal{color:#c98a6b;font-weight:normal}
+  .rb{border-radius:6px;background:linear-gradient(90deg,transparent var(--l),var(--accent) var(--l),var(--accent) var(--c),#f6c3ac var(--c),#f6c3ac var(--f),transparent var(--f)),repeating-linear-gradient(90deg,#efe9dd 0,#efe9dd calc(24% - 1px),#ddd2bd calc(24% - 1px),#ddd2bd 24%)}
+  .rc-track{height:24px}
+  .rc-axis{position:relative;height:1.4em;font-size:.72rem;color:var(--muted)}
+  .rc-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .rc-ref{position:relative;height:16px;border-radius:4px;background:#f1ece1;margin-top:5px;font-size:.7rem;color:var(--muted)}
+  .rc-ref i{position:absolute;top:0;bottom:0;border-radius:4px}
+  .rc-ref b{position:absolute;left:6px;top:0;line-height:16px;font-weight:normal}
+  .rc-legend{font-size:.78rem;color:var(--muted);margin:8px 0 2px}
+  .rc-legend .sw{display:inline-block;width:14px;height:9px;border-radius:2px;vertical-align:middle;margin:0 3px 0 8px}
+  .rc-legend .sw:first-child{margin-left:0}
+  tr:has(+tr.rbrow) td{border-bottom:none;padding-bottom:4px}
+  tr.rbrow td{padding-top:0}
+  .rb-mini{height:10px;border-radius:5px}
   .related{list-style:none;margin:0;padding:0}
   .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
   .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
@@ -88,133 +106,258 @@
 <p class="lead">back numberの収録曲125曲について、地声最高音・最低音・裏声最高音をまとめました。曲は地声最高音が低い順（高音が苦手でも歌いやすい順）に並んでいます。</p>
 <div class="summary"><ul><li>収録曲：125曲（音域データあり124曲）</li><li>地声最高音が一番高い曲：「青い春」hiC（C5）</li><li>最低音が一番低い曲：「HAPPY BIRTHDAY」lowF#（F#2）</li><li>裏声最高音が一番高い曲：「サイレン」hiE（E5）</li><li>地声最高音が一番低く歌いやすい曲：「sympathy」mid2D#（D#4）</li></ul></div>
 <h2>back numberの曲一覧（地声最高音が低い順）</h2>
+<p class="rc-legend"><span class="sw" style="background:var(--accent)"></span>地声の範囲<span class="sw" style="background:#f6c3ac"></span>裏声まで（横軸はlowC〜hihiDの固定スケール）</p>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
 <tr><td><a href="/song/sympathy.html">sympathy</a></td><td class="note">mid2D#（D#4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:54.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/akaihanabi.html">赤い花火</a></td><td class="note">mid2F（F4）</td><td class="note">mid1C#（C#3）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:58.0%;--f:64.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/one-room.html">one room</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:60.0%;--f:60.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/samaawandaarando.html">サマーワンダーランド</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:60.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/pareedo.html">パレード</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:60.0%;--f:60.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/ronrinesu.html">ロンリネス</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:60.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/rakuennochizu.html">楽園の地図</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D（D3）</td><td class="note">hiA（A4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:60.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kunnokawari.html">君の代わり</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:60.0%;--f:60.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kunhairanaidarouna.html">君はいらないだろうな</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:60.0%;--f:60.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/majotoboku.html">魔女と僕</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:60.0%;--f:60.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/koi-back-number.html">恋</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:60.0%;--f:60.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/knock.html">KNOCK</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:62.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/life.html">Life</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:36.0%;--c:62.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/march.html">march</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:34.0%;--c:62.0%;--f:62.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/monaural-fantasy.html">monaural fantasy</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/silent-journey-in-tokyo.html">Silent Journey in Tokyo</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:76.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/ayashiihikari.html">あやしいひかり</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:62.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hitokuiningen.html">ひとくいにんげん</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/yumenanodeareba.html">ゆめなのであれば</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kiiro.html">黄色</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/saishinbu.html">最深部</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:76.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/tegami.html">手紙</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/katteniorinpikku.html">勝手にオリンピック</a></td><td class="note">mid2G（G4）</td><td class="note">mid1B（B2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:62.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/suiheisen.html">水平線</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/denshanomadokara.html">電車の窓から</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:62.0%;--f:62.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/happy-birthday-back-number.html">HAPPY BIRTHDAY</a></td><td class="note">mid2G#（G#4）</td><td class="note">lowF#（F#2）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:12.0%;--c:64.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/sister.html">SISTER</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC#（C#5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:20.0%;--c:64.0%;--f:74.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/stay-with-me-back-number.html">stay with me</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:34.0%;--c:64.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/airabuyuu-back-number.html">アイラブユー</a></td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:16.0%;--c:64.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/appurupai.html">アップルパイ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:36.0%;--c:64.0%;--f:76.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/ekishibijondesumacchi.html">エキシビジョンデスマッチ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:30.0%;--c:64.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/jasutisuinzabokkusu.html">ジャスティスインザボックス</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:64.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/chekkunowanpiisu.html">チェックのワンピース</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:30.0%;--c:64.0%;--f:64.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/haisukuurugaaru.html">ハイスクールガール</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:64.0%;--f:64.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hajimarihajimari.html">はじまりはじまり</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:24.0%;--c:64.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/rittsupaatii.html">リッツパーティー</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:64.0%;--f:64.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kaijuunosaizu.html">怪獣のサイズ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:20.0%;--c:64.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kungadoawoshimetanochi.html">君がドアを閉めた後</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:36.0%;--c:64.0%;--f:64.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/matataki.html">瞬き</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:34.0%;--c:64.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/daifuseikai.html">大不正解</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:24.0%;--c:64.0%;--f:64.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/fuyutoharu.html">冬と春</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:20.0%;--c:64.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hoowonurasuamenoyouni.html">頬を濡らす雨のように</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:40.0%;--c:64.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/bokugaimadekirukotowo.html">僕が今できることを</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:30.0%;--c:64.0%;--f:64.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/bokunonamaewo.html">僕の名前を</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA（A4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:64.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/makugaagaru.html">幕が上がる</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:30.0%;--c:64.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/yuujuufudansengen.html">優柔不断宣言</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:36.0%;--c:64.0%;--f:64.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/003.html">003</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:24.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/artist.html">ARTIST</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/bird-s-sorrow.html">bird's sorrow</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:36.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hey-brother.html">Hey!Brother!</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:66.0%;--f:74.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/jaguar.html">Jaguar</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:24.0%;--c:66.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/motto-back-number.html">MOTTO</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/aabanraifu.html">アーバンライフ</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/akaruiyoruni.html">あかるいよるに</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:18.0%;--c:66.0%;--f:76.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/arumiraiyoriaiwokomete.html">ある未来より愛を込めて</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiC#（C#5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:18.0%;--c:66.0%;--f:74.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/itsukawasureteshimattemo.html">いつか忘れてしまっても</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:18.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/emerarudo.html">エメラルド</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/endingu.html">エンディング</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/oorudofasshon.html">オールドファッション</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kurisumasusongu.html">クリスマスソング</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiC#（C#5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:66.0%;--f:74.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/goorudenawaa.html">ゴールデンアワー</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:66.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/koboreochite.html">こぼれ落ちて</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kowaihanashi.html">こわいはなし</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/sairen.html">サイレン</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:36.0%;--c:66.0%;--f:80.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/sasaeruninnouta.html">ささえる人の歌</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/suupaasutaaninattara.html">スーパースターになったら</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/sonodoresuchottomatta.html">そのドレスちょっと待った</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/doushitemodoushitemo.html">どうしてもどうしても</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:18.0%;--c:66.0%;--f:76.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/netanderutaarunin.html">ネタンデルタール人</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/baasudee.html">バースデー</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/happiiendo.html">ハッピーエンド</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA（A4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hanabira.html">はなびら</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiA（A4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hiiroosuutsu.html">ヒーロースーツ</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/buruuanbaa.html">ブルーアンバー</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:24.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/misutaapaafekuto.html">ミスターパーフェクト</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:24.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/miraaboorutoshinderera.html">ミラーボールとシンデレラ</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:24.0%;--c:66.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/watagashi.html">わたがし</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:66.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/ametobokunohanashi.html">雨と僕の話</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/tooboee.html">遠吠え</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kaitou.html">怪盗</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kaigandooriri.html">海岸通り</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kyoukakaki.html">強化書</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kunnokoibitoninattara.html">君の恋人になったら</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:24.0%;--c:66.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/tsunaidatekara.html">繋いだ手から</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hikarinomachi.html">光の街</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/shiawase-back-number.html">幸せ</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kuroinekonouta.html">黒い猫の歌</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/omoidasenakunarusononichimade.html">思い出せなくなるその日まで</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kasanari.html">重なり</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:18.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/joenjoyuushou.html">助演女優症</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/joenjoyuushou2.html">助演女優症2</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:38.0%;--c:66.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/atarashiikoibitotooruni.html">新しい恋人達に</a></td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:20.0%;--c:66.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/setagayarabusutoorii.html">世田谷ラブストーリー</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:18.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/seijanokoushin-back-number.html">聖者の行進</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B3）</td><td class="note">hiE（E5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:46.0%;--c:66.0%;--f:80.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/saitoukouen.html">西藤公園</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/soinechansuhatotsuzenni.html">添い寝チャンスは突然に</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:38.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/toukyounoyuuyake.html">東京の夕焼け</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/nichiyoubi.html">日曜日</a></td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:34.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hanseisenkyuukoujitakuiki.html">反省線急行自宅行き</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:66.0%;--f:66.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/himitsunokisu.html">秘密のキス</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:66.0%;--f:74.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/heijitsunoburuusu.html">平日のブルース</a></td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:30.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/awatohitsuji.html">泡と羊</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:66.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/fish.html">fish</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:34.0%;--c:68.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/liar.html">Liar</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:68.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/aiamunottoinafu.html">アイアムノットイナフ</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:68.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/daijinakoto.html">だいじなこと</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:68.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/berubettonoshi.html">ベルベットの詩</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:30.0%;--c:68.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hanataba.html">花束</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A2）</td><td class="note">hiC（C5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:18.0%;--c:68.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/haruwoutanishite.html">春を歌にして</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:20.0%;--c:68.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/egao-back-number.html">笑顔</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:68.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hantoumeiningen.html">半透明人間</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:68.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/futsuitakimochi.html">浮ついた気持ち</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:68.0%;--f:76.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/kazenotsuyoinichi.html">風の強い日</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:24.0%;--c:68.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/bokuhakunnokotogasukidakedokunhabokuwobetsunisukijanaimitai.html">僕は君の事が好きだけど君は僕を別に好きじゃないみたい</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:68.0%;--f:68.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/atonouta.html">あとのうた</a></td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:70.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/hiroin.html">ヒロイン</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:28.0%;--c:70.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/takanenohanakosan.html">高嶺の花子さん</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiD（D5）</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:70.0%;--f:76.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/tenonaruhouhe.html">手の鳴る方へ</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:36.0%;--c:70.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/shinjayomoumokudeare.html">信者よ盲目であれ</a></td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:70.0%;--f:70.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/fallman.html">fallman</a></td><td class="note">hiC（C5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:26.0%;--c:72.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/tender.html">tender</a></td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:24.0%;--c:72.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/then.html">then</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:38.0%;--c:72.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/omaesan.html">おまえさん</a></td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:32.0%;--c:72.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 <tr><td><a href="/song/aoiharu-back-number.html">青い春</a></td><td class="note">hiC（C5）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="--l:22.0%;--c:72.0%;--f:72.0%" role="img" aria-label="音域の棒グラフ"></div></td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
