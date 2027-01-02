@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Moonthief</td><td class="note">mid2E（E4）</td><td class="note">lowF#（F#2）</td><td class="note">mid2F#（F#4）</td></tr>
-<tr><td>化け猫</td><td class="note">mid2F（F4）</td><td class="note">lowG#（G#2）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>悪魔の踊り方</td><td class="note">mid2F#（F#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
-<tr><td>人間みたいね</td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>PINK</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>火種</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>あなたのことをおしえて</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>ずうっといっしょ!</td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>なくしもの</td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>私が明日死ぬなら</td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>スカー</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>ラブソング feat. Eve</td><td class="note">hiA#（A#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>聖者の行進</td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>青のすみか</td><td class="note">hiA#（A#4）</td><td class="note">lowG#（G#2）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/moonthief.html">Moonthief</a></td><td class="note">mid2E（E4）</td><td class="note">lowF#（F#2）</td><td class="note">mid2F#（F#4）</td></tr>
+<tr><td><a href="/song/bakeneko.html">化け猫</a></td><td class="note">mid2F（F4）</td><td class="note">lowG#（G#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/akumanoodorihou.html">悪魔の踊り方</a></td><td class="note">mid2F#（F#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ningenmitaine.html">人間みたいね</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/pink.html">PINK</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/hidane.html">火種</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/anatanokotowooshiete.html">あなたのことをおしえて</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/zuuttoissho.html">ずうっといっしょ!</a></td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nakushimono.html">なくしもの</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/watashigaashitashinunara.html">私が明日死ぬなら</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/sukaa.html">スカー</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/rabusongu-feat-eve.html">ラブソング feat. Eve</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/seijanokoushin-kitanitatsuya.html">聖者の行進</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aonosumika.html">青のすみか</a></td><td class="note">hiA#（A#4）</td><td class="note">lowG#（G#2）</td><td class="note">hiC#（C#5）</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>きっとこの命に意味は無かった</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/kittokonoinochiniimihanakatta.html">きっとこの命に意味は無かった</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">キタニタツヤの曲を自分の音域で歌えるか調べる</a>

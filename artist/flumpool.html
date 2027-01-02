@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,21 +91,21 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>流れ星</td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>two of us</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>残像</td><td class="note">mid2G（G4）</td><td class="note">lowG（G2）</td><td class="note">—</td></tr>
-<tr><td>夜は眠れるかい?</td><td class="note">mid2G（G4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>強く儚く</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>君に届け</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>MW ～Dear Mr. &amp; Ms. ピカレスク～</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>reboot～あきらめない詩～</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>花になれ</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>春風</td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>証</td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>星に願いを</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>Over the rain～ひかりの橋～</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>どんな未来にも愛はある</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>大切なものは君以外に見当たらなくて</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/nagareboshi.html">流れ星</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/two-of-us.html">two of us</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/zanzou.html">残像</a></td><td class="note">mid2G（G4）</td><td class="note">lowG（G2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yoruhanemurerukai.html">夜は眠れるかい?</a></td><td class="note">mid2G（G4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/tsuyokubouku.html">強く儚く</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kunnitodoke.html">君に届け</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/mw-dear-mr-and-ms-pikaresuku.html">MW ～Dear Mr. &amp; Ms. ピカレスク～</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/reboot-akiramenaishi.html">reboot～あきらめない詩～</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hananinare.html">花になれ</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/harukaze-flumpool.html">春風</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shou-flumpool.html">証</a></td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/hoshininegaiwo.html">星に願いを</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/over-flumpool.html">Over the rain～ひかりの橋～</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/donnamirainimoaihaaru.html">どんな未来にも愛はある</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/taisetsunamonohakimiigainimiataranakute.html">大切なものは君以外に見当たらなくて</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiA#（A#4）</td></tr>
 </tbody>
 </table>
 

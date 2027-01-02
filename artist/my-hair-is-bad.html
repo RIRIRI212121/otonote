@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>いつか結婚しても</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>元彼氏として</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>最愛の果て</td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>綾</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>運命</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>幻</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>告白</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>真赤</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>虜</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>恋人ができたんだ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>ドラマみたいだ</td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>歓声をさがして</td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>卒業</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>味方</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/itsukakekkonshitemo.html">いつか結婚しても</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/motokareshitoshite.html">元彼氏として</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/saiainohate.html">最愛の果て</a></td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aya.html">綾</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/unmei-my-hair-is-bad.html">運命</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/maboroshi.html">幻</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kokuhaku-my-hair-is-bad.html">告白</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/makka.html">真赤</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/toriko-my-hair-is-bad.html">虜</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/koibitogadekitanda.html">恋人ができたんだ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/doramamitaida.html">ドラマみたいだ</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kanseiwosagashite.html">歓声をさがして</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sotsugyou-my-hair-is-bad.html">卒業</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mikata.html">味方</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>元彼女として</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/motokanotoshite.html">元彼女として</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">My Hair is Badの曲を自分の音域で歌えるか調べる</a>

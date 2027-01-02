@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Magnetic</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>NOT CUTE ANYMORE</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>Lucky Girl Syndrome</td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>Cherish (My Love)</td><td class="note">hiB（B4）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
-<tr><td>Midnight Fiction</td><td class="note">hiB（B4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>jellyous</td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>You're Under Arrest</td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>借りてきた猫 (Do the Dance)</td><td class="note">hiC#（C#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Almond Chocolate</td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>Tick-Tack</td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>時よ止まれ</td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>It's Me</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Sunday Morning</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/magnetic.html">Magnetic</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/not-cute-anymore.html">NOT CUTE ANYMORE</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/lucky-girl-syndrome.html">Lucky Girl Syndrome</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/cherish-my-love.html">Cherish (My Love)</a></td><td class="note">hiB（B4）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/midnight-fiction.html">Midnight Fiction</a></td><td class="note">hiB（B4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/jellyous.html">jellyous</a></td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/you-re-under-arrest.html">You're Under Arrest</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/karitekitaneko.html">借りてきた猫 (Do the Dance)</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/almond-chocolate.html">Almond Chocolate</a></td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tick-tack.html">Tick-Tack</a></td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tokiyotomare.html">時よ止まれ</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/it-s-me.html">It's Me</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sunday-morning.html">Sunday Morning</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">hiF（F5）</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>I'll Like You</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>My World</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/i-ll-like-you.html">I'll Like You</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/my-world.html">My World</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">ILLITの曲を自分の音域で歌えるか調べる</a>

@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,26 +91,26 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>たりないふたり</td><td class="note">mid2E（E4）</td><td class="note">lowG（G2）</td><td class="note">—</td></tr>
-<tr><td>中学22年生</td><td class="note">mid2E（E4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>二度寝</td><td class="note">mid2E（E4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>友人A</td><td class="note">mid2E（E4）</td><td class="note">lowF（F2）</td><td class="note">—</td></tr>
-<tr><td>Mirage</td><td class="note">mid2F（F4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>合法的トビ方ノススメ</td><td class="note">mid2F（F4）</td><td class="note">mid1C（C3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>Bling-Bang-Bang-Born</td><td class="note">mid2F#（F#4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>よふかしのうた</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>オトノケ</td><td class="note">mid2G（G4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>かつて天才だった俺たちへ</td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>doppelgänger</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>2way nice guy</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>サントラ</td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>のびしろ</td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>パッと咲いて散って灰に</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>阿婆擦れ</td><td class="note">hiA（A4）</td><td class="note">lowF（F2）</td><td class="note">—</td></tr>
-<tr><td>堕天</td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>助演男優賞</td><td class="note">hiB（B4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>ばかまじめ</td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>ビリケン</td><td class="note">hiC#（C#5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tarinaifutari.html">たりないふたり</a></td><td class="note">mid2E（E4）</td><td class="note">lowG（G2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/chuugaku22nensei.html">中学22年生</a></td><td class="note">mid2E（E4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nidone.html">二度寝</a></td><td class="note">mid2E（E4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yuujina.html">友人A</a></td><td class="note">mid2E（E4）</td><td class="note">lowF（F2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mirage.html">Mirage</a></td><td class="note">mid2F（F4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/gouhoutekitobihounosusume.html">合法的トビ方ノススメ</a></td><td class="note">mid2F（F4）</td><td class="note">mid1C（C3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/bling-bang-bang-born.html">Bling-Bang-Bang-Born</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yofukashinouta.html">よふかしのうた</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/otonoke.html">オトノケ</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/katsutetensaidattaoretachihe.html">かつて天才だった俺たちへ</a></td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/doppelg-nger.html">doppelgänger</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/2way-nice-guy.html">2way nice guy</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/santora-creepy-nuts.html">サントラ</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/nobishiro.html">のびしろ</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/pattosaitechittehaini.html">パッと咲いて散って灰に</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/abaasure.html">阿婆擦れ</a></td><td class="note">hiA（A4）</td><td class="note">lowF（F2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/daten.html">堕天</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/joendanyuushou.html">助演男優賞</a></td><td class="note">hiB（B4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/bakamajime.html">ばかまじめ</a></td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/biriken.html">ビリケン</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

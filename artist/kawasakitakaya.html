@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,28 +91,28 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>ぬくもり</td><td class="note">mid2F（F4）</td><td class="note">mid1F（F3）</td><td class="note">mid2F（F4）</td></tr>
-<tr><td>僕と僕</td><td class="note">mid2F（F4）</td><td class="note">mid1D#（D#3）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>君の為のキミノウタ</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>曖昧Blue</td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>エンドロール</td><td class="note">mid2G（G4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>愛心</td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>魔法の絨毯</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>カレンダー</td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>サクラウサギ</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>サクラウサギ</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>大切な人</td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Answer</td><td class="note">hiC（C5）</td><td class="note">lowG（G2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nukumori.html">ぬくもり</a></td><td class="note">mid2F（F4）</td><td class="note">mid1F（F3）</td><td class="note">mid2F（F4）</td></tr>
+<tr><td><a href="/song/bokutoboku.html">僕と僕</a></td><td class="note">mid2F（F4）</td><td class="note">mid1D#（D#3）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/kunnotamenokiminouta.html">君の為のキミノウタ</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aimaiblue.html">曖昧Blue</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/endorooru.html">エンドロール</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aishin.html">愛心</a></td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mahounojuutan.html">魔法の絨毯</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/karendaa.html">カレンダー</a></td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sakurausagi-kawasakitakaya.html">サクラウサギ</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/sakurausagi-kawasakitakaya-2.html">サクラウサギ</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/taisetsunanin.html">大切な人</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/answer.html">Answer</a></td><td class="note">hiC（C5）</td><td class="note">lowG（G2）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>4.11</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>I believe in you</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>ほろ酔いラブソング</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>愛の歌</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/4-11.html">4.11</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/i-believe-in-you.html">I believe in you</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/horoyoirabusongu.html">ほろ酔いラブソング</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/ainouta-kawasakitakaya.html">愛の歌</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">川崎鷹也の曲を自分の音域で歌えるか調べる</a>

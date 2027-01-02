@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,21 +91,21 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>幸せのものさし</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>いのちの歌</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>カムフラージュ</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>駅</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>家に帰ろう (マイ・スイート・ホーム)</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>告白</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>純愛ラプソディ</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>人生の扉</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>不思議なピーチパイ</td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>毎日がスペシャル</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>September</td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>元気を出して</td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>今夜はHearty Party</td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">mid2G（G4）</td></tr>
-<tr><td>シングル・アゲイン</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>プラスティック・ラブ</td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shiawasenomonosashi.html">幸せのものさし</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/inochinouta.html">いのちの歌</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kamufuraaju.html">カムフラージュ</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/eki.html">駅</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ienikaerou.html">家に帰ろう (マイ・スイート・ホーム)</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kokuhaku-takeuchimariya.html">告白</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/junairapusodi.html">純愛ラプソディ</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/jinseinotobira.html">人生の扉</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/fushiginapiichipai.html">不思議なピーチパイ</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/mainichigasupesharu.html">毎日がスペシャル</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/september-takeuchimariya.html">September</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/genkiwodashite.html">元気を出して</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/konyahahearty.html">今夜はHearty Party</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">mid2G（G4）</td></tr>
+<tr><td><a href="/song/shinguru-agein.html">シングル・アゲイン</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/purasutikku-rabu.html">プラスティック・ラブ</a></td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

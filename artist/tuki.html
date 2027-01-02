@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,22 +91,22 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>一輪花</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>ギルティ</td><td class="note">hiB（B4）</td><td class="note">mid1F（F3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>シーソー</td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>ひゅるりらぱっぱ</td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>マルボロ</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>月面着陸計画</td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>純恋愛のインゴット</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>騙シ愛</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>アイモライモ</td><td class="note">hiC（C5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>サクラキミワタシ</td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>愛の賞味期限</td><td class="note">hiC（C5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>孤独の鯨</td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>最低界隈</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>星街の駅で</td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>地獄恋文</td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>晩餐歌</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/ichirinhana.html">一輪花</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/giruti.html">ギルティ</a></td><td class="note">hiB（B4）</td><td class="note">mid1F（F3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/shiisoo.html">シーソー</a></td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/hyururirapappa.html">ひゅるりらぱっぱ</a></td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/maruboro.html">マルボロ</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/getsumenchakurikukeikaku.html">月面着陸計画</a></td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/junrenainoingotto.html">純恋愛のインゴット</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/henshiai.html">騙シ愛</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/aimoraimo.html">アイモライモ</a></td><td class="note">hiC（C5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/sakurakimiwatashi.html">サクラキミワタシ</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/ainoshoumikigen.html">愛の賞味期限</a></td><td class="note">hiC（C5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/kodokunokujira.html">孤独の鯨</a></td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/saiteikaiwai.html">最低界隈</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hoshimachinoekide.html">星街の駅で</a></td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/jigokukoibumi.html">地獄恋文</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/bansanuta.html">晩餐歌</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiF#（F#5）</td></tr>
 </tbody>
 </table>
 

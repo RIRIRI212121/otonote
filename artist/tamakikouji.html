@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,28 +91,28 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>田園</td><td class="note">mid2E（E4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>MR.LONELY</td><td class="note">mid2F（F4）</td><td class="note">lowG（G2）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>いつの日も</td><td class="note">mid2F（F4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>サーチライト</td><td class="note">mid2F（F4）</td><td class="note">lowG（G2）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>ファンファーレ</td><td class="note">mid2F（F4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>氷点</td><td class="note">mid2F（F4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>プレゼント</td><td class="note">mid2F#（F#4）</td><td class="note">mid1F（F3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>メロディー</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">mid2F#（F#4）</td></tr>
-<tr><td>行かないで</td><td class="note">mid2F#（F#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>コール</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>純情</td><td class="note">mid2G（G4）</td><td class="note">lowF（F2）</td><td class="note">—</td></tr>
-<tr><td>キ・ツ・イ</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>しあわせのランプ</td><td class="note">hiA（A4）</td><td class="note">lowF#（F#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/denen.html">田園</a></td><td class="note">mid2E（E4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mr-lonely.html">MR.LONELY</a></td><td class="note">mid2F（F4）</td><td class="note">lowG（G2）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/itsunonichimo.html">いつの日も</a></td><td class="note">mid2F（F4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/saachiraito.html">サーチライト</a></td><td class="note">mid2F（F4）</td><td class="note">lowG（G2）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/fanfaare-tamakikouji.html">ファンファーレ</a></td><td class="note">mid2F（F4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hyouten.html">氷点</a></td><td class="note">mid2F（F4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/purezento-tamakikouji.html">プレゼント</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1F（F3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/merodii.html">メロディー</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">mid2F#（F#4）</td></tr>
+<tr><td><a href="/song/ikanaide.html">行かないで</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/kooru.html">コール</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/junjou.html">純情</a></td><td class="note">mid2G（G4）</td><td class="note">lowF（F2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ki-tsu-i.html">キ・ツ・イ</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/shiawasenoranpu.html">しあわせのランプ</a></td><td class="note">hiA（A4）</td><td class="note">lowF#（F#2）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>JUNK LAND</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>ルーキー</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>愛なんだ</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/junk-land.html">JUNK LAND</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/ruukii-tamakikouji.html">ルーキー</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/ainanda.html">愛なんだ</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">玉置浩二の曲を自分の音域で歌えるか調べる</a>

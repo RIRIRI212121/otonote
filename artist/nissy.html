@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>NA</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>トリコ</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>まだ君は知らない MY PRETTIEST GIRL</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>ワガママ</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>愛tears</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>花cherie</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>Don't let me go</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>DANCE DANCE DANCE</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>Sugar</td><td class="note">hiB（B4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
-<tr><td>恋す肌</td><td class="note">hiB（B4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>GIFT</td><td class="note">hiC（C5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>I Need You</td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>WISH</td><td class="note">hiC（C5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>君に触れた時から</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/na.html">NA</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/toriko-nissy.html">トリコ</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/madakunhashiranai.html">まだ君は知らない MY PRETTIEST GIRL</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/wagamama.html">ワガママ</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/aitears.html">愛tears</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hanacherie.html">花cherie</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/don-t-let-me-go.html">Don't let me go</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/dance-dance-dance.html">DANCE DANCE DANCE</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sugar-nissy.html">Sugar</a></td><td class="note">hiB（B4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/koisuhada.html">恋す肌</a></td><td class="note">hiB（B4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/gift-nissy.html">GIFT</a></td><td class="note">hiC（C5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/i-need-you.html">I Need You</a></td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/wish-nissy.html">WISH</a></td><td class="note">hiC（C5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kunnifuretatokikara.html">君に触れた時から</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>どうしようか？</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/doushiyouka.html">どうしようか？</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">Nissyの曲を自分の音域で歌えるか調べる</a>

@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,22 +91,22 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>ふりむいて抱きしめて</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>もっと強く抱きしめたなら</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>愛を語るより口づけをかわそう</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>時の扉</td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>Jumpin' Jack Boy</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>Same Side</td><td class="note">hiA（A4）</td><td class="note">lowG（G2）</td><td class="note">—</td></tr>
-<tr><td>Secret Night～It's My Treat～</td><td class="note">hiA（A4）</td><td class="note">lowG（G2）</td><td class="note">—</td></tr>
-<tr><td>WORST CRIME～About a rock star who was a swindler～</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>このまま君だけを奪い去りたい</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>寂しさは秋の色</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>世界が終るまでは…</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>錆びついたマシンガンで今を撃ち抜こう</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>大胆</td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>明日もし君が壊れても</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>恋せよ乙女</td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>真っ赤なLip</td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/furimuitedakishimete.html">ふりむいて抱きしめて</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mottotsuyokudakishimetanara.html">もっと強く抱きしめたなら</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aiwokataruyorikuchizukewokawasou.html">愛を語るより口づけをかわそう</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tokinotobira.html">時の扉</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/jumpin-jack-boy.html">Jumpin' Jack Boy</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/same-side.html">Same Side</a></td><td class="note">hiA（A4）</td><td class="note">lowG（G2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/secret-night-it-s-my-treat.html">Secret Night～It's My Treat～</a></td><td class="note">hiA（A4）</td><td class="note">lowG（G2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/worst-crime-about-a-rock-star-who-was-a-swindler.html">WORST CRIME～About a rock star who was a swindler～</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/konomamakundakewoubaisaritai.html">このまま君だけを奪い去りたい</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sabishisahaakinoiro.html">寂しさは秋の色</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sekaigaowarumadeha.html">世界が終るまでは…</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sabitsuitamashingandeimawouchinukou.html">錆びついたマシンガンで今を撃ち抜こう</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/daitan.html">大胆</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/ashitamoshikungakowaretemo.html">明日もし君が壊れても</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/koiseyootome.html">恋せよ乙女</a></td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/makkanalip.html">真っ赤なLip</a></td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

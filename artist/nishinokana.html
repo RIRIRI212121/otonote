@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>アイラブユー</td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>トリセツ</td><td class="note">hiB（B4）</td><td class="note">mid1A（A3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>No.1</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>好き</td><td class="note">hiC#（C#5）</td><td class="note">mid2C#（C#4）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>恋する気持ち</td><td class="note">hiC#（C#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>Bedtime Story</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Best Friend</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>Darling</td><td class="note">hiD（D5）</td><td class="note">mid2C（C4）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>Dear Bride</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Have a nice day</td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>このままで</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>もしも運命の人がいるのなら</td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>もっと…</td><td class="note">hiD（D5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>私たち</td><td class="note">hiD（D5）</td><td class="note">mid1B（B3）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>Dear…</td><td class="note">hiD#（D#5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>Distance</td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>Esperanza</td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>EYES ON YOU</td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>if</td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>あなたの好きなところ</td><td class="note">hiD#（D#5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
-<tr><td>たとえ どんなに…</td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>パッ</td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>涙色</td><td class="note">hiD#（D#5）</td><td class="note">mid2C（C4）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>Always</td><td class="note">hiE（E5）</td><td class="note">mid1B（B3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>GO FOR IT !!</td><td class="note">hiE（E5）</td><td class="note">mid2C（C4）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>遠くても feat.WISE</td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>会いたくて 会いたくて</td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>君って</td><td class="note">hiE（E5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>君に会いたくなるから</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Believe</td><td class="note">hiF（F5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/airabuyuu-nishinokana.html">アイラブユー</a></td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/torisetsu.html">トリセツ</a></td><td class="note">hiB（B4）</td><td class="note">mid1A（A3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/no-1-nishinokana.html">No.1</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/suki.html">好き</a></td><td class="note">hiC#（C#5）</td><td class="note">mid2C#（C#4）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/koisurukimochi.html">恋する気持ち</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/bedtime-story.html">Bedtime Story</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/best-friend.html">Best Friend</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/darling.html">Darling</a></td><td class="note">hiD（D5）</td><td class="note">mid2C（C4）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/dear-bride.html">Dear Bride</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/have-a-nice-day-nishinokana.html">Have a nice day</a></td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/konomamade.html">このままで</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/moshimounmeinoningairunonara.html">もしも運命の人がいるのなら</a></td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/motto-nishinokana.html">もっと…</a></td><td class="note">hiD（D5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/watashitachi.html">私たち</a></td><td class="note">hiD（D5）</td><td class="note">mid1B（B3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/dear.html">Dear…</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/distance.html">Distance</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/esperanza.html">Esperanza</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/eyes-on-you.html">EYES ON YOU</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/if.html">if</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/anatanosukinatokoro.html">あなたの好きなところ</a></td><td class="note">hiD#（D#5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tatoe-donnani.html">たとえ どんなに…</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/pa.html">パッ</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/namidairo.html">涙色</a></td><td class="note">hiD#（D#5）</td><td class="note">mid2C（C4）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/always-nishinokana.html">Always</a></td><td class="note">hiE（E5）</td><td class="note">mid1B（B3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/go-for-it.html">GO FOR IT !!</a></td><td class="note">hiE（E5）</td><td class="note">mid2C（C4）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/tookutemo.html">遠くても feat.WISE</a></td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aitakute-nishinokana.html">会いたくて 会いたくて</a></td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kuntte.html">君って</a></td><td class="note">hiE（E5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/kunniaitakunarukara.html">君に会いたくなるから</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/believe-nishinokana.html">Believe</a></td><td class="note">hiF（F5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiF（F5）</td></tr>
 </tbody>
 </table>
 

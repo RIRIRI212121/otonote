@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,42 +91,42 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>姿</td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>マリーゴールド</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>愛を知るまでは</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>私に彼氏ができない理由</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>恋をしたから</td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>さよならの今日に</td><td class="note">hiC（C5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>ら、のはなし</td><td class="note">hiC（C5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>貴方解剖純愛歌 ～死ね～</td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>桜が降る夜は</td><td class="note">hiC（C5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>双葉</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>満月の夜なら</td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>GOOD NIGHT BABY</td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>スケッチ</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>ハルノヒ</td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>ふたりの世界</td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>愛を伝えたいだとか</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>生きていたんだよな</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>裸の心</td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>3636</td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>ラッキーカラー</td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>愛の花</td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>会いに行くのに</td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>空の青さを知る人よ</td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>君はロックを聴かない</td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>今夜このまま</td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>真夏の夜の匂いがする</td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>ハート</td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>さながらロンリー</td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/sugata.html">姿</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/mariigoorudo.html">マリーゴールド</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aiwoshirumadeha.html">愛を知るまでは</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/watashinikareshigadekinairiyuu.html">私に彼氏ができない理由</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/koiwoshitakara.html">恋をしたから</a></td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/sayonaranokyouni.html">さよならの今日に</a></td><td class="note">hiC（C5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ra-nohanashi.html">ら、のはなし</a></td><td class="note">hiC（C5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/anatakaiboujunaiuta.html">貴方解剖純愛歌 ～死ね～</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/sakuragafuruyoruha.html">桜が降る夜は</a></td><td class="note">hiC（C5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/futaba.html">双葉</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mangetsunoyorunara.html">満月の夜なら</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/good-night-baby.html">GOOD NIGHT BABY</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sukecchi.html">スケッチ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/harunohi.html">ハルノヒ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/futarinosekai.html">ふたりの世界</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aiwotsutaetaidatoka.html">愛を伝えたいだとか</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/ikiteitandayona.html">生きていたんだよな</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hadakanokokoro.html">裸の心</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/3636.html">3636</a></td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/rakkiikaraa.html">ラッキーカラー</a></td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/ainohana.html">愛の花</a></td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/ainiikunoni.html">会いに行くのに</a></td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/soranoaosawoshiruhitoyo.html">空の青さを知る人よ</a></td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kunharokkuwokikanai.html">君はロックを聴かない</a></td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/konyakonomama.html">今夜このまま</a></td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/manatsunoyorunonioigasuru.html">真夏の夜の匂いがする</a></td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/haato-aimyon.html">ハート</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sanagararonrii.html">さながらロンリー</a></td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">hiG（G5）</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>ビーナスベルト</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>幸せになりたい</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/biinasuberuto.html">ビーナスベルト</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/shiawaseninaritai.html">幸せになりたい</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">あいみょんの曲を自分の音域で歌えるか調べる</a>

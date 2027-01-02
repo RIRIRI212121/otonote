@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,21 +91,21 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>らしさ</td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>ありがとう</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>主人公</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>証明</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>突破口</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>秘密</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>美しい日</td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>名前を呼ぶよ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>アイラヴユー</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>グラデーション</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>人として</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>青い春</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>予感</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>儚くない</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>ひたむき</td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/rashisa-super-beaver.html">らしさ</a></td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/arigatou-super-beaver.html">ありがとう</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shujinkou.html">主人公</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shoumei.html">証明</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/toppakou.html">突破口</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/himitsu.html">秘密</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/utsukushiinichi.html">美しい日</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/namaewoyobuyo.html">名前を呼ぶよ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/airavuyuu.html">アイラヴユー</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/guradeeshon.html">グラデーション</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nintoshite.html">人として</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aoiharu-super-beaver.html">青い春</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yokan.html">予感</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/boukunai.html">儚くない</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hitamuki.html">ひたむき</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

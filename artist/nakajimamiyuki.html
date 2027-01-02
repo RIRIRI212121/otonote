@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>孤独の肖像</td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>with</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>アザミ嬢のララバイ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>あした</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>ファイト！</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>りばいばる</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>Maybe</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>おもいで河</td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>ひとり上手</td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>ヘッドライト・テールライト</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>やまねこ</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>悪女</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>横恋慕</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>誘惑</td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>わかれうた</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>糸</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>時代</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>誕生</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>地上の星</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>旅人のうた</td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>たかが愛</td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>銀の龍の背に乗って</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>空と君のあいだに</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>最後の女神</td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>浅い眠り</td><td class="note">hiB（B4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>麦の唄</td><td class="note">hiB（B4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>慕情</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>涙 -Made in tears-</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>瞬きもせず</td><td class="note">hiC（C5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>命の別名</td><td class="note">hiC（C5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kodokunoshouzou.html">孤独の肖像</a></td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/with.html">with</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/azamijounorarabai.html">アザミ嬢のララバイ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ashita.html">あした</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/faito.html">ファイト！</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ribaibaru.html">りばいばる</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/maybe.html">Maybe</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/omoidekawa.html">おもいで河</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hitorijouzu.html">ひとり上手</a></td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/heddoraito-teeruraito.html">ヘッドライト・テールライト</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yamaneko.html">やまねこ</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/akujo.html">悪女</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yokorenbo.html">横恋慕</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yuuwaku.html">誘惑</a></td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/wakareuta.html">わかれうた</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ito-nakajimamiyuki.html">糸</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/jidai-nakajimamiyuki.html">時代</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tanjou.html">誕生</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/chijounohoshi.html">地上の星</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tabibitonouta.html">旅人のうた</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/takagaai.html">たかが愛</a></td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ginnoryuunoseninotte.html">銀の龍の背に乗って</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/soratokunnoaidani.html">空と君のあいだに</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/saigonomegami.html">最後の女神</a></td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/asainemuri.html">浅い眠り</a></td><td class="note">hiB（B4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/muginouta.html">麦の唄</a></td><td class="note">hiB（B4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/bojou.html">慕情</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/namida-nakajimamiyuki.html">涙 -Made in tears-</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/matatakimosezu.html">瞬きもせず</a></td><td class="note">hiC（C5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/inochinobetsumei.html">命の別名</a></td><td class="note">hiC（C5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

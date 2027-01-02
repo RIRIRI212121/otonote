@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>vivi</td><td class="note">mid2F（F4）</td><td class="note">mid1A（A2）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>パプリカ</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>メランコリーキッチン</td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>MAD HEAD LOVE</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>Plazma</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>ゴーゴー幽霊船</td><td class="note">mid2G（G4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>さよーならまたいつか！</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>メトロノーム</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>死神</td><td class="note">mid2G（G4）</td><td class="note">lowG（G2）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>Lemon</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>アイネクライネ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>ピースサイン</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>烏</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>感電</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>春雷</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>夜鷹</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>BOW AND ARROW</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>Flamingo</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>IRIS OUT</td><td class="note">hiA（A4）</td><td class="note">lowG#（G#2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>LADY</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>M八七</td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>Pale Blue</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>海の幽霊</td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>灰色と青 (+菅田将暉)</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>KICK BACK</td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>LOSER</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>orion</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>馬と鹿</td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>がらくた</td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>1991</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/vivi.html">vivi</a></td><td class="note">mid2F（F4）</td><td class="note">mid1A（A2）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/papurika-yonezukenshi.html">パプリカ</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/merankoriikicchin.html">メランコリーキッチン</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/mad-head-love.html">MAD HEAD LOVE</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/plazma.html">Plazma</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/googooyuureisen.html">ゴーゴー幽霊船</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/sayoonaramataitsuka.html">さよーならまたいつか！</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/metoronoomu.html">メトロノーム</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/shinigami.html">死神</a></td><td class="note">mid2G（G4）</td><td class="note">lowG（G2）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/lemon.html">Lemon</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/ainekuraine.html">アイネクライネ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/piisusain.html">ピースサイン</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/karasu.html">烏</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/kanden.html">感電</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/shunrai.html">春雷</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yotaka.html">夜鷹</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/bow-and-arrow.html">BOW AND ARROW</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/flamingo.html">Flamingo</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/iris-out.html">IRIS OUT</a></td><td class="note">hiA（A4）</td><td class="note">lowG#（G#2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/lady.html">LADY</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/mhachishichi.html">M八七</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/pale-blue.html">Pale Blue</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/uminoyuurei.html">海の幽霊</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/haiirotoao.html">灰色と青 (+菅田将暉)</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/kick-back.html">KICK BACK</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/loser.html">LOSER</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/orion-yonezukenshi.html">orion</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/umatoshika.html">馬と鹿</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/garakuta.html">がらくた</a></td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/1991.html">1991</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
 </tbody>
 </table>
 

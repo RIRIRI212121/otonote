@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,26 +91,26 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Change</td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Clock Strikes</td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>Wasted Nights</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>キミシダイ列車</td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>Deeper Deeper</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>Re:make</td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>Stand Out Fit In</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>欲望に満ちた青年団</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>Renegades</td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>The Beginning</td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>じぶんROCK</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>Heartache</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>Mighty Long Fall</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>Taking Off</td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>Wherever you are</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>Nobody's Home</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>We are</td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>アンサイズニア</td><td class="note">hiD（D5）</td><td class="note">mid1C（C3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>C.h.a.o.s.m.y.t.h.</td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>完全感覚Dreamer</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/change.html">Change</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/clock-strikes.html">Clock Strikes</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/wasted-nights.html">Wasted Nights</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/kimishidairessha.html">キミシダイ列車</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/deeper-deeper.html">Deeper Deeper</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/re-make.html">Re:make</a></td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/stand-out-fit-in.html">Stand Out Fit In</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/yokubounimichitaseinendan.html">欲望に満ちた青年団</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/renegades.html">Renegades</a></td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/the-beginning.html">The Beginning</a></td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/jibunrock.html">じぶんROCK</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/heartache.html">Heartache</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/mighty-long-fall.html">Mighty Long Fall</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/taking-off.html">Taking Off</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/wherever-you-are.html">Wherever you are</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nobody-s-home.html">Nobody's Home</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/we-are-one-ok-rock.html">We are</a></td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ansaizunia.html">アンサイズニア</a></td><td class="note">hiD（D5）</td><td class="note">mid1C（C3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/c-h-a-o-s-m-y-t-h.html">C.h.a.o.s.m.y.t.h.</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kanzenkankakudreamer.html">完全感覚Dreamer</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

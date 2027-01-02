@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// アーティスト別SEOページ＋季節特集ページ＋sitemap.xml を生成する。
+// アーティスト別SEOページ＋曲別SEOページ＋季節特集ページ＋sitemap.xml を生成する。
 //
 // 生成物:
 //   artist/index.html        アーティスト一覧
 //   artist/<slug>.html       アーティスト別 音域・最高音ページ（全収録アーティスト）
+//   song/<slug>.html         曲別 最高音・音域ページ（全収録曲）
 //   season/sotsugyo.html     卒業・送別会で歌える曲 特集
 //   js/artist-slugs.js       アーティスト名→slug対応表（アプリ内リンク用）
 //   sitemap.xml              上記全ページ入りで再生成
@@ -25,8 +26,10 @@ global.window = {};
 require(path.join(ROOT, "js/data.js"));
 require(path.join(ROOT, "js/data-researched.js"));
 require(path.join(ROOT, "js/artist-readings.js"));
+require(path.join(ROOT, "js/title-readings.js"));
 const songs = [...(window.OTO_SONGS || []), ...(window.OTO_SONGS_RESEARCHED || [])];
 const readings = window.OTO_ARTIST_READINGS || {};
+const titleReadings = window.OTO_TITLE_READINGS || {};
 
 // ---- 音名表記（js/logic.js の karaokeName と同じ規則） ----
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
@@ -118,6 +121,29 @@ function kanaToRomaji(s) {
   }
   return out;
 }
+function slugifyText(candidates, fallback) {
+  for (const cand of candidates) {
+    if (!cand) continue;
+    const slug = kanaToRomaji(cand)
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .replace(/-{2,}/g, "-")
+      .slice(0, 80)
+      .replace(/-+$/g, "");
+    if (slug) return slug;
+  }
+  return fallback;
+}
+function slugifySongTitle(song) {
+  // 英語表記は曲名そのものから。日本語表記は読みから（無ければ曲名自体＝かな表記）。
+  const candidates = [];
+  if (/^[\x20-\x7e]+$/.test(song.title)) candidates.push(song.title);
+  if (titleReadings[song.title]) candidates.push(...titleReadings[song.title].split(/\s+/));
+  candidates.push(song.title);
+  return slugifyText(candidates, "song");
+}
 function slugifyArtist(name) {
   // 英語表記は名前そのものから（back number -> back-number）。
   // 日本語表記は読みから。読みの先頭が漢字等の場合は次の候補・名前自体を試す。
@@ -192,6 +218,11 @@ const CSS = `
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -247,7 +278,9 @@ ${body}
 function songRows(list, showArtist) {
   return list.map((s) => {
     const noRange = s.chestHigh == null;
-    const title = showArtist ? `${esc(s.title)}<br><small>${esc(s.artist)}</small>` : esc(s.title);
+    const slug = songSlugOf.get(s);
+    const titleLink = slug ? `<a href="/song/${slug}.html">${esc(s.title)}</a>` : esc(s.title);
+    const title = showArtist ? `${titleLink}<br><small>${esc(s.artist)}</small>` : titleLink;
     if (noRange) {
       return `<tr class="norange"><td>${title}</td><td colspan="3">音域データなし（検索専用）</td></tr>`;
     }
@@ -289,6 +322,32 @@ for (const name of artists) {
   slugOf.set(name, slug);
 }
 
+// ---- 曲別slug ----
+// 曲名の読みローマ字を基本にし、同名曲（同じslugになる曲が複数）は
+// 全てアーティスト名slugを付けて区別する。それでも衝突する場合は -2, -3。
+const songSlugOf = new Map();
+{
+  const baseOf = new Map();
+  const baseCount = new Map();
+  for (const s of songs) {
+    const base = slugifySongTitle(s);
+    baseOf.set(s, base);
+    baseCount.set(base, (baseCount.get(base) || 0) + 1);
+  }
+  const usedSongSlugs = new Set();
+  for (const s of songs) {
+    let slug = baseOf.get(s);
+    if (baseCount.get(slug) > 1) slug = slug + "-" + slugOf.get(s.artist);
+    if (usedSongSlugs.has(slug)) {
+      let n = 2;
+      while (usedSongSlugs.has(slug + "-" + n)) n++;
+      slug = slug + "-" + n;
+    }
+    usedSongSlugs.add(slug);
+    songSlugOf.set(s, slug);
+  }
+}
+
 // アプリ内（アーティスト絞り込み時の音域カード）からSEOページへリンクするための対応表。
 // slug生成はこのスクリプトが唯一の正で、アプリ側はこの表を引くだけにする。
 const slugMap = {};
@@ -301,6 +360,9 @@ fs.writeFileSync(
 
 fs.mkdirSync(path.join(ROOT, "artist"), { recursive: true });
 fs.mkdirSync(path.join(ROOT, "season"), { recursive: true });
+// 曲別ページは件数が多いので、古い生成物を残さないよう毎回作り直す
+fs.rmSync(path.join(ROOT, "song"), { recursive: true, force: true });
+fs.mkdirSync(path.join(ROOT, "song"), { recursive: true });
 
 const sitemapUrls = [
   { loc: SITE + "/", changefreq: "weekly", priority: "1.0" },
@@ -461,6 +523,71 @@ fs.writeFileSync(path.join(ROOT, "season", "sotsugyo.html"), pageHtml({
   body: seasonBody,
 }));
 
+
+// ---- 曲別ページ ----
+for (const s of songs) {
+  const slug = songSlugOf.get(s);
+  const canonical = `${SITE}/song/${slug}.html`;
+  const artistSlug = slugOf.get(s.artist);
+  const hasRange = s.chestHigh != null;
+
+  let summaryItems = "";
+  let descExtra = "";
+  let keyTable = "";
+  if (hasRange) {
+    summaryItems += `<li>地声最高音：${noteLabel(s.chestHigh)}</li>`;
+    if (s.chestLow != null) summaryItems += `<li>最低音：${noteLabel(s.chestLow)}</li>`;
+    summaryItems += `<li>裏声最高音：${s.falsettoHigh != null ? noteLabel(s.falsettoHigh) : "裏声なし／データなし"}</li>`;
+    descExtra = `地声最高音は${karaokeName(s.chestHigh)}（${scientificName(s.chestHigh)}）`;
+    if (s.chestLow != null) descExtra += `、最低音は${karaokeName(s.chestLow)}（${scientificName(s.chestLow)}）`;
+    descExtra += "。";
+    const keyRows = [-4, -3, -2, -1, 0, 1, 2].map((k) => {
+      const label = k === 0 ? "原曲キー" : (k > 0 ? "+" + k : String(k));
+      return `<tr${k === 0 ? ' style="font-weight:bold"' : ""}><td>${label}</td><td class="note">${noteLabel(s.chestHigh + k)}</td><td class="note">${s.chestLow != null ? noteLabel(s.chestLow + k) : "—"}</td></tr>`;
+    }).join("\n");
+    keyTable = `<h2>キー変更した場合の最高音・最低音</h2>
+<p class="lead">カラオケでキーを下げると、地声最高音は半音ずつ下がります。高音が苦手な場合は-2〜-4が目安です。</p>
+<table>
+<thead><tr><th>キー</th><th>地声最高音</th><th>最低音</th></tr></thead>
+<tbody>
+${keyRows}
+</tbody>
+</table>`;
+  } else {
+    summaryItems += `<li>この曲は音域データがまだ登録されていません（検索専用）。</li>`;
+    descExtra = "音域データは調査中です。";
+  }
+  if (s.releaseYear) summaryItems += `<li>リリース：${s.releaseYear}年</li>`;
+
+  const others = byArtist.get(s.artist)
+    .filter((o) => o !== s && o.chestHigh != null)
+    .sort((a, b) => a.chestHigh - b.chestHigh || a.title.localeCompare(b.title, "ja"))
+    .slice(0, 8);
+  const othersHtml = others.length ? `<h2>${esc(s.artist)}の他の曲（歌いやすい順）</h2>
+<ul class="related">
+${others.map((o) => `<li><a href="/song/${songSlugOf.get(o)}.html">${esc(o.title)}<br><small>地声最高音 ${noteLabel(o.chestHigh)}</small></a></li>`).join("\n")}
+</ul>
+<p><a href="/artist/${artistSlug}.html">${esc(s.artist)}の曲一覧・音域まとめを見る</a></p>` : `<p><a href="/artist/${artistSlug}.html">${esc(s.artist)}の曲一覧・音域まとめを見る</a></p>`;
+
+  const body = `
+<h1>「${esc(s.title)}」（${esc(s.artist)}）の最高音・音域</h1>
+<p class="lead">「${esc(s.title)}」は${esc(s.artist)}の曲です。${hasRange ? `地声最高音は${noteLabel(s.chestHigh)}${s.chestLow != null ? `、最低音は${noteLabel(s.chestLow)}` : ""}です。カラオケで原曲キーのまま歌えるか、キーをいくつ下げればいいかの目安にしてください。` : "この曲の音域データはまだ登録されていません。同じアーティストの他の曲の音域は下から確認できます。"}</p>
+<div class="summary"><ul>${summaryItems}</ul></div>
+${keyTable}
+${ctaHtml("自分の音域で歌えるか調べる")}
+${othersHtml}
+<p class="lead">オトノートでは、自分の音域を登録・測定すると、${songs.length.toLocaleString("ja-JP")}曲の中から「歌いやすい曲」「挑戦すれば歌える曲」とおすすめキーを提案します。</p>`;
+
+  const html = pageHtml({
+    title: `${s.title}（${s.artist}）最高音・音域 | オトノート`,
+    description: `「${s.title}」（${s.artist}）の音域まとめ。${descExtra}キー変更（-2等）した場合の最高音の目安も分かります。自分の音域で歌えるか無料で調べられます。`,
+    canonical,
+    body,
+  });
+  fs.writeFileSync(path.join(ROOT, "song", slug + ".html"), html);
+  sitemapUrls.push({ loc: canonical, changefreq: "monthly", priority: "0.5" });
+}
+
 // ---- sitemap.xml ----
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -475,6 +602,8 @@ ${sitemapUrls.map((u) => `  <url>
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap);
 
 console.log(`アーティストページ: ${artists.length}件 + 一覧1件`);
+console.log(`曲別ページ: ${songs.length}件（音域あり${songs.filter((s) => s.chestHigh != null).length} / なし${songs.filter((s) => s.chestHigh == null).length}）`);
+console.log("曲slug例: 水平線 ->", songSlugOf.get(songs.find((s) => s.title === "水平線" && s.artist === "back number")));
 console.log(`特集ページ: 卒業・送別会 ${pickFound.length}曲（音域あり${pickRange.length} / なし${pickNoRange.length}）`);
 console.log("低め5曲:", lowFive.map((s) => `${s.title}（${s.artist}）${karaokeName(s.chestHigh)}`).join("、"));
 console.log(`sitemap.xml: ${sitemapUrls.length} URL`);

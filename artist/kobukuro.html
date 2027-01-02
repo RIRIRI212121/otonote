@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>風をみつめて</td><td class="note">mid2F（F4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>Blue Bird</td><td class="note">mid2F#（F#4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>今、咲き誇る花たちよ</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>桜</td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>紙飛行機</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>心</td><td class="note">mid2F#（F#4）</td><td class="note">mid1F#（F#3）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>赤い糸</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>Million Films</td><td class="note">mid2G（G4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>YELL～エール～</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>あの太陽が、この世界を照らし続けるように。</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>三日月</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>太陽</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">mid2G（G4）</td></tr>
-<tr><td>轍-わだち-</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>風</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>STAY</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>未来</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">mid2G（G4）</td></tr>
-<tr><td>流星</td><td class="note">mid2G#（G#4）</td><td class="note">lowF#（F#2）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>あなたへと続く道</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>ダイヤモンド</td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>永遠にともに</td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>君という名の翼</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>時の足音</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>雪の降らない街</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>蒼く 優しく</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>風見鶏</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>宝島</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>蕾</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>ここにしか咲かない花</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>WINDING ROAD</td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>あなたと</td><td class="note">hiD#（D#5）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kazewomitsumete.html">風をみつめて</a></td><td class="note">mid2F（F4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/blue-bird-kobukuro.html">Blue Bird</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ima-sakihokoruhanatachiyo.html">今、咲き誇る花たちよ</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sakura-kobukuro.html">桜</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kamihikouki.html">紙飛行機</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/kokoro.html">心</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1F#（F#3）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/akaiito.html">赤い糸</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/million-films.html">Million Films</a></td><td class="note">mid2G（G4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/yell-eeru.html">YELL～エール～</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/anotaiyouga-konosekaiwoterashitsuzukeruyouni.html">あの太陽が、この世界を照らし続けるように。</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mikazuki-kobukuro.html">三日月</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/taiyou.html">太陽</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">mid2G（G4）</td></tr>
+<tr><td><a href="/song/wadachi-wadachi.html">轍-わだち-</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kaze.html">風</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/stay.html">STAY</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/mirai-kobukuro.html">未来</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">mid2G（G4）</td></tr>
+<tr><td><a href="/song/ryuusei.html">流星</a></td><td class="note">mid2G#（G#4）</td><td class="note">lowF#（F#2）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/anatahetotsuzukumichi.html">あなたへと続く道</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/daiyamondo.html">ダイヤモンド</a></td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/eiennitomoni.html">永遠にともに</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kuntoiumeinotsubasa.html">君という名の翼</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/tokinoashioto.html">時の足音</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/yukinofuranaimachi.html">雪の降らない街</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/aoku.html">蒼く 優しく</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/kazamidori.html">風見鶏</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/takarashima.html">宝島</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tsubomi-kobukuro.html">蕾</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/kokonishikasakanaihana.html">ここにしか咲かない花</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/winding-road.html">WINDING ROAD</a></td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/anatato.html">あなたと</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

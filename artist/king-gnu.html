@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,26 +91,26 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>三文小説</td><td class="note">mid2G（G4）</td><td class="note">mid1B（B3）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>Prayer X</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>千両役者</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A（A2）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>BOY</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>SPECIALZ</td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>Stardom</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>TWILIGHT!!!</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>カメレオン</td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>AIZO</td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>Teenager Forever</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>どろん</td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>ねっこ</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>一途</td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>傘</td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>飛行艇</td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>Vinyl</td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>雨燦々</td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>逆夢</td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>硝子窓</td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>白日</td><td class="note">hiB（B4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/sanmonshousetsu.html">三文小説</a></td><td class="note">mid2G（G4）</td><td class="note">mid1B（B3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/prayer-x.html">Prayer X</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/senryouyakusha.html">千両役者</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A（A2）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/boy.html">BOY</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/specialz.html">SPECIALZ</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/stardom.html">Stardom</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/twilight.html">TWILIGHT!!!</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/kamereon.html">カメレオン</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/aizo.html">AIZO</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/teenager-forever.html">Teenager Forever</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/doron.html">どろん</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nekko.html">ねっこ</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/ichizu.html">一途</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/kasa.html">傘</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/hikoutei.html">飛行艇</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/vinyl.html">Vinyl</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/amesan.html">雨燦々</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/sakayume.html">逆夢</a></td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/garasumado.html">硝子窓</a></td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/hakujitsu.html">白日</a></td><td class="note">hiB（B4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiF#（F#5）</td></tr>
 </tbody>
 </table>
 

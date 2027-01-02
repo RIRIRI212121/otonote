@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>バリア</td><td class="note">mid2F#（F#4）</td><td class="note">lowG#（G#2）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>こっから</td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>マスカラ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D（D3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>音色</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>僕が僕じゃないみたいだ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>Imitation Rain</td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>うやむや</td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>フィギュア</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>一秒</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>Flower Cloud</td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>Good Luck!</td><td class="note">hiB（B4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>ふたり</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>マイオンリー</td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/baria.html">バリア</a></td><td class="note">mid2F#（F#4）</td><td class="note">lowG#（G#2）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/kokkara.html">こっから</a></td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/masukara.html">マスカラ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D（D3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/neiro.html">音色</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/bokugabokujanaimitaida.html">僕が僕じゃないみたいだ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/imitation-rain.html">Imitation Rain</a></td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/uyamuya.html">うやむや</a></td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/figyua.html">フィギュア</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/ichibyou.html">一秒</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/flower-cloud.html">Flower Cloud</a></td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/good-luck.html">Good Luck!</a></td><td class="note">hiB（B4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/futari-sixtones.html">ふたり</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/maionrii.html">マイオンリー</a></td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>Amazing!!!!!!</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>Boom-Pow-Wow!</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/amazing.html">Amazing!!!!!!</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/boom-pow-wow.html">Boom-Pow-Wow!</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">SixTONESの曲を自分の音域で歌えるか調べる</a>

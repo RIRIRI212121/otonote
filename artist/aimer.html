@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,21 +91,21 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Ref:rain</td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>星屑ビーナス</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>カタオモイ</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>茜さす</td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>残響散歌</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>春はゆく</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>六等星の夜</td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>コイワズライ</td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>太陽が昇らない世界</td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>朝が来る</td><td class="note">hiD（D5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>蝶々結び</td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Brave Shine</td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>I beg you</td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>STAND-ALONE</td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>花の唄</td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/ref-rain.html">Ref:rain</a></td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hoshikuzubiinasu.html">星屑ビーナス</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/kataomoi.html">カタオモイ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/akanesasu.html">茜さす</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/zankyousanuta.html">残響散歌</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/haruhayuku.html">春はゆく</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/rokunadohoshinoyoru.html">六等星の夜</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/koiwazurai.html">コイワズライ</a></td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/taiyouganoboranaisekai.html">太陽が昇らない世界</a></td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/asagakuru.html">朝が来る</a></td><td class="note">hiD（D5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/chouchoumusubi.html">蝶々結び</a></td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/brave-shine.html">Brave Shine</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/i-beg-you.html">I beg you</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/stand-alone.html">STAND-ALONE</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/hananouta.html">花の唄</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">hiD#（D#5）</td></tr>
 </tbody>
 </table>
 

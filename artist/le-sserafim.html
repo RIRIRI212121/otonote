@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,21 +91,21 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Star Signs</td><td class="note">hiA（A4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>DIFFERENT</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>Come Over</td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>FEARLESS</td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>HOT</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>SPAGHETTI (feat. j-hope of BTS)</td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>UNFORGIVEN</td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>ANTIFRAGILE</td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Blue Flame</td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>CRAZY</td><td class="note">hiE（E5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>EASY</td><td class="note">hiE（E5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>Impurities</td><td class="note">hiE（E5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>Perfect Night</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Smart</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Eve, Psyche &amp; The Bluebeard's wife</td><td class="note">hiF（F5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/star-signs.html">Star Signs</a></td><td class="note">hiA（A4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/different.html">DIFFERENT</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/come-over.html">Come Over</a></td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/fearless.html">FEARLESS</a></td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hot-le-sserafim.html">HOT</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/spaghetti-feat-j-hope-of-bts.html">SPAGHETTI (feat. j-hope of BTS)</a></td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/unforgiven.html">UNFORGIVEN</a></td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/antifragile.html">ANTIFRAGILE</a></td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/blue-flame.html">Blue Flame</a></td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/crazy.html">CRAZY</a></td><td class="note">hiE（E5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/easy.html">EASY</a></td><td class="note">hiE（E5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/impurities.html">Impurities</a></td><td class="note">hiE（E5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/perfect-night.html">Perfect Night</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/smart.html">Smart</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/eve-psyche-and-the-bluebeard-s-wife.html">Eve, Psyche &amp; The Bluebeard's wife</a></td><td class="note">hiF（F5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

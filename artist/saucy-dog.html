@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>魔法が解けたら</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>現在を生きるのだ。</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>今更だって僕は言うかな</td><td class="note">hiA#（A#4）</td><td class="note">mid1B（B2）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>くせげ</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>スタンド・バイ・ミー</td><td class="note">hiB（B4）</td><td class="note">mid1A（A3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>スパイス</td><td class="note">hiB（B4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>煙</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>優しさに溢れた世界で</td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>いつか</td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>シーグラス</td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>ノンフィクション</td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>わけあって</td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>紫苑</td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>馬鹿みたい。</td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>あぁ、もう。</td><td class="note">hiC#（C#5）</td><td class="note">mid1B（B2）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>コンタクトケース</td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>シンデレラボーイ</td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>ナイトクロージング</td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>怪物たちよ</td><td class="note">hiC#（C#5）</td><td class="note">mid1B（B2）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>君がいない</td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>結</td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>夢みるスーパーマン</td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>film</td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>sugar</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>この長い旅の中で</td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>奇跡を待ってたって</td><td class="note">hiD（D5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>月に住む君</td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>魔法にかけられて</td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>Be yourself</td><td class="note">hiD#（D#5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>リスポーン</td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/mahougatoketara.html">魔法が解けたら</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/genzaiwoikirunoda.html">現在を生きるのだ。</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/imasaradattebokuhaiukana.html">今更だって僕は言うかな</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1B（B2）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/kusege.html">くせげ</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/sutando-bai-mii.html">スタンド・バイ・ミー</a></td><td class="note">hiB（B4）</td><td class="note">mid1A（A3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/supaisu.html">スパイス</a></td><td class="note">hiB（B4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/kemuri.html">煙</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yasashisaniafuretasekaide.html">優しさに溢れた世界で</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/itsuka-saucy-dog.html">いつか</a></td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/shiigurasu.html">シーグラス</a></td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/nonfikushon-saucy-dog.html">ノンフィクション</a></td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/wakeatte.html">わけあって</a></td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shion.html">紫苑</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/bakamitai.html">馬鹿みたい。</a></td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/aa-mou.html">あぁ、もう。</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1B（B2）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/kontakutokeesu.html">コンタクトケース</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/shindererabooi.html">シンデレラボーイ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/naitokuroojingu.html">ナイトクロージング</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kaibutsutachiyo.html">怪物たちよ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1B（B2）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/kungainai.html">君がいない</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/ketsu.html">結</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/yumemirusuupaaman.html">夢みるスーパーマン</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/film.html">film</a></td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sugar-saucy-dog.html">sugar</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/kononagaitabinonakade.html">この長い旅の中で</a></td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kisekiwomattetatte.html">奇跡を待ってたって</a></td><td class="note">hiD（D5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/gatsunisumukun.html">月に住む君</a></td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/mahounikakerarete.html">魔法にかけられて</a></td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/be-yourself.html">Be yourself</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/risupoon.html">リスポーン</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiC#（C#5）</td></tr>
 </tbody>
 </table>
 

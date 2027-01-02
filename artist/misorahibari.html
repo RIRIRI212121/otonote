@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,42 +91,42 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>川の流れのように</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>あの丘越えて</td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>お祭りマンボ</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>一本の鉛筆</td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>真赤な太陽</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>津軽のふるさと</td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>裏町酒場</td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>ある女の詩</td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>愛燦燦</td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>柔</td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>悲しい酒</td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>おまえに惚れた</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>哀愁出船</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>伊豆の踊り子</td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>花笠道中</td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>人生一路</td><td class="note">hiC（C5）</td><td class="note">mid2F（F4）</td><td class="note">—</td></tr>
-<tr><td>東京キッド</td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>悲しき口笛</td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>ひばりの佐渡情話</td><td class="note">hiD#（D#5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>みだれ髪</td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>リンゴ追分</td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>港町十三番地</td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kawanonagarenoyouni.html">川の流れのように</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/anookakoete.html">あの丘越えて</a></td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/omatsurimanbo.html">お祭りマンボ</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ipponnoenpitsu.html">一本の鉛筆</a></td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/makkanataiyou.html">真赤な太陽</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tsugarunofurusato.html">津軽のふるさと</a></td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/uramachisakaba.html">裏町酒場</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aruonnanoshi.html">ある女の詩</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aisansan.html">愛燦燦</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/juu.html">柔</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kanashiisake.html">悲しい酒</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/omaenihoreta.html">おまえに惚れた</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aishuudefune.html">哀愁出船</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/izunoodoriko.html">伊豆の踊り子</a></td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/karyuudouchuu.html">花笠道中</a></td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/jinseiichiro.html">人生一路</a></td><td class="note">hiC（C5）</td><td class="note">mid2F（F4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/toukyoukiddo.html">東京キッド</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kanashikikuchibue.html">悲しき口笛</a></td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hibarinosadojouwa.html">ひばりの佐渡情話</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/midarekami.html">みだれ髪</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ringooiwake.html">リンゴ追分</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/minatomachijuusanbanchi.html">港町十三番地</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>Lover, Come Back To Me</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>クリスマス・ワルツ</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>哀愁波止場</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>越後獅子の唄</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>相馬盆唄</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>長崎の蝶々さん</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>二人きりで</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>梅は咲いたか</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/lover-come-back-to-me.html">Lover, Come Back To Me</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/kurisumasu-warutsu.html">クリスマス・ワルツ</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/aishuuhatoba.html">哀愁波止場</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/echigoshishinouta.html">越後獅子の唄</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/soumabonuta.html">相馬盆唄</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/nagasakinochouchousan.html">長崎の蝶々さん</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/futarikiride.html">二人きりで</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/umehasaitaka.html">梅は咲いたか</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">美空ひばりの曲を自分の音域で歌えるか調べる</a>

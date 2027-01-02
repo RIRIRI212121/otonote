@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>CALL 119</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>Present</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>HERO</td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>LOUD</td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>SPECTRA</td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>We Are</td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>Brighter</td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>Rocketeer</td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>TAG</td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>FANFARE</td><td class="note">hiD#（D#5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>LEGIT</td><td class="note">hiD#（D#5）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
-<tr><td>Password</td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/call-119.html">CALL 119</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/present.html">Present</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hero-ini.html">HERO</a></td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/loud.html">LOUD</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/spectra.html">SPECTRA</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/we-are-ini.html">We Are</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/brighter.html">Brighter</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/rocketeer.html">Rocketeer</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tag.html">TAG</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/fanfare-ini.html">FANFARE</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/legit.html">LEGIT</a></td><td class="note">hiD#（D#5）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/password.html">Password</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>I'm a Dreamer</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>Mirror</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>MORE</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/i-m-a-dreamer.html">I'm a Dreamer</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/mirror-ini.html">Mirror</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/more.html">MORE</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">INIの曲を自分の音域で歌えるか調べる</a>

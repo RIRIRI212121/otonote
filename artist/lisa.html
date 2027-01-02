@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,21 +91,21 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Catch the Moment</td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>だってアタシのヒーロー。</td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>unlasting</td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>明け星</td><td class="note">hiC#（C#5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>crossing field</td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>HADASHi NO STEP</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>oath sign</td><td class="note">hiD（D5）</td><td class="note">mid1B（B3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>紅蓮華</td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>残酷な夜に輝け</td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>Rising Hope</td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>シルシ</td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiG#（G#5）</td></tr>
-<tr><td>白銀</td><td class="note">hiD#（D#5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>ADAMAS</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>炎</td><td class="note">hiE（E5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>往け</td><td class="note">hiF（F5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/catch-the-moment.html">Catch the Moment</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/datteatashinohiiroo.html">だってアタシのヒーロー。</a></td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/unlasting.html">unlasting</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/akehoshi.html">明け星</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/crossing-field.html">crossing field</a></td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/hadashi-no-step.html">HADASHi NO STEP</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/oath-sign.html">oath sign</a></td><td class="note">hiD（D5）</td><td class="note">mid1B（B3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/gurenhana.html">紅蓮華</a></td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/zankokunayorunikagayake.html">残酷な夜に輝け</a></td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/rising-hope.html">Rising Hope</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shirushi-lisa.html">シルシ</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiG#（G#5）</td></tr>
+<tr><td><a href="/song/hakugin.html">白銀</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/adamas.html">ADAMAS</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/honoo.html">炎</a></td><td class="note">hiE（E5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/yuke.html">往け</a></td><td class="note">hiF（F5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiE（E5）</td></tr>
 </tbody>
 </table>
 

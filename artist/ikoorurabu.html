@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,35 +91,35 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>だからとて</td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>ラストノートしか知らない</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>劇薬中毒</td><td class="note">hiC#（C#5）</td><td class="note">mid1A（A3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>手遅れcaution</td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>絶対アイドル辞めないで</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>超特急逃走中</td><td class="note">hiC#（C#5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>=LOVE</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Be Selfish</td><td class="note">hiD（D5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>Want you! Want you!</td><td class="note">hiD（D5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>あの子コンプレックス</td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>お姫様の作り方</td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>この空がトリガー</td><td class="note">hiD（D5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
-<tr><td>モラトリアム</td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>ラブソングに襲われる</td><td class="note">hiD（D5）</td><td class="note">mid2D（D4）</td><td class="note">—</td></tr>
-<tr><td>夏祭り恋慕う</td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>呪って呪って</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>青春“サブリミナル”</td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>仲直りシュークリーム</td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>内緒バナシ</td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>恋人以上、好き未満</td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>The 5th</td><td class="note">hiD#（D#5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
-<tr><td>しゅきぴ</td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>ズルいよ ズルいね</td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>ナツマトペ</td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>探せ ダイヤモンドリリー</td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>恋、はじめました。</td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>CAMEO</td><td class="note">hiE（E5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>真夜中マーメイド</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>僕らの制服クリスマス</td><td class="note">hiF（F5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/dakaratote.html">だからとて</a></td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/rasutonootoshikashiranai.html">ラストノートしか知らない</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/gekiyakuchuudoku.html">劇薬中毒</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1A（A3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/teokurecaution.html">手遅れcaution</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/zettaiaidoruyamenaide.html">絶対アイドル辞めないで</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/choutokkyuutousounaka.html">超特急逃走中</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/love-ikoorurabu.html">=LOVE</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/be-selfish.html">Be Selfish</a></td><td class="note">hiD（D5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/want-you-want-you.html">Want you! Want you!</a></td><td class="note">hiD（D5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/anokokonpurekkusu.html">あの子コンプレックス</a></td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ohimesamanotsukurikata.html">お姫様の作り方</a></td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/konosoragatorigaa.html">この空がトリガー</a></td><td class="note">hiD（D5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/moratoriamu.html">モラトリアム</a></td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/rabusonguniosowareru.html">ラブソングに襲われる</a></td><td class="note">hiD（D5）</td><td class="note">mid2D（D4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/natsumatsurirenbou.html">夏祭り恋慕う</a></td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/norottenorotte.html">呪って呪って</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/seishun-saburiminaru.html">青春“サブリミナル”</a></td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nakanaorishuukuriimu.html">仲直りシュークリーム</a></td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/naishobanashi.html">内緒バナシ</a></td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/koibitoijou-sukimiman.html">恋人以上、好き未満</a></td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/the-5th.html">The 5th</a></td><td class="note">hiD#（D#5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shukipi.html">しゅきぴ</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/zuruiyo-zuruine.html">ズルいよ ズルいね</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/natsumatope.html">ナツマトペ</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sagase.html">探せ ダイヤモンドリリー</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/koi-hajimemashita.html">恋、はじめました。</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/cameo.html">CAMEO</a></td><td class="note">hiE（E5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mayonakamaameido.html">真夜中マーメイド</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/bokuranoseifukukurisumasu.html">僕らの制服クリスマス</a></td><td class="note">hiF（F5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

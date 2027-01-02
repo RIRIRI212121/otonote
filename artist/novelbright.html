@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>アイビー</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>透明</td><td class="note">hiA#（A#4）</td><td class="note">mid1B（B2）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>Sunny drop</td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>カノープス</td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>ツキミソウ</td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>愛とか恋とか</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>開幕宣言</td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>雪の音</td><td class="note">hiB（B4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>拝啓、親愛なる君へ</td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>夢花火</td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>seeker</td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>Walking with you</td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>ワンルーム</td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>ふたつの影</td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/aibii.html">アイビー</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/toumei.html">透明</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1B（B2）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/sunny-drop.html">Sunny drop</a></td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/kanoopusu.html">カノープス</a></td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/tsukimisou.html">ツキミソウ</a></td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/aitokakoitoka.html">愛とか恋とか</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/kaimakusengen.html">開幕宣言</a></td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/yukinooto-novelbright.html">雪の音</a></td><td class="note">hiB（B4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/haikei-shinainarukunhe.html">拝啓、親愛なる君へ</a></td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yumehanahi.html">夢花火</a></td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/seeker.html">seeker</a></td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/walking-with-you.html">Walking with you</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/wanruumu.html">ワンルーム</a></td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/futatsunokage.html">ふたつの影</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">hiD（D5）</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>愛結び</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/aimusubi.html">愛結び</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">Novelbrightの曲を自分の音域で歌えるか調べる</a>

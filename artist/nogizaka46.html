@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,21 +91,21 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Actually...</td><td class="note">hiB（B4）</td><td class="note">mid1A（A3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>Sing Out!</td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>おひとりさま天国</td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>制服のマネキン</td><td class="note">hiC（C5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
-<tr><td>裸足でSummer</td><td class="note">hiC（C5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
-<tr><td>インフルエンサー</td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>ガールズルール</td><td class="note">hiC#（C#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>きっかけ</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>サヨナラの意味</td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>しあわせの保護色</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>ジコチューで行こう!</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>シンクロニシティ</td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>帰り道は遠回りしたくなる</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>君の名は希望</td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>僕は僕を好きになる</td><td class="note">hiC#（C#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/actually.html">Actually...</a></td><td class="note">hiB（B4）</td><td class="note">mid1A（A3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/sing-out.html">Sing Out!</a></td><td class="note">hiB（B4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ohitorisamatengoku.html">おひとりさま天国</a></td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/seifukunomanekin.html">制服のマネキン</a></td><td class="note">hiC（C5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hadashidesummer.html">裸足でSummer</a></td><td class="note">hiC（C5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/infuruensaa.html">インフルエンサー</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/gaaruzuruuru.html">ガールズルール</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kikkake.html">きっかけ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/sayonaranoimi.html">サヨナラの意味</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shiawasenohogoiro.html">しあわせの保護色</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/jikochuudeikou.html">ジコチューで行こう!</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shinkuronishiti.html">シンクロニシティ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/kaerimichihatoomawarishitakunaru.html">帰り道は遠回りしたくなる</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kunnomeihakibou.html">君の名は希望</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/bokuhabokuwosukininaru.html">僕は僕を好きになる</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

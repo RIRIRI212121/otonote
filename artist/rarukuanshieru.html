@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>DAYBREAK'S BELL</td><td class="note">mid2G（G4）</td><td class="note">mid1B（B2）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>Vivid Colors</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>自由への招待</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>Lies and Truth</td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>SEVENTH HEAVEN</td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>STAY AWAY</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>Blurry Eyes</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>Caress of Venus</td><td class="note">hiA（A4）</td><td class="note">—</td><td class="note">—</td></tr>
-<tr><td>HEAVEN'S DRIVE</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>HONEY</td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>Killing Me</td><td class="note">hiA（A4）</td><td class="note">—</td><td class="note">—</td></tr>
-<tr><td>snow drop</td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>the Fourth Avenue Café</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>花葬</td><td class="note">hiA（A4）</td><td class="note">lowG（G2）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>叙情詩</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>DIVE TO BLUE</td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>READY STEADY GO</td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>Driver's High</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>flower</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>MY HEART DRAWS A DREAM</td><td class="note">hiB（B4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>NEO UNIVERSE</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>Pieces</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>winter fall</td><td class="note">hiB（B4）</td><td class="note">lowG#（G#2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>虹</td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>Link</td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>LOST HEAVEN</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>X X X</td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>あなた</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>瞳の住人</td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">hihiA（A5）</td></tr>
-<tr><td>New World</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/daybreak-s-bell.html">DAYBREAK'S BELL</a></td><td class="note">mid2G（G4）</td><td class="note">mid1B（B2）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/vivid-colors.html">Vivid Colors</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/jiyuuhenoshoutai.html">自由への招待</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/lies-and-truth.html">Lies and Truth</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/seventh-heaven.html">SEVENTH HEAVEN</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/stay-away.html">STAY AWAY</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/blurry-eyes.html">Blurry Eyes</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/caress-of-venus.html">Caress of Venus</a></td><td class="note">hiA（A4）</td><td class="note">—</td><td class="note">—</td></tr>
+<tr><td><a href="/song/heaven-s-drive.html">HEAVEN'S DRIVE</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/honey.html">HONEY</a></td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/killing-me.html">Killing Me</a></td><td class="note">hiA（A4）</td><td class="note">—</td><td class="note">—</td></tr>
+<tr><td><a href="/song/snow-drop.html">snow drop</a></td><td class="note">hiA（A4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/the-fourth-avenue-caf.html">the Fourth Avenue Café</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/hanasou.html">花葬</a></td><td class="note">hiA（A4）</td><td class="note">lowG（G2）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/jojoushi.html">叙情詩</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/dive-to-blue.html">DIVE TO BLUE</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/ready-steady-go.html">READY STEADY GO</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/driver-s-high.html">Driver's High</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/flower.html">flower</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/my-heart-draws-a-dream.html">MY HEART DRAWS A DREAM</a></td><td class="note">hiB（B4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/neo-universe.html">NEO UNIVERSE</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/pieces.html">Pieces</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/winter-fall.html">winter fall</a></td><td class="note">hiB（B4）</td><td class="note">lowG#（G#2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/niji-rarukuanshieru.html">虹</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/link.html">Link</a></td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/lost-heaven.html">LOST HEAVEN</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/x-x-x.html">X X X</a></td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/anata-rarukuanshieru.html">あなた</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hitominojuunin.html">瞳の住人</a></td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">hihiA（A5）</td></tr>
+<tr><td><a href="/song/new-world.html">New World</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

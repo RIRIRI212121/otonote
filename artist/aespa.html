@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Rich Man</td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Supernova</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>Whiplash</td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>Black Mamba</td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>Drama</td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Next Level</td><td class="note">hiD（D5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>Savage</td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>Armageddon</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Girls</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>Spicy</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Welcome To MY World</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/rich-man.html">Rich Man</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/supernova.html">Supernova</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/whiplash.html">Whiplash</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/black-mamba.html">Black Mamba</a></td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/drama.html">Drama</a></td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/next-level.html">Next Level</a></td><td class="note">hiD（D5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/savage.html">Savage</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/armageddon.html">Armageddon</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/girls.html">Girls</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/spicy.html">Spicy</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/welcome-to-my-world.html">Welcome To MY World</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">hiG（G5）</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>Dirty Work</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>Hot Mess</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>Illusion</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>Sun and Moon</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/dirty-work.html">Dirty Work</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/hot-mess.html">Hot Mess</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/illusion-aespa.html">Illusion</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/sun-and-moon.html">Sun and Moon</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">aespaの曲を自分の音域で歌えるか調べる</a>

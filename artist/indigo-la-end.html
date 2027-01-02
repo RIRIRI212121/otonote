@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>夜の恋は</td><td class="note">mid2F（F4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>雫に恋して</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>夏夜のマジック</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>名前は片想い</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>夜明けの街でサヨナラを</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>チューリップ</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>通り恋</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>瞳に映らない</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>邦画</td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>夜汽車は走る</td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>さよならベル</td><td class="note">hiC（C5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>夜風とハヤブサ</td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>春は溶けて</td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>心変わり</td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yorunokoiha.html">夜の恋は</a></td><td class="note">mid2F（F4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/shizukunikoishite.html">雫に恋して</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/natsuyorunomajikku.html">夏夜のマジック</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/namaehakataomoi.html">名前は片想い</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/yoakenomachidesayonarawo.html">夜明けの街でサヨナラを</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/chuurippu.html">チューリップ</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/tourikoi.html">通り恋</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/hitominiutsuranai.html">瞳に映らない</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/houga.html">邦画</a></td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yogishahahashiru.html">夜汽車は走る</a></td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sayonaraberu.html">さよならベル</a></td><td class="note">hiC（C5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yokazetohayabusa.html">夜風とハヤブサ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/haruhatokete.html">春は溶けて</a></td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kokorokawari.html">心変わり</a></td><td class="note">hiD（D5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>遥かな最低</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/harukanasaitei.html">遥かな最低</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">indigo la Endの曲を自分の音域で歌えるか調べる</a>

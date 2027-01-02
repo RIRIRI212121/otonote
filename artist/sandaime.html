@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Rat-tat-tat</td><td class="note">mid2E（E4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Best Friend's Girl</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>Powder Snow 〜永遠に終わらない冬〜</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>花火</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>STARS</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>Summer Madness</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>Unfair World</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>R.Y.U.S.E.I.</td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>Welcome to TOKYO</td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>J.S.B. LOVE</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>O.R.I.O.N.</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>S.A.K.U.R.A.</td><td class="note">hiB（B4）</td><td class="note">lowF#（F#2）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>Yes we are</td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>冬物語</td><td class="note">hiB（B4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/rat-tat-tat.html">Rat-tat-tat</a></td><td class="note">mid2E（E4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/best-friend-s-girl.html">Best Friend's Girl</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/powder.html">Powder Snow 〜永遠に終わらない冬〜</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/hanabi-sandaime.html">花火</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/stars-sandaime.html">STARS</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/summer-madness.html">Summer Madness</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/unfair-world.html">Unfair World</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/r-y-u-s-e-i.html">R.Y.U.S.E.I.</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/welcome-to-tokyo.html">Welcome to TOKYO</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/j-s-b-love.html">J.S.B. LOVE</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/o-r-i-o-n.html">O.R.I.O.N.</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/s-a-k-u-r-a.html">S.A.K.U.R.A.</a></td><td class="note">hiB（B4）</td><td class="note">lowF#（F#2）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/yes-we-are.html">Yes we are</a></td><td class="note">hiB（B4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/fuyumonogatari.html">冬物語</a></td><td class="note">hiB（B4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC#（C#5）</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>LOVE SONG</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/love-song-sandaime.html">LOVE SONG</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">三代目 J SOUL BROTHERSの曲を自分の音域で歌えるか調べる</a>

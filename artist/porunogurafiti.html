@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Mugen</td><td class="note">mid2F（F4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>Hard Days, Holy Night</td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>シスター</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>ネオメロドラマティック</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>渦</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>幸せについて本気出して考えてみた</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>アゲハ蝶</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>サウダージ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>まほろば○△</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>内緒のしょ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>THE DAY</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>アポロ</td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>ヴォイス</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>オー！リバル</td><td class="note">hiA（A4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>サボテン</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>ハネウマライダー</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>はみだし御免</td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>ヒトリノ夜</td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>メリッサ</td><td class="note">hiA（A4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>ラビュー・ラビュー</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>愛が呼ぶほうへ</td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>瞬く星の下で</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>ジョバイロ</td><td class="note">hiA#（A#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>スペース・ヴァンガード</td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>ミュージック・アワー</td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>今宵、月が見えずとも</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>土竜</td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>THE REVO</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>マスク・ド・カメロ</td><td class="note">hiB（B4）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>解放区</td><td class="note">hiB（B4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mugen.html">Mugen</a></td><td class="note">mid2F（F4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hard-days-holy-night.html">Hard Days, Holy Night</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/shisutaa.html">シスター</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/neomerodoramatikku.html">ネオメロドラマティック</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/uzu-porunogurafiti.html">渦</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shiawasenitsuitehonkidashitekangaetemita.html">幸せについて本気出して考えてみた</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/agehachou.html">アゲハ蝶</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/saudaaji.html">サウダージ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mahoroba.html">まほろば○△</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/naishonosho.html">内緒のしょ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/the-day.html">THE DAY</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/aporo.html">アポロ</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/vuoisu.html">ヴォイス</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/oo-ribaru.html">オー！リバル</a></td><td class="note">hiA（A4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/saboten.html">サボテン</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/haneumaraidaa.html">ハネウマライダー</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hamidashigomen.html">はみだし御免</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hitorinoyoru.html">ヒトリノ夜</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/merissa.html">メリッサ</a></td><td class="note">hiA（A4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/rabyuu-rabyuu.html">ラビュー・ラビュー</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/aigayobuhouhe.html">愛が呼ぶほうへ</a></td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/matatakuhoshinoshitade.html">瞬く星の下で</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/jobairo.html">ジョバイロ</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/supeesu-vuangaado.html">スペース・ヴァンガード</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/myuujikku-awaa.html">ミュージック・アワー</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1G（G3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/koyoi-gatsugamiezutomo.html">今宵、月が見えずとも</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/muguramochi.html">土竜</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/the-revo.html">THE REVO</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/masuku-do-kamero.html">マスク・ド・カメロ</a></td><td class="note">hiB（B4）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/kaihouku.html">解放区</a></td><td class="note">hiB（B4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

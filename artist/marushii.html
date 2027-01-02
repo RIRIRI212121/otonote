@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>ラズベリー</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>ワスレナグサ</td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>君中心に揺れる世界は</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>Romance</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>ただそれだけのことがさ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>ピエロ</td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
-<tr><td>ピリオド</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>プレゼント</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>ラブストーリー</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>ラブソング</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>幸せの花束を</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>最低最悪</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>白雪</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>隣で</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>恋人</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>アイラブ</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>オードトワレ</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>ミックス</td><td class="note">hiA（A4）</td><td class="note">mid1B（B3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>願いごと</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>光</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>凪</td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>涙</td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>アリカ</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>エール</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>フリージア</td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>絵空</td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>雫</td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>大丈夫</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>未来図</td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>青空</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/razuberii.html">ラズベリー</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/wasurenagusa.html">ワスレナグサ</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/kunchuushinniyurerusekaiha.html">君中心に揺れる世界は</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/romance.html">Romance</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/tadasoredakenokotogasa.html">ただそれだけのことがさ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/piero-marushii.html">ピエロ</a></td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/piriodo.html">ピリオド</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/purezento-marushii.html">プレゼント</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/rabusutoorii.html">ラブストーリー</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/rabusongu-marushii.html">ラブソング</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/shiawasenohanatabawo.html">幸せの花束を</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/saiteisaiaku.html">最低最悪</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shirayuki.html">白雪</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/tonaride.html">隣で</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/koibito-marushii.html">恋人</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/airabu.html">アイラブ</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/oodotoware.html">オードトワレ</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/mikkusu.html">ミックス</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/negaigoto.html">願いごと</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/hikari-marushii.html">光</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nagi.html">凪</a></td><td class="note">hiA（A4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/namida-marushii.html">涙</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/arika.html">アリカ</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/eeru.html">エール</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/furiijia.html">フリージア</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/esora-marushii.html">絵空</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/shizuku-marushii.html">雫</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/daijoubu-marushii.html">大丈夫</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/miraizu.html">未来図</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/aozora-marushii.html">青空</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
 </tbody>
 </table>
 

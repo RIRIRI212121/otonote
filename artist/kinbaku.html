@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>首が痛い</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>綺麗になりたくて</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>101回目の呪い</td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>トラウマキャバ嬢</td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>また君に番号を聞けなかった</td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>もうバンドマンに恋なんてしない</td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Dance My Generation</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>ローラの傷だらけ</td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>死 ん だ 妻 に 似 て い る</td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>女々しくて</td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>デスメンタル</td><td class="note">hiC（C5）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>酔わせてモヒート</td><td class="note">hiC（C5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>令和</td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>毒グモ女(萌え燃え編)</td><td class="note">hiC#（C#5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kubigaitai.html">首が痛い</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/kireininaritakute.html">綺麗になりたくて</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/101kaimenonoroi.html">101回目の呪い</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/toraumakyabajou.html">トラウマキャバ嬢</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/matakunnibangouwokikenakatta.html">また君に番号を聞けなかった</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/moubandomannikoinanteshinai.html">もうバンドマンに恋なんてしない</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/dance-my-generation.html">Dance My Generation</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/rooranokizudarake.html">ローラの傷だらけ</a></td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shi.html">死 ん だ 妻 に 似 て い る</a></td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/memeshikute.html">女々しくて</a></td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/desumentaru.html">デスメンタル</a></td><td class="note">hiC（C5）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yowasetemohiito.html">酔わせてモヒート</a></td><td class="note">hiC（C5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/reiwa.html">令和</a></td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/dokugumoonna-houemoehen.html">毒グモ女(萌え燃え編)</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>抱きしめてシュヴァルツ</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/dakishimeteshuvuarutsu.html">抱きしめてシュヴァルツ</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">ゴールデンボンバーの曲を自分の音域で歌えるか調べる</a>

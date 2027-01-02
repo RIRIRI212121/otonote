@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,26 +91,26 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>ヒューマノイド</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>MILABO</td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiG#（G#5）</td></tr>
-<tr><td>暗く黒く</td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiG#（G#5）</td></tr>
-<tr><td>勘ぐれい</td><td class="note">hiD#（D#5）</td><td class="note">mid1F（F3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>眩しいDNAだけ</td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>嘘じゃない</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>海馬成長痛</td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>秒針を噛む</td><td class="note">hiE（E5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>あいつら全員同窓会</td><td class="note">hiF（F5）</td><td class="note">mid1B（B3）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>お勉強しといてよ</td><td class="note">hiF（F5）</td><td class="note">mid1A#（A#3）</td><td class="note">hihiA#（A#5）</td></tr>
-<tr><td>ハゼ馳せる果てるまで</td><td class="note">hiF（F5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>ミラーチューン</td><td class="note">hiF（F5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiF#（F#5）</td></tr>
-<tr><td>勘冴えて悔しいわ</td><td class="note">hiF（F5）</td><td class="note">mid2C（C4）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>正しくなれない</td><td class="note">hiF（F5）</td><td class="note">mid1A（A3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>クズリ念</td><td class="note">hiF#（F#5）</td><td class="note">mid1A（A3）</td><td class="note">hihiA（A5）</td></tr>
-<tr><td>綺羅キラー(feat. Mori Calliope)</td><td class="note">hiF#（F#5）</td><td class="note">mid1G（G3）</td><td class="note">hiF（F5）</td></tr>
-<tr><td>TAIDADA</td><td class="note">hiG（G5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>花一匁</td><td class="note">hiG（G5）</td><td class="note">mid2C（C4）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>残機</td><td class="note">hiG（G5）</td><td class="note">mid1G（G3）</td><td class="note">hihiA（A5）</td></tr>
-<tr><td>脳裏上のクラッカー</td><td class="note">hiG#（G#5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/hyuumanoido.html">ヒューマノイド</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/milabo.html">MILABO</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiG#（G#5）</td></tr>
+<tr><td><a href="/song/kurakukuroku.html">暗く黒く</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiG#（G#5）</td></tr>
+<tr><td><a href="/song/kangurei.html">勘ぐれい</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1F（F3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/mabushiidnadake.html">眩しいDNAだけ</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A（A3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/usojanai.html">嘘じゃない</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/kaibaseichoutsuu.html">海馬成長痛</a></td><td class="note">hiE（E5）</td><td class="note">mid1G（G3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/byoushinwokamu.html">秒針を噛む</a></td><td class="note">hiE（E5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/aitsurazenindousoukai.html">あいつら全員同窓会</a></td><td class="note">hiF（F5）</td><td class="note">mid1B（B3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/obenkyoushitoiteyo.html">お勉強しといてよ</a></td><td class="note">hiF（F5）</td><td class="note">mid1A#（A#3）</td><td class="note">hihiA#（A#5）</td></tr>
+<tr><td><a href="/song/hazehaseruhaterumade.html">ハゼ馳せる果てるまで</a></td><td class="note">hiF（F5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/miraachuun.html">ミラーチューン</a></td><td class="note">hiF（F5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiF#（F#5）</td></tr>
+<tr><td><a href="/song/kansaetekuyashiiwa.html">勘冴えて悔しいわ</a></td><td class="note">hiF（F5）</td><td class="note">mid2C（C4）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/tadashikunarenai.html">正しくなれない</a></td><td class="note">hiF（F5）</td><td class="note">mid1A（A3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/kuzurinen.html">クズリ念</a></td><td class="note">hiF#（F#5）</td><td class="note">mid1A（A3）</td><td class="note">hihiA（A5）</td></tr>
+<tr><td><a href="/song/kirakiraa-feat.html">綺羅キラー(feat. Mori Calliope)</a></td><td class="note">hiF#（F#5）</td><td class="note">mid1G（G3）</td><td class="note">hiF（F5）</td></tr>
+<tr><td><a href="/song/taidada.html">TAIDADA</a></td><td class="note">hiG（G5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/hanaichimonme.html">花一匁</a></td><td class="note">hiG（G5）</td><td class="note">mid2C（C4）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/zanki.html">残機</a></td><td class="note">hiG（G5）</td><td class="note">mid1G（G3）</td><td class="note">hihiA（A5）</td></tr>
+<tr><td><a href="/song/nouriuenokurakkaa.html">脳裏上のクラッカー</a></td><td class="note">hiG#（G#5）</td><td class="note">mid1A#（A#3）</td><td class="note">hiF#（F#5）</td></tr>
 </tbody>
 </table>
 

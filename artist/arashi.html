@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,76 +91,76 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>道</td><td class="note">mid2D（D4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>PIKA☆NCHI</td><td class="note">mid2E（E4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>ふるさと</td><td class="note">mid2F（F4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>時代</td><td class="note">mid2F（F4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>台風ジェネレーション</td><td class="note">mid2F（F4）</td><td class="note">mid1F（F3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>a Day in Our Life</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>SUNRISE日本</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>とまどいながら</td><td class="note">mid2F#（F#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>ナイスな心意気</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">mid2F#（F#4）</td></tr>
-<tr><td>感謝カンゲキ雨嵐</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>君のために僕がいる</td><td class="note">mid2F#（F#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>瞳の中のGalaxy</td><td class="note">mid2F#（F#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>Beautiful days</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>Dear Snow</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>Endless Game</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>Find The Answer</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>Five</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>GIFT</td><td class="note">mid2G（G4）</td><td class="note">lowG#（G#2）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>Hero</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>Love Rainbow</td><td class="note">mid2G（G4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>One Love</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>PIKA☆☆NCHI DOUBLE</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>Sakura</td><td class="note">mid2G（G4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>Summer Splash!</td><td class="note">mid2G（G4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>To be free</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>Troublemaker</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>WISH</td><td class="note">mid2G（G4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>Your Eyes</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>アオゾラペダル</td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>カンパイ・ソング</td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>果てない空</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>言葉より大切なもの</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>心の空</td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>素晴らしき世界</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>明日の記憶</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>迷宮ラブソング</td><td class="note">mid2G（G4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>Believe</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>Bittersweet</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>BRAVE</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>Breathless</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>Everything</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>I seek</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>Love Situation</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>Monster</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>Party Starters</td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>Power of the Paradise</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>Turning Up</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>Winter days</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>カイト</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>サクラ咲ケ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>マイガール</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>ワイルドアットハート</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>愛を叫べ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>夏疾風</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>青空の下、キミの隣</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>A・RA・SHI</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>GUTS!</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>IN THE SUMMER</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>Love so sweet</td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>Oh Yeah!</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>Step and Go</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">mid2G（G4）</td></tr>
-<tr><td>truth</td><td class="note">hiA（A4）</td><td class="note">lowG（G2）</td><td class="note">mid2G（G4）</td></tr>
-<tr><td>エナジーソング〜絶好調超!!!!〜</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>きっと大丈夫</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>スマイル</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>ハダシの未来</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>ファイトソング</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>風の向こうへ</td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>Happiness</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>メリークリスマス</td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/michi-arashi.html">道</a></td><td class="note">mid2D（D4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/pika-nchi.html">PIKA☆NCHI</a></td><td class="note">mid2E（E4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/furusato-arashi.html">ふるさと</a></td><td class="note">mid2F（F4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/jidai-arashi.html">時代</a></td><td class="note">mid2F（F4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/taifuujenereeshon.html">台風ジェネレーション</a></td><td class="note">mid2F（F4）</td><td class="note">mid1F（F3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/a-day-in-our-life.html">a Day in Our Life</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sunrisenippon.html">SUNRISE日本</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tomadoinagara.html">とまどいながら</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/naisunakokoroiki.html">ナイスな心意気</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">mid2F#（F#4）</td></tr>
+<tr><td><a href="/song/kanshakangekiamearashi.html">感謝カンゲキ雨嵐</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kunnotamenibokugairu.html">君のために僕がいる</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hitominonakanogalaxy.html">瞳の中のGalaxy</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/beautiful-days.html">Beautiful days</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/dear-snow.html">Dear Snow</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/endless-game.html">Endless Game</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/find-the-answer.html">Find The Answer</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/five.html">Five</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/gift-arashi.html">GIFT</a></td><td class="note">mid2G（G4）</td><td class="note">lowG#（G#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/hero-arashi.html">Hero</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/love-rainbow.html">Love Rainbow</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/one-love.html">One Love</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/pika-nchi-double.html">PIKA☆☆NCHI DOUBLE</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sakura-arashi.html">Sakura</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/summer-splash.html">Summer Splash!</a></td><td class="note">mid2G（G4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/to-be-free.html">To be free</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/troublemaker.html">Troublemaker</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/wish-arashi.html">WISH</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/your-eyes.html">Your Eyes</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aozorapedaru.html">アオゾラペダル</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kanpai-songu.html">カンパイ・ソング</a></td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hatenaisora.html">果てない空</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kotobayoritaisetsunamono.html">言葉より大切なもの</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kokoronosora.html">心の空</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/subarashikisekai.html">素晴らしき世界</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ashitanokioku.html">明日の記憶</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/meikyuurabusongu.html">迷宮ラブソング</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/believe-arashi.html">Believe</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/bittersweet.html">Bittersweet</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/brave.html">BRAVE</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/breathless.html">Breathless</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/everything.html">Everything</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/i-seek.html">I seek</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/love-situation.html">Love Situation</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/monster.html">Monster</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/party-starters.html">Party Starters</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/power-of-the-paradise.html">Power of the Paradise</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/turning-up.html">Turning Up</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/winter-days.html">Winter days</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/kaito.html">カイト</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sakurasakike.html">サクラ咲ケ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/maigaaru.html">マイガール</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/wairudoattohaato.html">ワイルドアットハート</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aiwosakebe.html">愛を叫べ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/natsuhayate-arashi.html">夏疾風</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aozoranoshita-kiminotonari.html">青空の下、キミの隣</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/a-ra-shi.html">A・RA・SHI</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/guts.html">GUTS!</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/in-the-summer.html">IN THE SUMMER</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/love-so-sweet.html">Love so sweet</a></td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/oh-yeah.html">Oh Yeah!</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/step-and-go.html">Step and Go</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">mid2G（G4）</td></tr>
+<tr><td><a href="/song/truth.html">truth</a></td><td class="note">hiA（A4）</td><td class="note">lowG（G2）</td><td class="note">mid2G（G4）</td></tr>
+<tr><td><a href="/song/enajiisongu-zekkouchouchou.html">エナジーソング〜絶好調超!!!!〜</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/kittodaijoubu.html">きっと大丈夫</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sumairu.html">スマイル</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hadashinomirai.html">ハダシの未来</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/faitosongu-arashi.html">ファイトソング</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kazenomukouhe.html">風の向こうへ</a></td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/happiness-arashi.html">Happiness</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/meriikurisumasu.html">メリークリスマス</a></td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">hiC#（C#5）</td></tr>
 </tbody>
 </table>
 

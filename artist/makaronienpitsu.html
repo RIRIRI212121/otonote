@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,42 +91,42 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>幸せやそれに似たもの</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>悲しみはバスに乗って</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>girl my friend</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>なんでもないよ、</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>ブルーベリー・ナイツ</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>リンジュー・ラヴ</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>ルート16</td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>レモンパイ</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>忘レナ唄</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>OKKAKE</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>たましいの居場所</td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>ミスター・ブルースカイ</td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>ワンドリンク別</td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>夏恋センセイション</td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>星が泳ぐ</td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>静かな海</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>然らば</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>恋の中</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>恋人ごっこ</td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>ハッピーエンドへの期待は</td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>ヤングアダルト</td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>運命さがし</td><td class="note">hiB（B4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>生きるをする</td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>青春と一瞬</td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>洗濯機と君とラヂオ</td><td class="note">hiB（B4）</td><td class="note">mid1B（B3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>STAY with ME</td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>はしりがき</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>愛のレンタル</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shiawaseyasoreninitamono.html">幸せやそれに似たもの</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kanashimihabasuninotte.html">悲しみはバスに乗って</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/girl-my-friend.html">girl my friend</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nandemonaiyo.html">なんでもないよ、</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/buruuberii-naitsu.html">ブルーベリー・ナイツ</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/rinjuu-ravu.html">リンジュー・ラヴ</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/ruuto16.html">ルート16</a></td><td class="note">hiA（A4）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/remonpai.html">レモンパイ</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/bourenauta.html">忘レナ唄</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/okkake.html">OKKAKE</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tamashiinoibasho.html">たましいの居場所</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/misutaa-buruusukai.html">ミスター・ブルースカイ</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C（C3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/wandorinkubetsu.html">ワンドリンク別</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/natsukoisenseishon.html">夏恋センセイション</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hoshigaoyogu.html">星が泳ぐ</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shizukanaumi.html">静かな海</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/saraba-makaronienpitsu.html">然らば</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/koinonaka.html">恋の中</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/koibitogokko.html">恋人ごっこ</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/happiiendohenokitaiha.html">ハッピーエンドへの期待は</a></td><td class="note">hiB（B4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/yanguadaruto.html">ヤングアダルト</a></td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/unmeisagashi.html">運命さがし</a></td><td class="note">hiB（B4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/ikiruwosuru.html">生きるをする</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/seishuntoisshun.html">青春と一瞬</a></td><td class="note">hiB（B4）</td><td class="note">mid1G（G3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/sentakukitokuntorajio.html">洗濯機と君とラヂオ</a></td><td class="note">hiB（B4）</td><td class="note">mid1B（B3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/stay-with-me-makaronienpitsu.html">STAY with ME</a></td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hashirigaki.html">はしりがき</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/ainorentaru.html">愛のレンタル</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>哀しみロック</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>夜と朝のあいだ</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/kanashimirokku.html">哀しみロック</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/yorutoasanoaida.html">夜と朝のあいだ</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">マカロニえんぴつの曲を自分の音域で歌えるか調べる</a>

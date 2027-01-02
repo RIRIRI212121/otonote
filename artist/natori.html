@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,21 +91,21 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>Overdose</td><td class="note">mid1B（B3）</td><td class="note">lowD（D2）</td><td class="note">mid2E（E4）</td></tr>
-<tr><td>プロポーズ</td><td class="note">mid2D（D4）</td><td class="note">mid1A（A2）</td><td class="note">mid2D（D4）</td></tr>
-<tr><td>エウレカ</td><td class="note">mid2D#（D#4）</td><td class="note">lowF#（F#2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>フライデー・ナイト</td><td class="note">mid2D#（D#4）</td><td class="note">lowG#（G#2）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>Sleepwalk</td><td class="note">mid2E（E4）</td><td class="note">lowG（G2）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>猿芝居</td><td class="note">mid2E（E4）</td><td class="note">lowG（G2）</td><td class="note">mid2E（E4）</td></tr>
-<tr><td>金木犀</td><td class="note">mid2F（F4）</td><td class="note">lowG（G2）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>絶対零度</td><td class="note">mid2F（F4）</td><td class="note">mid1A#（A#2）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>IN_MY_HEAD</td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>メーベル</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>糸電話</td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>Puppet</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>セレナーデ</td><td class="note">mid2G#（G#4）</td><td class="note">lowE（E2）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>ポルターガイスト</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>pupa</td><td class="note">hiB（B4）</td><td class="note">lowF（F2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/overdose.html">Overdose</a></td><td class="note">mid1B（B3）</td><td class="note">lowD（D2）</td><td class="note">mid2E（E4）</td></tr>
+<tr><td><a href="/song/puropoozu-natori.html">プロポーズ</a></td><td class="note">mid2D（D4）</td><td class="note">mid1A（A2）</td><td class="note">mid2D（D4）</td></tr>
+<tr><td><a href="/song/eureka.html">エウレカ</a></td><td class="note">mid2D#（D#4）</td><td class="note">lowF#（F#2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/furaidee-naito.html">フライデー・ナイト</a></td><td class="note">mid2D#（D#4）</td><td class="note">lowG#（G#2）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/sleepwalk.html">Sleepwalk</a></td><td class="note">mid2E（E4）</td><td class="note">lowG（G2）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/sarushibai.html">猿芝居</a></td><td class="note">mid2E（E4）</td><td class="note">lowG（G2）</td><td class="note">mid2E（E4）</td></tr>
+<tr><td><a href="/song/kinmokusei-natori.html">金木犀</a></td><td class="note">mid2F（F4）</td><td class="note">lowG（G2）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/zettaireido.html">絶対零度</a></td><td class="note">mid2F（F4）</td><td class="note">mid1A#（A#2）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/in-my-head.html">IN_MY_HEAD</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/meeberu.html">メーベル</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/itodenwa.html">糸電話</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/puppet.html">Puppet</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/serenaade.html">セレナーデ</a></td><td class="note">mid2G#（G#4）</td><td class="note">lowE（E2）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/porutaagaisuto.html">ポルターガイスト</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/pupa.html">pupa</a></td><td class="note">hiB（B4）</td><td class="note">lowF（F2）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

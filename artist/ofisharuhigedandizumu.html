@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>ホワイトノイズ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>恋の前ならえ</td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>Laughter</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>日常</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>115万キロのフィルム</td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>Chessboard</td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiG（G5）</td></tr>
-<tr><td>Pretender</td><td class="note">hiC（C5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>TATTOO</td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>パラボラ</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>宿命</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>Cry Baby</td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>Same Blue</td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>Sanitizer</td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">hiE（E5）</td></tr>
-<tr><td>Subtitle</td><td class="note">hiC#（C#5）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>イエスタデイ</td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>エバーグリーン</td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>コーヒーとシロップ</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>スターダスト</td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>ノーダウト</td><td class="note">hiC#（C#5）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>ビンテージ</td><td class="note">hiC#（C#5）</td><td class="note">mid1D（D3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>ESCAPADE</td><td class="note">hiD（D5）</td><td class="note">mid2C（C4）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>I LOVE...</td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>SOULSOUP</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>SWEET TWEET</td><td class="note">hiD（D5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
-<tr><td>Universe</td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiD#（D#5）</td></tr>
-<tr><td>ミックスナッツ</td><td class="note">hiD（D5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>らしさ</td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>アポトーシス</td><td class="note">hiD#（D#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>異端なスター</td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiG#（G#5）</td></tr>
-<tr><td>Stand By You</td><td class="note">hiE（E5）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/howaitonoizu.html">ホワイトノイズ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/koinomaenarae.html">恋の前ならえ</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/laughter.html">Laughter</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/nichijou.html">日常</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/115mankironofirumu.html">115万キロのフィルム</a></td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/chessboard.html">Chessboard</a></td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">hiG（G5）</td></tr>
+<tr><td><a href="/song/pretender.html">Pretender</a></td><td class="note">hiC（C5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/tattoo.html">TATTOO</a></td><td class="note">hiC（C5）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/parabora.html">パラボラ</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/shukumei-ofisharuhigedandizumu.html">宿命</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/cry-baby.html">Cry Baby</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/same-blue.html">Same Blue</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/sanitizer.html">Sanitizer</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1C#（C#3）</td><td class="note">hiE（E5）</td></tr>
+<tr><td><a href="/song/subtitle.html">Subtitle</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/iesutadei.html">イエスタデイ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/ebaaguriin.html">エバーグリーン</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F（F3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/koohiitoshiroppu.html">コーヒーとシロップ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/sutaadasuto.html">スターダスト</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/noodauto.html">ノーダウト</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/binteeji.html">ビンテージ</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1D（D3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/escapade.html">ESCAPADE</a></td><td class="note">hiD（D5）</td><td class="note">mid2C（C4）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/i-love.html">I LOVE...</a></td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/soulsoup.html">SOULSOUP</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/sweet-tweet.html">SWEET TWEET</a></td><td class="note">hiD（D5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/universe.html">Universe</a></td><td class="note">hiD（D5）</td><td class="note">mid1G#（G#3）</td><td class="note">hiD#（D#5）</td></tr>
+<tr><td><a href="/song/mikkusunattsu.html">ミックスナッツ</a></td><td class="note">hiD（D5）</td><td class="note">mid1D#（D#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/rashisa-ofisharuhigedandizumu.html">らしさ</a></td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/apotooshisu.html">アポトーシス</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/itannasutaa.html">異端なスター</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1F#（F#3）</td><td class="note">hiG#（G#5）</td></tr>
+<tr><td><a href="/song/stand-by-you.html">Stand By You</a></td><td class="note">hiE（E5）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
 </tbody>
 </table>
 

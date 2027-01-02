@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,26 +91,26 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>ナイトオンザプラネット</td><td class="note">mid2C#（C#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>傷つける</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>四季</td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>ねがいり</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>二十九、三十</td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>愛の標識</td><td class="note">hiC#（C#5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
-<tr><td>鬼</td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>HE IS MINE</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>イト</td><td class="note">hiD（D5）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>寝癖</td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>エロ</td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>ラブホテル</td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>君の部屋</td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>栞</td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>左耳</td><td class="note">hiE（E5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>社会の窓</td><td class="note">hiE（E5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>身も蓋もない水槽</td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>百八円の恋</td><td class="note">hiE（E5）</td><td class="note">mid1B（B3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>憂、燦々</td><td class="note">hiE（E5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>おやすみ泣き声、さよなら歌姫</td><td class="note">hiF（F5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/naitoonzapuranetto.html">ナイトオンザプラネット</a></td><td class="note">mid2C#（C#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kizutsukeru.html">傷つける</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shiki.html">四季</a></td><td class="note">hiB（B4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/negairi.html">ねがいり</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nijuukyuu-sanjuu.html">二十九、三十</a></td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ainohyoushiki.html">愛の標識</a></td><td class="note">hiC#（C#5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/oni.html">鬼</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/he-is-mine.html">HE IS MINE</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ito-kuriipuhaipu.html">イト</a></td><td class="note">hiD（D5）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/neguse.html">寝癖</a></td><td class="note">hiD（D5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ero.html">エロ</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/rabuhoteru.html">ラブホテル</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kunnoheya.html">君の部屋</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shiori.html">栞</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hidarimimi.html">左耳</a></td><td class="note">hiE（E5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shakainomado.html">社会の窓</a></td><td class="note">hiE（E5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/mimofutamonaisuisou.html">身も蓋もない水槽</a></td><td class="note">hiE（E5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hyakuhachiennokoi.html">百八円の恋</a></td><td class="note">hiE（E5）</td><td class="note">mid1B（B3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/yuu-san-kuriipuhaipu.html">憂、燦々</a></td><td class="note">hiE（E5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/oyasuminakikoe-sayonarautahime.html">おやすみ泣き声、さよなら歌姫</a></td><td class="note">hiF（F5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

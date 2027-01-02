@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>さよならの前に</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>恋音と雨空</td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>Hide-away</td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>唇からロマンチカ</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>Wake up!</td><td class="note">hiA#（A#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>愛してるのに、愛せない</td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>逢いたい理由</td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>777 〜We can sing a song!〜</td><td class="note">hiC#（C#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>虹</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>MUSIC!!!</td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>Get チュー!</td><td class="note">hiD#（D#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sayonaranomaeni.html">さよならの前に</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/koiototoamazora.html">恋音と雨空</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hide-away.html">Hide-away</a></td><td class="note">hiA（A4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kuchibirukararomanchika.html">唇からロマンチカ</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/wake-up.html">Wake up!</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/itoshiterunoni-aisenai.html">愛してるのに、愛せない</a></td><td class="note">hiC（C5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aitairiyuu.html">逢いたい理由</a></td><td class="note">hiC（C5）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/777-we-can-sing-a-song.html">777 〜We can sing a song!〜</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/niji-aaa.html">虹</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/music.html">MUSIC!!!</a></td><td class="note">hiD（D5）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/get-chuu.html">Get チュー!</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>BLOOD on FIRE</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>GAME OVER?</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>No cry No more</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>PARTY IT UP</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/blood-on-fire.html">BLOOD on FIRE</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/game-over.html">GAME OVER?</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/no-cry-no-more.html">No cry No more</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/party-it-up.html">PARTY IT UP</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">AAAの曲を自分の音域で歌えるか調べる</a>

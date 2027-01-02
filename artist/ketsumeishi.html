@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,27 +91,27 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>君にBUMP</td><td class="note">mid2F（F4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>よる☆かぜ</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>夏の思い出</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>さくら</td><td class="note">mid2G（G4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>バラード</td><td class="note">mid2G（G4）</td><td class="note">mid1A#（A#2）</td><td class="note">mid2G（G4）</td></tr>
-<tr><td>覚悟はいいか</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>仲間</td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>トモダチ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>トレイン</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>出会いのかけら</td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>友よ～この先もずっと・・・</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">mid2G（G4）</td></tr>
-<tr><td>涙</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>スーパースター</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kunnibump.html">君にBUMP</a></td><td class="note">mid2F（F4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yoru-kaze.html">よる☆かぜ</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/natsunoomoide-ketsumeishi.html">夏の思い出</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sakura-ketsumeishi.html">さくら</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/baraado.html">バラード</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A#（A#2）</td><td class="note">mid2G（G4）</td></tr>
+<tr><td><a href="/song/kakugohaiika.html">覚悟はいいか</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nakama.html">仲間</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tomodachi.html">トモダチ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/torein.html">トレイン</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/deainokakera.html">出会いのかけら</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tomoyo-konosakimozutto.html">友よ～この先もずっと・・・</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">mid2G（G4）</td></tr>
+<tr><td><a href="/song/namida-ketsumeishi.html">涙</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/suupaasutaa.html">スーパースター</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>ライフ イズ ビューティフル</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>男女6人夏物語</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/raifu-izu-byuutifuru.html">ライフ イズ ビューティフル</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/danjo6ninnatsumonogo.html">男女6人夏物語</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">ケツメイシの曲を自分の音域で歌えるか調べる</a>

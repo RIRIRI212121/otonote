@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,40 +91,40 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>筆舌</td><td class="note">mid2D#（D#4）</td><td class="note">mid1C#（C#3）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>愛にできることはまだあるかい</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>前前前世</td><td class="note">mid2F#（F#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>うるうびと</td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>カナタハルカ</td><td class="note">mid2G（G4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>セプテンバーさん</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>トレモロ</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>ふたりごと</td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>賜物</td><td class="note">mid2G（G4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>大丈夫</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>有心論</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>05410-(ん)</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>いいんですか?</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">mid2G#（G#4）</td></tr>
-<tr><td>おしゃかしゃま</td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>スパークル</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>スパークル (movie ver.)</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>ラストバージン</td><td class="note">mid2G#（G#4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>会心の一撃</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>五月の蝿</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>最大公約数</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>夢灯籠</td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>25コ目の染色体</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>DARMA GRAND PRIX</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>me me she</td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>サイハテアイニ</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>すずめ feat.十明</td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>ます。</td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>愛し</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>正解</td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>夕星-ゆうづつ-</td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>そっけない</td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>なんでもないや</td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>君と羊と青</td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>グランドエスケープ feat.三浦透子</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hitsuzetsu.html">筆舌</a></td><td class="note">mid2D#（D#4）</td><td class="note">mid1C#（C#3）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/ainidekirukotohamadaarukai.html">愛にできることはまだあるかい</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/zenzenzense-radwimps.html">前前前世</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/uruubito.html">うるうびと</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kanataharuka.html">カナタハルカ</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/seputenbaasan.html">セプテンバーさん</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/toremoro.html">トレモロ</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/futarigoto.html">ふたりごと</a></td><td class="note">mid2G（G4）</td><td class="note">mid1F（F3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/tamamono.html">賜物</a></td><td class="note">mid2G（G4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/daijoubu-radwimps.html">大丈夫</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/yuushinron.html">有心論</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/05410-n.html">05410-(ん)</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/iindesuka.html">いいんですか?</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F#（F#3）</td><td class="note">mid2G#（G#4）</td></tr>
+<tr><td><a href="/song/oshakashama.html">おしゃかしゃま</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1F（F3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/supaakuru.html">スパークル</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/supaakuru-movie-ver.html">スパークル (movie ver.)</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/rasutobaajin.html">ラストバージン</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/kaishinnoichigeki.html">会心の一撃</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/gogatsunohae.html">五月の蝿</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/saidaikouyakusuu.html">最大公約数</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/yumetourou.html">夢灯籠</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/25komenosenshokutai.html">25コ目の染色体</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/darma-grand-prix.html">DARMA GRAND PRIX</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/me-me-she.html">me me she</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/saihateaini.html">サイハテアイニ</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/suzume.html">すずめ feat.十明</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/masu.html">ます。</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/itoshi.html">愛し</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/seikai.html">正解</a></td><td class="note">hiA（A4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yuuhoshi-yuuzutsu.html">夕星-ゆうづつ-</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A2）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/sokkenai.html">そっけない</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nandemonaiya.html">なんでもないや</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/kuntohitsujitoao.html">君と羊と青</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/gurandoesukeepu.html">グランドエスケープ feat.三浦透子</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

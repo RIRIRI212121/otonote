@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,29 +91,29 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>milk tea</td><td class="note">mid2C#（C#4）</td><td class="note">lowF#（F#2）</td><td class="note">—</td></tr>
-<tr><td>少年</td><td class="note">mid2D#（D#4）</td><td class="note">mid1D（D3）</td><td class="note">mid2G（G4）</td></tr>
-<tr><td>想望</td><td class="note">mid2D#（D#4）</td><td class="note">lowF#（F#2）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>化身</td><td class="note">mid2E（E4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>家族になろうよ</td><td class="note">mid2E（E4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
-<tr><td>虹</td><td class="note">mid2E（E4）</td><td class="note">mid1A（A2）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>IT'S ONLY LOVE</td><td class="note">mid2F（F4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>最愛</td><td class="note">mid2F（F4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>道標</td><td class="note">mid2F（F4）</td><td class="note">mid1C（C3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>HELLO</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>MELODY</td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>蛍</td><td class="note">mid2F#（F#4）</td><td class="note">lowF#（F#2）</td><td class="note">mid2G（G4）</td></tr>
-<tr><td>桜坂</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/milk-tea.html">milk tea</a></td><td class="note">mid2C#（C#4）</td><td class="note">lowF#（F#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shounen-fukuyamamasaharu.html">少年</a></td><td class="note">mid2D#（D#4）</td><td class="note">mid1D（D3）</td><td class="note">mid2G（G4）</td></tr>
+<tr><td><a href="/song/soubou.html">想望</a></td><td class="note">mid2D#（D#4）</td><td class="note">lowF#（F#2）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/keshin.html">化身</a></td><td class="note">mid2E（E4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kazokuninarouyo.html">家族になろうよ</a></td><td class="note">mid2E（E4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/niji-fukuyamamasaharu.html">虹</a></td><td class="note">mid2E（E4）</td><td class="note">mid1A（A2）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/it-s-only-love.html">IT'S ONLY LOVE</a></td><td class="note">mid2F（F4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/saiai.html">最愛</a></td><td class="note">mid2F（F4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/douhyou.html">道標</a></td><td class="note">mid2F（F4）</td><td class="note">mid1C（C3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/hello-fukuyamamasaharu.html">HELLO</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/melody-fukuyamamasaharu.html">MELODY</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hotaru-fukuyamamasaharu.html">蛍</a></td><td class="note">mid2F#（F#4）</td><td class="note">lowF#（F#2）</td><td class="note">mid2G（G4）</td></tr>
+<tr><td><a href="/song/sakurazaka.html">桜坂</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 <h2>音域データなしの曲（検索専用）</h2>
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr class="norange"><td>KISSして</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>甲子園</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>誕生日には真白な百合を</td><td colspan="3">音域データなし（検索専用）</td></tr>
-<tr class="norange"><td>邂逅</td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/kissshite.html">KISSして</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/koushien.html">甲子園</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/tanjoubinihamasshironayuriwo.html">誕生日には真白な百合を</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
+<tr class="norange"><td><a href="/song/kaikou.html">邂逅</a></td><td colspan="3">音域データなし（検索専用）</td></tr>
 </tbody>
 </table>
 <a class="cta" href="https://otonote.vercel.app/">福山雅治の曲を自分の音域で歌えるか調べる</a>

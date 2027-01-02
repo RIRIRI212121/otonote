@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>HEAVEN</td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Moments</td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>MY ALL</td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>No way to say</td><td class="note">hiC（C5）</td><td class="note">—</td><td class="note">—</td></tr>
-<tr><td>progress</td><td class="note">hiC（C5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>teddy bear</td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>BLUE BIRD</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>CAROLS</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>Days</td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Depend on you</td><td class="note">hiC#（C#5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
-<tr><td>glitter</td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>JEWEL</td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Who...</td><td class="note">hiC#（C#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>You &amp; Me</td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>appears</td><td class="note">hiD（D5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
-<tr><td>Boys &amp; Girls</td><td class="note">hiD（D5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>Fly high</td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>LOVE～Destiny～</td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>STEP you</td><td class="note">hiD（D5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>TO BE</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>A Song for ××</td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
-<tr><td>Dearest</td><td class="note">hiD#（D#5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
-<tr><td>evolution</td><td class="note">hiD#（D#5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
-<tr><td>HANABI</td><td class="note">hiD#（D#5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
-<tr><td>M</td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>SEASONS</td><td class="note">hiD#（D#5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
-<tr><td>SURREAL</td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Trauma</td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>Voyage</td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
-<tr><td>You were...</td><td class="note">hiD#（D#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/heaven.html">HEAVEN</a></td><td class="note">hiC（C5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/moments.html">Moments</a></td><td class="note">hiC（C5）</td><td class="note">mid1A（A3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/my-all.html">MY ALL</a></td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/no-way-to-say.html">No way to say</a></td><td class="note">hiC（C5）</td><td class="note">—</td><td class="note">—</td></tr>
+<tr><td><a href="/song/progress.html">progress</a></td><td class="note">hiC（C5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/teddy-bear.html">teddy bear</a></td><td class="note">hiC（C5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/blue-bird-hamasakiayumi.html">BLUE BIRD</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/carols.html">CAROLS</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/days.html">Days</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/depend-on-you.html">Depend on you</a></td><td class="note">hiC#（C#5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/glitter.html">glitter</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/jewel.html">JEWEL</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/who.html">Who...</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/you-and-me.html">You &amp; Me</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/appears.html">appears</a></td><td class="note">hiD（D5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/boys-and-girls.html">Boys &amp; Girls</a></td><td class="note">hiD（D5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/fly-high.html">Fly high</a></td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/love-destiny.html">LOVE～Destiny～</a></td><td class="note">hiD（D5）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/step-you.html">STEP you</a></td><td class="note">hiD（D5）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/to-be.html">TO BE</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/a-song-for.html">A Song for ××</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1A#（A#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/dearest.html">Dearest</a></td><td class="note">hiD#（D#5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/evolution-hamasakiayumi.html">evolution</a></td><td class="note">hiD#（D#5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hanabi-hamasakiayumi.html">HANABI</a></td><td class="note">hiD#（D#5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/m-hamasakiayumi.html">M</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/seasons.html">SEASONS</a></td><td class="note">hiD#（D#5）</td><td class="note">mid2C（C4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/surreal.html">SURREAL</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/trauma.html">Trauma</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/voyage.html">Voyage</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1G#（G#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/you-were.html">You were...</a></td><td class="note">hiD#（D#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

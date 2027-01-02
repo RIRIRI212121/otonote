@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,21 +91,21 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>ブルーベリーハニー</td><td class="note">mid2D（D4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>檸檬の日々</td><td class="note">mid2D（D4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>リトルダンサー</td><td class="note">mid2D#（D#4）</td><td class="note">lowF（F2）</td><td class="note">—</td></tr>
-<tr><td>NOISE</td><td class="note">mid2E（E4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
-<tr><td>SWAM</td><td class="note">mid2E（E4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>ライフスタイル</td><td class="note">mid2E（E4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
-<tr><td>コズミック</td><td class="note">mid2F（F4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>エヴォリューション</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>分かってないよ</td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>僕の個人主義</td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>BOY MEETS GIRL</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>NERVEs</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>ふたり計画</td><td class="note">hiA#（A#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
-<tr><td>SIREN</td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>Talking Box</td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/buruuberiihanii.html">ブルーベリーハニー</a></td><td class="note">mid2D（D4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/remonnohibi.html">檸檬の日々</a></td><td class="note">mid2D（D4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/ritorudansaa.html">リトルダンサー</a></td><td class="note">mid2D#（D#4）</td><td class="note">lowF（F2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/noise.html">NOISE</a></td><td class="note">mid2E（E4）</td><td class="note">mid1A（A2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/swam.html">SWAM</a></td><td class="note">mid2E（E4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/raifusutairu.html">ライフスタイル</a></td><td class="note">mid2E（E4）</td><td class="note">mid1F（F3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kozumikku.html">コズミック</a></td><td class="note">mid2F（F4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/evuoryuushon.html">エヴォリューション</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/wakattenaiyo.html">分かってないよ</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/bokunokojinshugi.html">僕の個人主義</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/boy-meets-girl.html">BOY MEETS GIRL</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/nerves.html">NERVEs</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/futarikeikaku.html">ふたり計画</a></td><td class="note">hiA#（A#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/siren.html">SIREN</a></td><td class="note">hiC#（C#5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/talking-box.html">Talking Box</a></td><td class="note">hiD（D5）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,21 +91,21 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>You Go Your Way</td><td class="note">mid2F#（F#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
-<tr><td>FLOATIN'</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>Point of No Return</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>merry-go-round</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>PIECES OF A DREAM</td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>almost in love</td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>最期の川</td><td class="note">hiA#（A#4）</td><td class="note">lowG#（G#2）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>My Gift to You</td><td class="note">hiB（B4）</td><td class="note">mid1A（A2）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>Period</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>白の吐息</td><td class="note">hiB（B4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>約束の場所</td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>It Takes Two</td><td class="note">hiC（C5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
-<tr><td>Wings of Words</td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>君をさがしてた</td><td class="note">hiC（C5）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>Here I am</td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/you-go-your-way.html">You Go Your Way</a></td><td class="note">mid2F#（F#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/floatin.html">FLOATIN'</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/point-of-no-return.html">Point of No Return</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/merry-go-round.html">merry-go-round</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/pieces-of-a-dream.html">PIECES OF A DREAM</a></td><td class="note">hiA（A4）</td><td class="note">mid1D（D3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/almost-in-love.html">almost in love</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1D（D3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/saigonokawa.html">最期の川</a></td><td class="note">hiA#（A#4）</td><td class="note">lowG#（G#2）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/my-gift-to-you.html">My Gift to You</a></td><td class="note">hiB（B4）</td><td class="note">mid1A（A2）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/period.html">Period</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shironotoiki.html">白の吐息</a></td><td class="note">hiB（B4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/yakusokunobasho.html">約束の場所</a></td><td class="note">hiB（B4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/it-takes-two.html">It Takes Two</a></td><td class="note">hiC（C5）</td><td class="note">mid2C#（C#4）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/wings-of-words.html">Wings of Words</a></td><td class="note">hiC（C5）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/kunwosagashiteta.html">君をさがしてた</a></td><td class="note">hiC（C5）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/here-i-am.html">Here I am</a></td><td class="note">hiD（D5）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,36 +91,36 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>チャコの海岸物語</td><td class="note">mid2E（E4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>蛍</td><td class="note">mid2E（E4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>Ya Ya (あの時代を忘れない)</td><td class="note">mid2F（F4）</td><td class="note">mid1B（B3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>Bye Bye My Love (U are the one)</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>クリスマス・ラブ (涙のあとには白い雪が降る)</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
-<tr><td>ピースとハイライト</td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>HOTEL PACIFIC</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>I AM YOUR SINGER</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
-<tr><td>Miss Brand-New Day</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>Relay～杜の詩</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">mid2G（G4）</td></tr>
-<tr><td>マンピーのG★SPOT</td><td class="note">mid2G（G4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>愛と欲望の日々</td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
-<tr><td>愛の言霊～Spiritual Message～</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>栄光の男</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>涙のキッス</td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>栞のテーマ</td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
-<tr><td>エロティカ・セブン</td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>シュラバ★ラ★バンバ</td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>LOVE AFFAIR～秘密のデート</td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>Oh!クラウディア</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>あなただけを～Summer Heartbreak～</td><td class="note">hiA（A4）</td><td class="note">mid1B（B3）</td><td class="note">hiA（A4）</td></tr>
-<tr><td>いとしのエリー</td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
-<tr><td>みんなのうた</td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>真夏の果実</td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
-<tr><td>東京VICTORY</td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
-<tr><td>涙の海で抱かれたい ～SEA OF LOVE～</td><td class="note">hiA（A4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>TSUNAMI</td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>希望の轍</td><td class="note">hiB（B4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
-<tr><td>勝手にシンドバッド</td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
-<tr><td>匂艶THE NIGHT CLUB</td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/chakonokaiganmonogatari.html">チャコの海岸物語</a></td><td class="note">mid2E（E4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hotaru-sazanoorusutaazu.html">蛍</a></td><td class="note">mid2E（E4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ya.html">Ya Ya (あの時代を忘れない)</a></td><td class="note">mid2F（F4）</td><td class="note">mid1B（B3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/bye-bye-my-love-u-are-the-one.html">Bye Bye My Love (U are the one)</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/kurisumasu-rabu.html">クリスマス・ラブ (涙のあとには白い雪が降る)</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiC#（C#5）</td></tr>
+<tr><td><a href="/song/piisutohairaito.html">ピースとハイライト</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1E（E3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/hotel-pacific.html">HOTEL PACIFIC</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/i-am-your-singer.html">I AM YOUR SINGER</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/miss-brand-new-day.html">Miss Brand-New Day</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/relay-morinoshi.html">Relay～杜の詩</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">mid2G（G4）</td></tr>
+<tr><td><a href="/song/manpiinog-spot.html">マンピーのG★SPOT</a></td><td class="note">mid2G（G4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/aitoyokubounohibi.html">愛と欲望の日々</a></td><td class="note">mid2G（G4）</td><td class="note">mid1G（G3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ainokotodama-spiritual.html">愛の言霊～Spiritual Message～</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/eikounootoko.html">栄光の男</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/namidanokissu.html">涙のキッス</a></td><td class="note">mid2G（G4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/shiorinoteema.html">栞のテーマ</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A（A3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/erotika-sebun.html">エロティカ・セブン</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/shuraba-ra-banba.html">シュラバ★ラ★バンバ</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1B（B3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/love-sazanoorusutaazu.html">LOVE AFFAIR～秘密のデート</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/oh-kuraudia.html">Oh!クラウディア</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/anatadakewo-summer-heartbreak.html">あなただけを～Summer Heartbreak～</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B3）</td><td class="note">hiA（A4）</td></tr>
+<tr><td><a href="/song/itoshinoerii.html">いとしのエリー</a></td><td class="note">hiA（A4）</td><td class="note">mid1F#（F#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/minnanouta.html">みんなのうた</a></td><td class="note">hiA（A4）</td><td class="note">mid1G（G3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/manatsunokajitsu-sazanoorusutaazu.html">真夏の果実</a></td><td class="note">hiA（A4）</td><td class="note">mid1A（A3）</td><td class="note">hiB（B4）</td></tr>
+<tr><td><a href="/song/toukyouvictory.html">東京VICTORY</a></td><td class="note">hiA（A4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/namidanoumidedakaretai.html">涙の海で抱かれたい ～SEA OF LOVE～</a></td><td class="note">hiA（A4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tsunami.html">TSUNAMI</a></td><td class="note">hiA#（A#4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/kibounowadachi.html">希望の轍</a></td><td class="note">hiB（B4）</td><td class="note">mid1B（B3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/kattenishindobaddo.html">勝手にシンドバッド</a></td><td class="note">hiB（B4）</td><td class="note">mid1D（D3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/niotsuyathe.html">匂艶THE NIGHT CLUB</a></td><td class="note">hiB（B4）</td><td class="note">mid1E（E3）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 

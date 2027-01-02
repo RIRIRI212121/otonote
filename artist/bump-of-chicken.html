@@ -55,6 +55,11 @@
   .artist-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
+  td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .related{list-style:none;margin:0;padding:0}
+  .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+  .related small{color:var(--muted)}
   footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);display:inline-block;padding:8px 2px}
   @media (max-width:560px){
@@ -86,23 +91,23 @@
 <table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
-<tr><td>HAPPY</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>SOUVENIR</td><td class="note">mid2F#（F#4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>strawberry</td><td class="note">mid2F#（F#4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>カルマ</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>花の名</td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
-<tr><td>車輪の唄</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>窓の中から</td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
-<tr><td>友達の唄</td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
-<tr><td>Hello,world!</td><td class="note">mid2G（G4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>ray</td><td class="note">mid2G（G4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
-<tr><td>アカシア</td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
-<tr><td>クロノスタシス</td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
-<tr><td>sailing day</td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
-<tr><td>ガラスのブルース</td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA#（A#4）</td></tr>
-<tr><td>とっておきの唄</td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
-<tr><td>ロストマン</td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
-<tr><td>天体観測</td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/happy.html">HAPPY</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/souvenir.html">SOUVENIR</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1A（A2）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/strawberry-bump-of-chicken.html">strawberry</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/karuma.html">カルマ</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hananomei.html">花の名</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1D#（D#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/sharinnouta.html">車輪の唄</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/madononakakara.html">窓の中から</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1B（B2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tomodachinouta-bump-of-chicken.html">友達の唄</a></td><td class="note">mid2F#（F#4）</td><td class="note">mid1C#（C#3）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/hello-world.html">Hello,world!</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/ray.html">ray</a></td><td class="note">mid2G（G4）</td><td class="note">mid1A#（A#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/akashia.html">アカシア</a></td><td class="note">mid2G（G4）</td><td class="note">mid1D（D3）</td><td class="note">hiD（D5）</td></tr>
+<tr><td><a href="/song/kuronosutashisu.html">クロノスタシス</a></td><td class="note">mid2G（G4）</td><td class="note">mid1C（C3）</td><td class="note">hiC（C5）</td></tr>
+<tr><td><a href="/song/sailing-day.html">sailing day</a></td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/garasunoburuusu.html">ガラスのブルース</a></td><td class="note">mid2G#（G#4）</td><td class="note">mid1C#（C#3）</td><td class="note">hiA#（A#4）</td></tr>
+<tr><td><a href="/song/totteokinouta.html">とっておきの唄</a></td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/rosutoman.html">ロストマン</a></td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
+<tr><td><a href="/song/tentaikansoku.html">天体観測</a></td><td class="note">mid2G#（G#4）</td><td class="note">lowG#（G#2）</td><td class="note">—</td></tr>
 </tbody>
 </table>
 
