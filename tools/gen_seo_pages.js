@@ -219,6 +219,24 @@ const CSS = `
   .artist-list a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;font-size:.95rem;min-height:48px;overflow-wrap:anywhere}
   .artist-list small{color:var(--muted)}
   td a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .range-chart{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px 10px;margin:16px 0}
+  .range-chart h2{margin:0 0 4px;font-size:1rem}
+  .rc-labels{position:relative;height:1.5em;font-size:.8rem;font-weight:bold}
+  .rc-labels span{position:absolute;transform:translateX(-50%);white-space:nowrap;background:var(--card);padding:0 3px}
+  .rc-labels .rc-fal{color:#c98a6b;font-weight:normal}
+  .rb{border-radius:6px;background:linear-gradient(90deg,transparent var(--l),var(--accent) var(--l),var(--accent) var(--c),#f6c3ac var(--c),#f6c3ac var(--f),transparent var(--f)),repeating-linear-gradient(90deg,#efe9dd 0,#efe9dd calc(24% - 1px),#ddd2bd calc(24% - 1px),#ddd2bd 24%)}
+  .rc-track{height:24px}
+  .rc-axis{position:relative;height:1.4em;font-size:.72rem;color:var(--muted)}
+  .rc-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .rc-ref{position:relative;height:16px;border-radius:4px;background:#f1ece1;margin-top:5px;font-size:.7rem;color:var(--muted)}
+  .rc-ref i{position:absolute;top:0;bottom:0;border-radius:4px}
+  .rc-ref b{position:absolute;left:6px;top:0;line-height:16px;font-weight:normal}
+  .rc-legend{font-size:.78rem;color:var(--muted);margin:8px 0 2px}
+  .rc-legend .sw{display:inline-block;width:14px;height:9px;border-radius:2px;vertical-align:middle;margin:0 3px 0 8px}
+  .rc-legend .sw:first-child{margin-left:0}
+  tr:has(+tr.rbrow) td{border-bottom:none;padding-bottom:4px}
+  tr.rbrow td{padding-top:0}
+  .rb-mini{height:10px;border-radius:5px}
   .related{list-style:none;margin:0;padding:0}
   .related li{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
   .related a{display:block;padding:12px;color:var(--ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
@@ -275,6 +293,40 @@ ${body}
 </html>
 `;
 }
+// ---- 音域棒グラフ ----
+// 固定スケール lowC(MIDI36)〜hihiD(MIDI86)。全収録曲（最低lowD・裏声最高hihiC#）をカバー。
+// CSSグラデーション1要素で描く（JS不要）。--l=最低音位置、--c=地声最高音位置、--f=裏声最高音位置（%）。
+const SCALE_LO = 36, SCALE_HI = 86;
+function scalePct(midi) {
+  const p = ((midi - SCALE_LO) / (SCALE_HI - SCALE_LO)) * 100;
+  return Math.max(0, Math.min(100, p)).toFixed(1) + "%";
+}
+function rangeBarVars(s) {
+  const low = s.chestLow != null ? s.chestLow : s.chestHigh - 1;
+  const fal = s.falsettoHigh != null && s.falsettoHigh > s.chestHigh ? s.falsettoHigh : s.chestHigh;
+  return `--l:${scalePct(low)};--c:${scalePct(s.chestHigh)};--f:${scalePct(fal)}`;
+}
+function rangeChartHtml(s) {
+  if (s.chestHigh == null) return "";
+  const lowLabel = s.chestLow != null
+    ? `<span style="left:clamp(30px,${scalePct(s.chestLow)},calc(100% - 30px))">最低 ${karaokeName(s.chestLow)}</span>` : "";
+  const falLabel = s.falsettoHigh != null && s.falsettoHigh > s.chestHigh
+    ? `<span class="rc-fal" style="left:clamp(34px,${scalePct(s.falsettoHigh)},calc(100% - 34px))">裏声 ${karaokeName(s.falsettoHigh)}</span>` : "";
+  const axis = [[36, "lowC"], [48, "mid1C"], [60, "mid2C"], [72, "hiC"], [84, "hihiC"]]
+    .map(([m, n]) => `<span style="left:clamp(16px,${scalePct(m)},calc(100% - 16px))">${n}</span>`).join("");
+  // 男女の目安帯（一般的な目安。個人差が大きい旨を凡例に明記）
+  const ref = (lo, hi, color, label) =>
+    `<div class="rc-ref"><i style="left:${scalePct(lo)};width:calc(${scalePct(hi)} - ${scalePct(lo)});background:${color}"></i><b>${label}</b></div>`;
+  return `<div class="range-chart">
+<h2>音域の広さ（棒グラフ）</h2>
+<div class="rc-labels">${lowLabel}<span style="left:clamp(34px,${scalePct(s.chestHigh)},calc(100% - 34px))">地声最高 ${karaokeName(s.chestHigh)}</span>${falLabel}</div>
+<div class="rb rc-track" style="${rangeBarVars(s)}" role="img" aria-label="音域 ${s.chestLow != null ? karaokeName(s.chestLow) + "から" : ""}地声最高${karaokeName(s.chestHigh)}${s.falsettoHigh != null ? "、裏声最高" + karaokeName(s.falsettoHigh) : ""}"></div>
+<div class="rc-axis">${axis}</div>
+${ref(45, 67, "#b9c9d9", "男性の目安")}
+${ref(57, 74, "#e3c3d2", "女性の目安")}
+<p class="rc-legend"><span class="sw" style="background:var(--accent)"></span>地声の範囲<span class="sw" style="background:#f6c3ac"></span>裏声まで　※男女の目安は一般的な範囲で、個人差があります</p>
+</div>`;
+}
 function songRows(list, showArtist) {
   return list.map((s) => {
     const noRange = s.chestHigh == null;
@@ -284,11 +336,14 @@ function songRows(list, showArtist) {
     if (noRange) {
       return `<tr class="norange"><td>${title}</td><td colspan="3">音域データなし（検索専用）</td></tr>`;
     }
-    return `<tr><td>${title}</td><td class="note">${noteLabel(s.chestHigh)}</td><td class="note">${noteLabel(s.chestLow)}</td><td class="note">${s.falsettoHigh != null ? noteLabel(s.falsettoHigh) : "—"}</td></tr>`;
+    return `<tr><td>${title}</td><td class="note">${noteLabel(s.chestHigh)}</td><td class="note">${noteLabel(s.chestLow)}</td><td class="note">${s.falsettoHigh != null ? noteLabel(s.falsettoHigh) : "—"}</td></tr>
+<tr class="rbrow"><td colspan="4"><div class="rb rb-mini" style="${rangeBarVars(s)}" role="img" aria-label="音域の棒グラフ"></div></td></tr>`;
   }).join("\n");
 }
 function songTable(list, showArtist) {
-  return `<table>
+  const legend = list.some((s) => s.chestHigh != null)
+    ? `<p class="rc-legend"><span class="sw" style="background:var(--accent)"></span>地声の範囲<span class="sw" style="background:#f6c3ac"></span>裏声まで（横軸はlowC〜hihiDの固定スケール）</p>\n` : "";
+  return legend + `<table>
 <thead><tr><th>曲名</th><th>地声最高音</th><th>最低音</th><th>裏声最高音</th></tr></thead>
 <tbody>
 ${songRows(list, showArtist)}
@@ -573,6 +628,7 @@ ${others.map((o) => `<li><a href="/song/${songSlugOf.get(o)}.html">${esc(o.title
 <h1>「${esc(s.title)}」（${esc(s.artist)}）の最高音・音域</h1>
 <p class="lead">「${esc(s.title)}」は${esc(s.artist)}の曲です。${hasRange ? `地声最高音は${noteLabel(s.chestHigh)}${s.chestLow != null ? `、最低音は${noteLabel(s.chestLow)}` : ""}です。カラオケで原曲キーのまま歌えるか、キーをいくつ下げればいいかの目安にしてください。` : "この曲の音域データはまだ登録されていません。同じアーティストの他の曲の音域は下から確認できます。"}</p>
 <div class="summary"><ul>${summaryItems}</ul></div>
+${rangeChartHtml(s)}
 ${keyTable}
 ${ctaHtml("自分の音域で歌えるか調べる")}
 ${othersHtml}
